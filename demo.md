@@ -46,6 +46,14 @@ image: https://media.docrouter.ai/demos/datos-2026/poster-v3.jpg
                     Your browser can't play this video.
                     <a href="{{ video_base }}/docrouter-datos-2026-v2.mp4">Download it (MP4, 11 MB)</a>.
                 </video>
+                <div class="demo-kiosk-hint" aria-hidden="true">
+                    Space play/pause · R restart · L loop · M sound · F full screen · Esc exit
+                </div>
+            </div>
+            <div class="demo-controls">
+                <button type="button" id="demo-loop" aria-pressed="false">Loop</button>
+                <button type="button" id="demo-restart">Restart</button>
+                <button type="button" id="demo-kiosk-btn">Trade-show mode</button>
             </div>
             <p class="text-sm text-slate-500 mt-3 text-center">
                 Recorded on a live DocRouter instance with synthetic documents.
@@ -135,6 +143,67 @@ image: https://media.docrouter.ai/demos/datos-2026/poster-v3.jpg
         line-height: 1.4;
         color: #475569;
     }
+
+    /* Loop / restart / trade-show controls under the video. */
+    .demo-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 0.875rem;
+    }
+    .demo-controls button {
+        padding: 0.4rem 0.9rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        background: #fff;
+        color: #1a2b4c;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+    }
+    .demo-controls button:hover,
+    .demo-controls button:focus-visible {
+        border-color: #2563eb;
+        outline: none;
+    }
+    .demo-controls button[aria-pressed="true"] {
+        border-color: #2563eb;
+        background: #eff6ff;
+        color: #1d4ed8;
+    }
+
+    /* Trade-show (kiosk) mode: the video fills the whole window. */
+    .demo-kiosk-hint { display: none; }
+    html.demo-kiosk, html.demo-kiosk body { overflow: hidden; }
+    html.demo-kiosk .demo-video-frame {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        aspect-ratio: auto;
+        border-radius: 0;
+        box-shadow: none;
+        background: #000;
+    }
+    html.demo-kiosk.demo-idle .demo-video-frame,
+    html.demo-kiosk.demo-idle .demo-video-frame video { cursor: none; }
+    html.demo-kiosk .demo-kiosk-hint {
+        display: block;
+        position: absolute;
+        top: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.75);
+        color: #fff;
+        font-size: 0.8125rem;
+        white-space: nowrap;
+        pointer-events: none;
+        transition: opacity 0.4s;
+    }
+    html.demo-kiosk.demo-idle .demo-kiosk-hint { opacity: 0; }
 </style>
 
 <script>
@@ -160,5 +229,91 @@ image: https://media.docrouter.ai/demos/datos-2026/poster-v3.jpg
             });
             buttons.forEach(function (btn) { btn.classList.toggle('is-active', btn === active); });
         });
+
+        // ---- Loop, restart and trade-show (kiosk) mode ----
+        // /demo/?kiosk (or ?loop) opens straight into trade-show mode:
+        // full-window video, looping, muted autoplay, keyboard shortcuts.
+        var root = document.documentElement;
+        var loopBtn = document.getElementById('demo-loop');
+        var restartBtn = document.getElementById('demo-restart');
+        var kioskBtn = document.getElementById('demo-kiosk-btn');
+
+        function play() {
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {
+                // Autoplay with sound is blocked without a click; retry muted.
+                if (!video.muted) { video.muted = true; video.play().catch(function () {}); }
+            });
+        }
+        function setLoop(on) {
+            video.loop = on;
+            loopBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            loopBtn.textContent = on ? 'Loop: on' : 'Loop';
+        }
+        function restart() {
+            video.currentTime = 0;
+            play();
+        }
+        function toggleFullscreen() {
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            } else if (root.requestFullscreen) {
+                root.requestFullscreen().catch(function () {});
+            }
+        }
+
+        var idleTimer = null;
+        function wake() {
+            root.classList.remove('demo-idle');
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(function () { root.classList.add('demo-idle'); }, 3000);
+        }
+        function enterKiosk() {
+            root.classList.add('demo-kiosk');
+            video.preload = 'auto';
+            setLoop(true);
+            video.muted = true;
+            play();
+            wake();
+        }
+        function exitKiosk() {
+            root.classList.remove('demo-kiosk', 'demo-idle');
+            clearTimeout(idleTimer);
+            if (document.fullscreenElement) document.exitFullscreen();
+        }
+
+        loopBtn.addEventListener('click', function () { setLoop(!video.loop); });
+        restartBtn.addEventListener('click', restart);
+        kioskBtn.addEventListener('click', function () {
+            enterKiosk();
+            toggleFullscreen(); // allowed here because it follows a click
+        });
+        document.addEventListener('mousemove', function () {
+            if (root.classList.contains('demo-kiosk')) wake();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (!root.classList.contains('demo-kiosk')) return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            var k = e.key.toLowerCase();
+            if (k === ' ' || k === 'k') { video.paused ? play() : video.pause(); }
+            else if (k === 'r' || k === 'home' || k === '0') { restart(); }
+            else if (k === 'l') { setLoop(!video.loop); }
+            else if (k === 'm') { video.muted = !video.muted; }
+            else if (k === 'f') { toggleFullscreen(); }
+            else if (k === 'escape') { exitKiosk(); }
+            else { return; }
+            e.preventDefault();
+            wake();
+        });
+
+        // Keep a looping kiosk alive if the network hiccups mid-show.
+        video.addEventListener('error', function () {
+            if (!root.classList.contains('demo-kiosk')) return;
+            setTimeout(function () { video.load(); play(); }, 5000);
+        });
+
+        var params = new URLSearchParams(location.search);
+        if (params.has('kiosk') || params.has('loop')) enterKiosk();
     })();
 </script>
