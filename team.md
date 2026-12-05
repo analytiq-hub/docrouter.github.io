@@ -37,6 +37,24 @@ description: "Meet the DocRouter team—AI and document processing experts build
         </section>
 
         <section class="enterprise-card p-8 md:p-10 mb-12">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-8 max-w-3xl mx-auto">
+                <img src="{{ '/assets/images/juan-pablo.jpg' | relative_url }}"
+                     alt="Juan Pablo Mesa López"
+                     class="w-32 h-32 rounded-full border-4 border-slate-200 flex-shrink-0 object-cover">
+                <div class="text-center md:text-left">
+                    <h2 class="text-2xl font-bold text-[#1a2b4c] mb-2">Juan Pablo Mesa López</h2>
+                    <p class="text-blue-600 font-semibold text-sm mb-3">AI Engineer</p>
+                    <p class="text-slate-600 text-sm mb-2">Engineering, development, consulting for document processing. Juan also helps founders, CTOs, and tech leaders integrate AI into their products and teams through hands-on development, strategic consulting, and corporate training.</p>
+                    <p class="text-slate-600 text-sm mb-4">Ph.D in Engineering (AI and Operations Research), Universidad EAFIT.</p>
+                    <a href="https://www.linkedin.com/in/juan-pablo-mesa-l%C3%B3pez-1633b8148/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="text-blue-600 hover:text-blue-800 text-sm font-medium no-underline">View LinkedIn profile →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="enterprise-card p-8 md:p-10 mb-12">
             <h2 class="text-2xl font-bold text-[#1a2b4c] mb-3 text-center">Join our team</h2>
             <p class="text-slate-600 text-center mb-8 max-w-xl mx-auto text-sm">
                 We're always looking for talented individuals who are passionate about AI and document processing.
