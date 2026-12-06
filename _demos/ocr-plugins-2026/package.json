@@ -1,0 +1,10 @@
+{
+  "name": "docrouter-demo-ocr-plugins-2026",
+  "private": true,
+  "type": "module",
+  "description": "OCR plugins demo: drives the doc-orchestrator UI from steps.yaml (see README.md).",
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "puppeteer-core": "^25.13.0"
+  }
+}

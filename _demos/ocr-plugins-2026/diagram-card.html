@@ -1,0 +1,140 @@
+<!doctype html>
+<!--
+  Diagram card for chapter 6 of the OCR plugins demo ("Bring your own engine: how it's set up"),
+  in the series design of the DocRouter video cards (_brand/demo-poster in this repository).
+  1920 x 1080. The URL hash is how many of the three steps show: #0 (the diagram only) to #3.
+  render-diagram-card.sh renders all four as PNGs.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Inter; font-weight: 500; src: url(../../_brand/fonts/Inter-Medium.ttf); }
+  @font-face { font-family: Inter; font-weight: 600; src: url(../../_brand/fonts/Inter-SemiBold.ttf); }
+  @font-face { font-family: Inter; font-weight: 700; src: url(../../_brand/fonts/Inter-Bold.ttf); }
+  :root {
+    --navy: #1a2b4c;
+    --orange: #f89c54;
+    --blue: #68b3e3;
+    --muted: #cbd5e1;
+    --panel: rgba(255, 255, 255, 0.06);
+    --line: rgba(255, 255, 255, 0.28);
+  }
+  html, body {
+    margin: 0; width: 1920px; height: 1080px; overflow: hidden;
+    font-family: Inter, sans-serif; color: #fff;
+    background: var(--navy) url(../../_brand/demo-poster/background.png) center/cover no-repeat;
+  }
+  .label { position: absolute; left: 120px; top: 84px; font-weight: 600; font-size: 28px; letter-spacing: .14em; color: var(--orange); }
+  h1 { position: absolute; left: 120px; top: 128px; margin: 0; font-weight: 700; font-size: 64px; line-height: 1.1; }
+
+  /* The account box */
+  .account {
+    position: absolute; left: 120px; top: 262px; width: 1150px; height: 700px; box-sizing: border-box;
+    border: 3px dashed var(--line); border-radius: 28px; background: rgba(10, 20, 40, 0.35);
+  }
+  .account-title { position: absolute; left: 36px; top: -22px; padding: 0 14px; background: var(--navy); font-weight: 600; font-size: 30px; color: var(--blue); }
+  .terraform { position: absolute; left: 40px; top: 46px; right: 40px; }
+  .terraform .head { font-weight: 600; font-size: 26px; color: var(--muted); margin-bottom: 14px; }
+  .chips { display: flex; gap: 14px; flex-wrap: wrap; }
+  .chip { padding: 10px 18px; border-radius: 999px; background: var(--panel); border: 2px solid var(--line); font-weight: 500; font-size: 24px; }
+
+  .lane { position: absolute; left: 40px; right: 40px; height: 128px; display: flex; align-items: center; gap: 0; }
+  .lane.cpu { top: 210px; }
+  .lane.gpu { top: 370px; }
+  .box {
+    height: 108px; box-sizing: border-box; border-radius: 18px; background: var(--panel); border: 2px solid var(--line);
+    display: flex; flex-direction: column; justify-content: center; padding: 0 24px;
+  }
+  .box .t { font-weight: 600; font-size: 28px; }
+  .box .s { font-weight: 500; font-size: 21px; color: var(--muted); margin-top: 4px; }
+  .box.ecr { width: 190px; }
+  .box.fn { width: 380px; }
+  .box.gpu { border-color: var(--orange); }
+  .box.engine { width: 330px; white-space: nowrap; background: rgba(104, 179, 227, 0.16); border-color: var(--blue); }
+  .arrow { flex: 1; height: 3px; background: var(--line); position: relative; min-width: 36px; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -9px; border: 10.5px solid transparent; border-left: 16px solid var(--line); border-right: 0; }
+
+  .app {
+    position: absolute; left: 40px; right: 40px; top: 556px; height: 100px; box-sizing: border-box;
+    border-radius: 18px; background: #fff; color: var(--navy); display: flex; align-items: center; padding: 0 30px; gap: 22px;
+  }
+  .app .t { font-weight: 700; font-size: 30px; white-space: nowrap; }
+  .app .s { font-weight: 500; font-size: 23px; color: #475569; }
+  /* The app calls both engines: a line up the right of the engine boxes, a branch into each. */
+  .bus { position: absolute; right: 14px; top: 272px; width: 3px; height: 284px; background: var(--line); }
+  .tap { position: absolute; right: 17px; width: 20px; height: 3px; background: var(--line); }
+  .tap::after { content: ""; position: absolute; left: -14px; top: -9px; border: 10.5px solid transparent; border-right: 16px solid var(--line); border-left: 0; }
+  .tap.cpu { top: 272px; }
+  .tap.gpu { top: 432px; }
+
+  /* The three steps */
+  .steps { position: absolute; left: 1340px; top: 262px; width: 470px; }
+  .steps .head { font-weight: 600; font-size: 30px; color: var(--muted); margin-bottom: 26px; }
+  .step { display: flex; gap: 22px; align-items: flex-start; margin-bottom: 34px; opacity: 0; transition: none; }
+  .step .n {
+    flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--orange); color: var(--navy);
+    font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center;
+  }
+  .step .t { font-weight: 700; font-size: 34px; line-height: 1.15; }
+  .step .s { font-weight: 500; font-size: 24px; color: var(--muted); margin-top: 6px; line-height: 1.3; }
+  .step.on { opacity: 1; }
+  .foot { position: absolute; left: 1340px; top: 760px; width: 470px; font-weight: 600; font-size: 28px; color: var(--blue); line-height: 1.3; }
+</style>
+</head>
+<body>
+  <div class="label">BRING YOUR OWN ENGINE</div>
+  <h1>How an OCR plugin is set up</h1>
+
+  <div class="account">
+    <div class="account-title">Your AWS account</div>
+
+    <div class="terraform">
+      <div class="head">Once, with Terraform</div>
+      <div class="chips">
+        <span class="chip">Private network</span>
+        <span class="chip">Execution role</span>
+        <span class="chip">GPU capacity provider</span>
+        <span class="chip">Image registry (ECR)</span>
+      </div>
+    </div>
+
+    <div class="lane cpu">
+      <div class="box ecr"><div class="t">Image</div><div class="s">in ECR</div></div>
+      <div class="arrow"></div>
+      <div class="box fn"><div class="t">Lambda function</div><div class="s">on CPU</div></div>
+      <div class="arrow"></div>
+      <div class="box engine"><div class="t">Tesseract</div><div class="s">CPU</div></div>
+    </div>
+
+    <div class="lane gpu">
+      <div class="box ecr"><div class="t">Image</div><div class="s">in ECR</div></div>
+      <div class="arrow"></div>
+      <div class="box fn gpu"><div class="t">Lambda on GPU</div><div class="s">instances that scale to zero</div></div>
+      <div class="arrow"></div>
+      <div class="box engine"><div class="t">PaddleOCR, Docling</div><div class="s">GPU</div></div>
+    </div>
+
+    <div class="bus"></div>
+    <div class="tap cpu"></div>
+    <div class="tap gpu"></div>
+    <div class="app">
+      <div class="t">Smart Document Router</div>
+      <div class="s">calls each plugin by its ARN</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="head">Adding an engine</div>
+    <div class="step" data-n="1"><div class="n">1</div><div><div class="t">Push the image</div><div class="s">The engine and its models, to your registry</div></div></div>
+    <div class="step" data-n="2"><div class="n">2</div><div><div class="t">Create the function</div><div class="s">On CPU, or on the GPU capacity provider</div></div></div>
+    <div class="step" data-n="3"><div class="n">3</div><div><div class="t">Register it</div><div class="s">System → Plugins, by its ARN</div></div></div>
+  </div>
+  <div class="foot">Your documents never<br>leave your account.</div>
+
+  <script>
+    const shown = Number((location.hash || '#3').slice(1));
+    document.querySelectorAll('.step').forEach((el) => el.classList.toggle('on', Number(el.dataset.n) <= shown));
+  </script>
+</body>
+</html>

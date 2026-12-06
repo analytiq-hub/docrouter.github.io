@@ -1,0 +1,244 @@
+# OCR plugins demo: single source of truth.
+#   reset.ts       reads `config`: puts the team in its starting state before a take
+#   run-demo.ts    reads `config` and `steps`, drives the UI, shows each caption
+#
+# The app is doc-orchestrator's dev stack (`uv run dev start`: Vite on :5173), with its plugins on the
+# code account's Lambda functions. Template variables in steps: {team} (the team's id), {doc_<engine>}
+# (the copy each engine read, e.g. {doc_docling}), {upload} (the document uploaded in chapter 5).
+
+config:
+  base_url: http://localhost:5173
+  viewport: { width: 1920, height: 1080 }
+  reading_words_per_second: 3     # minimum time a caption stays up
+  compress_speed: 6               # how much waits are sped up in the edited MP4
+  team: insurance
+
+  # The scanned estimate (make_scans.py), relative to this folder.
+  scan: ../../../synthetic-insurance-dataset/auto/claim_scanned/estimate_CLAIM-AUTO-0001_scan.pdf
+  # One copy per engine, read by it in reset.ts (so the GPU cold starts happen before the take).
+  # `engine`: "textract", or a plugin configuration's name on the team's Plugins page.
+  copies:
+    textract: { name: estimate_scan_textract.pdf, engine: textract }
+    tesseract: { name: estimate_scan_tesseract.pdf, engine: Tesseract OCR }
+    paddleocr: { name: estimate_scan_paddleocr.pdf, engine: PaddleOCR (GPU) }
+    docling: { name: estimate_scan_docling.pdf, engine: Docling (GPU) }
+  # Chapter 5 uploads the scan again under this name, through the UI; reset.ts deletes it.
+  upload_name: repair_estimate_CLAIM-AUTO-0001.pdf
+  upload_tags: [estimate, auto, claim]
+
+  tags:
+    - { name: estimate, color: "#0067d8", description: "Repair estimates" }
+    - { name: scanned, color: "#64748b", description: "Scanned or faxed paper" }
+  ocr:
+    default: textract
+    rules:
+      - { tag: estimate, engine: Docling (GPU) }
+      - { tag: scanned, engine: PaddleOCR (GPU) }
+
+  schema:
+    name: Repair estimate
+    json_schema:
+      name: repair_estimate
+      strict: true
+      schema:
+        type: object
+        additionalProperties: false
+        required: [claim_number, estimate_id, owner, vehicle, deductible, line_items]
+        properties:
+          claim_number: { type: string }
+          estimate_id: { type: string }
+          owner: { type: string }
+          vehicle:
+            type: object
+            additionalProperties: false
+            required: [year, make, model, vin]
+            properties:
+              year: { type: string }
+              make: { type: string }
+              model: { type: string }
+              vin: { type: string }
+          deductible: { type: string }
+          line_items:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required: [line, description, operation, part_number, price]
+              properties:
+                line: { type: string }
+                description: { type: string }
+                operation: { type: string }
+                part_number: { type: string }
+                price: { type: string }
+  prompt:
+    name: Repair Estimate Extractor
+    tag: estimate
+    model: us.anthropic.claude-haiku-4-5-20251001-v1:0
+    content: >-
+      You are an auto claims specialist. From this repair estimate, extract the claim number, the
+      estimate ID, the vehicle owner, the vehicle (year, make, model, VIN), the deductible, and every
+      numbered line of the estimate's line items (its line number, description, operation, part
+      number and total price, as written). Use an empty string for anything the estimate does not
+      state.
+
+  # Shown in chapter 6's Register dialog (typed, not submitted: it is registered already).
+  register_arn: arn:aws:lambda:us-east-1:890742589311:function:doc-orchestrator-plugin-tesseract:live
+
+# Each step: `part` (shown as a chip), `caption` (the voice-over), `actions`, optional `hold` (extra
+# seconds after the actions). A caption stays up at least words / reading_words_per_second.
+steps:
+  # ---------------------------------------------------------------- opening
+  - part: Smart Document Router
+    caption: "OCR plugins: pick the engine that reads your documents best, and run it in your own AWS account."
+    actions:
+      - title_card: { label: "PRODUCT DEMO", heading: "OCR plugins", sub: "Your engine, in your AWS account" }
+    hold: 1
+
+  # ---------------------------------------------------------------- 1 · The hard document
+  - part: 1 · The hard document
+    caption: "A repair estimate, as it really arrives: scanned, a little crooked, six pages of tables."
+    actions:
+      - goto: /teams/{team}/documents
+      - wait_for: { text: estimate_scan_textract.pdf }
+      - click: { text: estimate_scan_textract.pdf }
+      - wait_for: { selector: canvas }
+      - pause: 1.5
+
+  - part: 1 · The hard document
+    caption: "Everything downstream, from the totals to who owns the car, depends on how well this page is read."
+    actions:
+      - highlight: { selector: canvas, ms: 3000 }
+
+  # ---------------------------------------------------------------- 2 · Four engines, one place
+  - part: 2 · Engines in one place
+    caption: "The site admin sees every OCR engine in one place. Some are built in; Tesseract, PaddleOCR and Docling are plugins, Lambda functions in your own account."
+    actions:
+      - goto: /settings/account/plugins
+      - wait_for: { text: Docling (GPU) }
+      - highlight: { selector: table, ms: 2500 }
+      - highlight: { selector: "table span", text: AWS Lambda, all: true, ms: 3000 }
+
+  - part: 2 · Engines in one place
+    caption: "Each plugin has a limit on calls at once, so a GPU engine is never sent more work than it has instances for."
+    actions:
+      - click: { selector: 'button[aria-label="Actions for Docling (GPU)"]' }
+      - click: { selector: "[role=menuitem]", text: Settings }
+      - wait_for: { selector: "#plugin-concurrent" }
+      - highlight: { selector: "#plugin-concurrent", ms: 2500 }
+
+  # ---------------------------------------------------------------- 3 · The team chooses
+  - part: 3 · The team chooses
+    caption: "Each team enables the engines it wants, with its own settings."
+    actions:
+      - press: Escape
+      - goto: /settings/teams/{team}/plugins
+      - wait_for: { text: Enabled }
+      - highlight: { selector: table, ms: 2500 }
+
+  - part: 3 · The team chooses
+    caption: "This team's Docling reads tables, and gives every cell its own box."
+    actions:
+      - click: { selector: 'button[aria-label="Actions for Docling (GPU)"]' }
+      - click: { selector: "[role=menuitem]", text: Configure }
+      - wait_for: { selector: "[role=dialog]" }
+      - highlight: { selector: "[role=dialog]", ms: 3000 }
+
+  - part: 3 · The team chooses
+    caption: "Rules route each document by its tag: estimates to Docling for their tables, other scans to PaddleOCR, and everything else to Textract."
+    actions:
+      - press: Escape
+      - goto: /settings/teams/{team}/ocr
+      - wait_for: { text: Default engine }
+      - highlight: { selector: main form, ms: 4000 }
+
+  # ---------------------------------------------------------------- 4 · Same scan, four engines
+  - part: 4 · Same scan, four engines
+    caption: "The same page of line items, read by four engines. Textract, the built-in AWS service: every word, with its box."
+    actions:
+      - goto: /teams/{team}/documents/{doc_textract}?page=3
+      - click: { selector: "[role=tab]", text: OCR }
+      - show_boxes: true
+      - pause: 2
+
+  - part: 4 · Same scan, four engines
+    caption: "Tesseract, on an ordinary CPU function: words and boxes again, each with its confidence."
+    actions:
+      - goto: /teams/{team}/documents/{doc_tesseract}?page=3
+      - click: { selector: "[role=tab]", text: OCR }
+      - show_boxes: true
+      - pause: 2
+
+  - part: 4 · Same scan, four engines
+    caption: "PaddleOCR, on a GPU: every line of the scan, with its box."
+    actions:
+      - goto: /teams/{team}/documents/{doc_paddleocr}?page=3
+      - click: { selector: "[role=tab]", text: OCR }
+      - show_boxes: true
+      - pause: 2
+
+  - part: 4 · Same scan, four engines
+    caption: "Docling, on a GPU, reads the layout: the estimate's line items come back as a table, row by row."
+    actions:
+      - goto: /teams/{team}/documents/{doc_docling}?page=3
+      - click: { selector: "[role=tab]", text: OCR }
+      - show_boxes: true
+      - ocr_form: Markdown
+      - highlight: { selector: '[role=tabpanel][data-state="active"], [role=tabpanel]:not([hidden])', ms: 3500 }
+
+  # ---------------------------------------------------------------- 5 · Nothing downstream changes
+  - part: 5 · Nothing downstream changes
+    caption: "A new estimate arrives, tagged estimate. The rule sends it to Docling."
+    actions:
+      - goto: /teams/{team}/documents
+      - click: { selector: button, text: Upload documents }
+      - upload: { file: upload }
+      - click: { selector: "[role=dialog] label", text: estimate }
+      - click: { selector: "[role=dialog] label", text: auto }
+      - click: { selector: "[role=dialog] label", text: claim }
+      - click: { selector: "[role=dialog] button", text: Upload 1 file }
+      - wait_upload: true
+
+  - part: 5 · Nothing downstream changes
+    caption: "Then the team's extraction prompt runs on what Docling read, line items included. The same prompt and the same schema, whatever engine read the page."
+    actions:
+      - open_upload: true
+      - wait_extraction: { timeout: 900 }
+      - click: { selector: "[role=tab]", text: Results, exact: false }
+      - pause: 1
+      - click: { selector: "[role=tabpanel] *", text: line_items, exact: false }
+      - pause: 1
+      - highlight: { selector: '[role=tabpanel]:not([hidden])', ms: 4000 }
+
+  # ---------------------------------------------------------------- 6 · Bring your own engine
+  - part: 6 · Bring your own engine
+    caption: "Adding an engine happens in your AWS account. Terraform sets up the network, the role, the GPU capacity and the image registry, once."
+    actions:
+      - image_card: out/diagram-card-0.png
+
+  - part: 6 · Bring your own engine
+    caption: "Push the engine's image, with its models, to your registry."
+    actions:
+      - image_card: out/diagram-card-1.png
+
+  - part: 6 · Bring your own engine
+    caption: "Create a Lambda function from it: an ordinary one for a CPU engine like Tesseract, or one on GPU instances that scale to zero, for PaddleOCR and Docling."
+    actions:
+      - image_card: out/diagram-card-2.png
+
+  - part: 6 · Bring your own engine
+    caption: "Then register it in the app by its ARN, and every team can use it."
+    actions:
+      - image_card: out/diagram-card-3.png
+      - pause: 1.5
+      - goto: /settings/account/plugins
+      - click: { selector: button, text: Register plugin }
+      - type: { selector: "#plugin-arn", text: "{register_arn}", delay: 12 }
+      - highlight: { selector: "#plugin-arn", ms: 2500 }
+      - press: Escape
+
+  # ---------------------------------------------------------------- close
+  - part: Smart Document Router
+    caption: "Choose the engine, route by tag, pay for GPUs only while they work, and your documents never leave your account."
+    actions:
+      - title_card: { label: "OCR PLUGINS", heading: "Your documents never leave your account", sub: "Book a live demo at docrouter.ai/demo" }
+    hold: 2
