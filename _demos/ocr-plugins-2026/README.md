@@ -79,3 +79,12 @@ _demos/ocr-plugins-2026/render-diagram-card.sh
 ```
 
 Needs Google Chrome; the fonts and the poster background are this repository's `_brand/`.
+
+## Published files
+
+`media.docrouter.ai/demos/ocr-plugins-2026/` (S3 bucket `analytiq-media-890742589311`):
+`docrouter-ocr-plugins-2026-v1.mp4` (the 2026-12-06T01-08-41 take) and `poster-v1.jpg`
+(`_brand/demo-poster/ocr-plugins-2026-poster-v1.jpg`), shown on `/demo/ocr-plugins/`. Uploaded with
+`Cache-Control: public, max-age=31536000, immutable`: never overwrite one; upload the next version under
+a new name and change the page. The chapter times on the page are MP4 times (the timeline's, less the
+sped-up waits).

@@ -1,0 +1,218 @@
+{% comment %}Styles and script for the demo video pages (/demo, /demo/ocr-plugins): chapter buttons, loop, restart and trade-show (kiosk) mode. Expects #demo-video, .demo-chapters, #demo-loop, #demo-restart and #demo-kiosk-btn on the page.{% endcomment %}
+<style>
+    /* .demo-video-frame lives in assets/css/enterprise.css (shared with the front page). */
+    .demo-chapters button,
+    .demo-chapters a.demo-more {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 0.875rem;
+        row-gap: 0.25rem;
+        width: 100%;
+        text-align: left;
+        padding: 1rem 1.125rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.75rem;
+        background: #fff;
+        cursor: pointer;
+        transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .demo-chapters button:hover,
+    .demo-chapters button:focus-visible,
+    .demo-chapters a.demo-more:hover,
+    .demo-chapters a.demo-more:focus-visible {
+        border-color: #93c5fd;
+        box-shadow: 0 4px 14px -6px rgba(37, 99, 235, 0.35);
+        outline: none;
+    }
+    .demo-chapters button.is-active {
+        border-color: #2563eb;
+        background: #eff6ff;
+    }
+    .demo-chapter-time {
+        grid-row: span 2;
+        font: 600 0.875rem/1.5rem "JetBrains Mono", ui-monospace, monospace;
+        color: #2563eb;
+    }
+    .demo-chapter-title {
+        font-weight: 600;
+        color: #1a2b4c;
+    }
+    .demo-chapter-desc {
+        font-size: 0.875rem;
+        line-height: 1.4;
+        color: #475569;
+    }
+
+    /* Loop / restart / trade-show controls under the video. */
+    .demo-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 0.875rem;
+    }
+    .demo-controls button {
+        padding: 0.4rem 0.9rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        background: #fff;
+        color: #1a2b4c;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+    }
+    .demo-controls button:hover,
+    .demo-controls button:focus-visible {
+        border-color: #2563eb;
+        outline: none;
+    }
+    .demo-controls button[aria-pressed="true"] {
+        border-color: #2563eb;
+        background: #eff6ff;
+        color: #1d4ed8;
+    }
+
+    /* Trade-show (kiosk) mode: the video fills the whole window. */
+    .demo-kiosk-hint { display: none; }
+    html.demo-kiosk, html.demo-kiosk body { overflow: hidden; }
+    html.demo-kiosk .demo-video-frame {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        aspect-ratio: auto;
+        border-radius: 0;
+        box-shadow: none;
+        background: #000;
+    }
+    html.demo-kiosk.demo-idle .demo-video-frame,
+    html.demo-kiosk.demo-idle .demo-video-frame video { cursor: none; }
+    html.demo-kiosk .demo-kiosk-hint {
+        display: block;
+        position: absolute;
+        top: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.75);
+        color: #fff;
+        font-size: 0.8125rem;
+        white-space: nowrap;
+        pointer-events: none;
+        transition: opacity 0.4s;
+    }
+    html.demo-kiosk.demo-idle .demo-kiosk-hint { opacity: 0; }
+</style>
+
+<script>
+    (function () {
+        var video = document.getElementById('demo-video');
+        if (!video) return;
+        var buttons = Array.prototype.slice.call(document.querySelectorAll('.demo-chapters button'));
+
+        buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                video.currentTime = parseFloat(btn.getAttribute('data-t'));
+                var p = video.play();
+                if (p && p.catch) p.catch(function () {});
+                video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+
+        // Mark the chapter that is playing.
+        video.addEventListener('timeupdate', function () {
+            var t = video.currentTime, active = null;
+            buttons.forEach(function (btn) {
+                if (t >= parseFloat(btn.getAttribute('data-t')) - 0.25) active = btn;
+            });
+            buttons.forEach(function (btn) { btn.classList.toggle('is-active', btn === active); });
+        });
+
+        // ---- Loop, restart and trade-show (kiosk) mode ----
+        // /demo/?kiosk (or ?loop) opens straight into trade-show mode:
+        // full-window video, looping, muted autoplay, keyboard shortcuts.
+        var root = document.documentElement;
+        var loopBtn = document.getElementById('demo-loop');
+        var restartBtn = document.getElementById('demo-restart');
+        var kioskBtn = document.getElementById('demo-kiosk-btn');
+
+        function play() {
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {
+                // Autoplay with sound is blocked without a click; retry muted.
+                if (!video.muted) { video.muted = true; video.play().catch(function () {}); }
+            });
+        }
+        function setLoop(on) {
+            video.loop = on;
+            loopBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            loopBtn.textContent = on ? 'Loop: on' : 'Loop';
+        }
+        function restart() {
+            video.currentTime = 0;
+            play();
+        }
+        function toggleFullscreen() {
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            } else if (root.requestFullscreen) {
+                root.requestFullscreen().catch(function () {});
+            }
+        }
+
+        var idleTimer = null;
+        function wake() {
+            root.classList.remove('demo-idle');
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(function () { root.classList.add('demo-idle'); }, 3000);
+        }
+        function enterKiosk() {
+            root.classList.add('demo-kiosk');
+            video.preload = 'auto';
+            setLoop(true);
+            video.muted = true;
+            play();
+            wake();
+        }
+        function exitKiosk() {
+            root.classList.remove('demo-kiosk', 'demo-idle');
+            clearTimeout(idleTimer);
+            if (document.fullscreenElement) document.exitFullscreen();
+        }
+
+        loopBtn.addEventListener('click', function () { setLoop(!video.loop); });
+        restartBtn.addEventListener('click', restart);
+        kioskBtn.addEventListener('click', function () {
+            enterKiosk();
+            toggleFullscreen(); // allowed here because it follows a click
+        });
+        document.addEventListener('mousemove', function () {
+            if (root.classList.contains('demo-kiosk')) wake();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (!root.classList.contains('demo-kiosk')) return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            var k = e.key.toLowerCase();
+            if (k === ' ' || k === 'k') { video.paused ? play() : video.pause(); }
+            else if (k === 'r' || k === 'home' || k === '0') { restart(); }
+            else if (k === 'l') { setLoop(!video.loop); }
+            else if (k === 'm') { video.muted = !video.muted; }
+            else if (k === 'f') { toggleFullscreen(); }
+            else if (k === 'escape') { exitKiosk(); }
+            else { return; }
+            e.preventDefault();
+            wake();
+        });
+
+        // Keep a looping kiosk alive if the network hiccups mid-show.
+        video.addEventListener('error', function () {
+            if (!root.classList.contains('demo-kiosk')) return;
+            setTimeout(function () { video.load(); play(); }, 5000);
+        });
+
+        var params = new URLSearchParams(location.search);
+        if (params.has('kiosk') || params.has('loop')) enterKiosk();
+    })();
+</script>
