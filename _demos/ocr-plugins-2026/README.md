@@ -4,8 +4,8 @@ A short video for the website (about 2½ to 3 minutes) on OCR plugins: four engi
 configured, rules that choose the engine by tag, the same scan read by each, and, briefly, how a
 plugin is set up in the customer's own AWS account. Built like doc-router's Datos 2026 demo
 (`doc-router/tests-ui/demo/datos-2026`: `steps.yaml`, a runner that drives the real UI, captions as an
-overlay, the waits cut in editing) and published like it (`media.docrouter.ai/demos/<name>/`, the
-`/demo` page of this site). Its sources live here, unpublished (`_demos/`, named like its media collection);
+overlay, the waits cut in editing) and published like it (`media.docrouter.ai/demos/<name>/`, a page under
+`/demos/` on this site). Its sources live here, unpublished (`_demos/`, named like its media collection);
 the app it films is doc-orchestrator (DocRouter Enterprise, "Smart Document Router").
 
 | File | What |
@@ -84,7 +84,7 @@ Needs Google Chrome; the fonts and the poster background are this repository's `
 
 `media.docrouter.ai/demos/ocr-plugins-2026/` (S3 bucket `analytiq-media-890742589311`):
 `docrouter-ocr-plugins-2026-v1.mp4` (the 2026-12-06T01-08-41 take) and `poster-v1.jpg`
-(`_brand/demo-poster/ocr-plugins-2026-poster-v1.jpg`), shown on `/demo/ocr-plugins/`. Uploaded with
+(`_brand/demo-poster/ocr-plugins-2026-poster-v1.jpg`), shown on `/demos/ocr-plugins/` (page source `demos/ocr-plugins.md`; `/demo/ocr-plugins/` redirects there). Uploaded with
 `Cache-Control: public, max-age=31536000, immutable`: never overwrite one; upload the next version under
 a new name and change the page. The chapter times on the page are MP4 times (the timeline's, less the
 sped-up waits).

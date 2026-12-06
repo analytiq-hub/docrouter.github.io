@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "DocRouter Demo"
-permalink: /demo/
+title: "Insurance Demo"
+permalink: /demos/insurance/
 description: "Watch DocRouter process real insurance documents: an agent builds an extraction pipeline, tags trigger the work, answers cite the policy, and a mixed packet is split by patient with a human-review flag."
 image: https://media.docrouter.ai/demos/datos-2026/poster-v3.jpg
 ---
@@ -10,6 +10,7 @@ image: https://media.docrouter.ai/demos/datos-2026/poster-v3.jpg
 
 <section class="enterprise-hero border-b border-slate-200/80 py-10 md:py-14">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <a href="/demos/" class="demo-back no-underline">← All demos</a>
         <p class="enterprise-section-label mb-3">Product demo · 3:40</p>
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-[#1a2b4c] mb-4 leading-tight">
             See DocRouter work on real insurance documents
@@ -96,21 +97,6 @@ image: https://media.docrouter.ai/demos/datos-2026/poster-v3.jpg
                 </button></li>
             </ol>
         </section>
-
-        <section class="mb-10 md:mb-14">
-            <h2 class="text-2xl font-bold text-[#1a2b4c] mb-2">More demos</h2>
-            <ul class="demo-chapters grid gap-3 sm:grid-cols-2 list-none p-0 m-0">
-                <li><a href="/demo/ocr-plugins/" class="demo-more no-underline">
-                    <span class="demo-chapter-time">2:26</span>
-                    <span class="demo-chapter-title">OCR plugins</span>
-                    <span class="demo-chapter-desc">One scan read by four engines, rules that choose the engine by tag, and plugins running in your own AWS account.</span>
-                </a></li>
-            </ul>
-        </section>
-
-        {% include enterprise-cta.html
-            title="See it on your own documents"
-            description="Book a live demo and we'll walk through your document types, your review steps and how DocRouter fits beside your core systems." %}
     </main>
 </div>
 

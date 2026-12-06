@@ -126,11 +126,11 @@ image: /assets/images/og-default.png
                     <video controls playsinline preload="metadata"
                            poster="https://media.docrouter.ai/demos/datos-2026/poster-v3.jpg">
                         <source src="https://media.docrouter.ai/demos/datos-2026/docrouter-datos-2026-v2.mp4" type="video/mp4">
-                        <a href="{{ '/demo/' | relative_url }}">Watch the DocRouter demo</a>
+                        <a href="{{ '/demos/insurance/' | relative_url }}">Watch the DocRouter demo</a>
                     </video>
                 </div>
                 <p class="text-center mt-4 text-sm">
-                    <a href="{{ '/demo/' | relative_url }}" class="text-blue-600 hover:text-blue-800 font-medium no-underline">Jump to a chapter →</a>
+                    <a href="{{ '/demos/insurance/' | relative_url }}" class="text-blue-600 hover:text-blue-800 font-medium no-underline">Jump to a chapter →</a>
                 </p>
             </div>
         </section>

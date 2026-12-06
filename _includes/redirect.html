@@ -1,0 +1,19 @@
+{% comment %}
+A redirect page for GitHub Pages (no server-side redirects there). Keeps the
+query string and hash, so /demo/?kiosk still opens trade-show mode.
+Usage, in a page with layout: null and sitemap: false:
+  {% include redirect.html to="/demos/insurance/" %}
+{% endcomment %}<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Redirecting…</title>
+    <link rel="canonical" href="{{ site.url }}{{ include.to }}">
+    <meta name="robots" content="noindex">
+    <script>location.replace({{ include.to | jsonify }} + location.search + location.hash);</script>
+    <meta http-equiv="refresh" content="0; url={{ include.to }}">
+</head>
+<body>
+    <p>This page has moved to <a href="{{ include.to }}">{{ site.url }}{{ include.to }}</a>.</p>
+</body>
+</html>

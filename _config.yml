@@ -190,6 +190,8 @@ header_pages:
   - title: "Resources"
     url: "#"
     children:
+      - title: "Demos"
+        url: "/demos"
       - title: "Blog"
         url: "/blog"
       - title: "Talks"
@@ -340,6 +342,8 @@ site_map:
         url: "/case-studies/epic_dme_order_processing"
   - title: "Resources"
     links:
+      - title: "Demos"
+        url: "/demos"
       - title: "Blog"
         url: "/blog"
       - title: "Talks"

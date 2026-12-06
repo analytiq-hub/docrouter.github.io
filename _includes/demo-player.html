@@ -1,8 +1,18 @@
-{% comment %}Styles and script for the demo video pages (/demo, /demo/ocr-plugins): chapter buttons, loop, restart and trade-show (kiosk) mode. Expects #demo-video, .demo-chapters, #demo-loop, #demo-restart and #demo-kiosk-btn on the page.{% endcomment %}
+{% comment %}Styles and script for the demo video pages (/demos/insurance, /demos/ocr-plugins): chapter buttons, loop, restart and trade-show (kiosk) mode. Expects #demo-video, .demo-chapters, #demo-loop, #demo-restart and #demo-kiosk-btn on the page.{% endcomment %}
 <style>
+    /* "← All demos" at the top of each demo page. */
+    .demo-back {
+        display: inline-block;
+        margin-bottom: 1.25rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #2563eb;
+    }
+    .demo-back:hover,
+    .demo-back:focus-visible { color: #1e40af; text-decoration: underline; }
+
     /* .demo-video-frame lives in assets/css/enterprise.css (shared with the front page). */
-    .demo-chapters button,
-    .demo-chapters a.demo-more {
+    .demo-chapters button {
         display: grid;
         grid-template-columns: auto 1fr;
         column-gap: 0.875rem;
@@ -17,9 +27,7 @@
         transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
     .demo-chapters button:hover,
-    .demo-chapters button:focus-visible,
-    .demo-chapters a.demo-more:hover,
-    .demo-chapters a.demo-more:focus-visible {
+    .demo-chapters button:focus-visible {
         border-color: #93c5fd;
         box-shadow: 0 4px 14px -6px rgba(37, 99, 235, 0.35);
         outline: none;

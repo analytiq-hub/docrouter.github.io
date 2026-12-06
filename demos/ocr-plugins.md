@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "OCR Plugins Demo"
-permalink: /demo/ocr-plugins/
+permalink: /demos/ocr-plugins/
 description: "Watch DocRouter read a scanned repair estimate with four OCR engines (Textract, Tesseract, PaddleOCR and Docling), route documents to an engine by tag, and run plugins as Lambda functions in your own AWS account."
 image: https://media.docrouter.ai/demos/ocr-plugins-2026/poster-v1.jpg
 ---
@@ -10,6 +10,7 @@ image: https://media.docrouter.ai/demos/ocr-plugins-2026/poster-v1.jpg
 
 <section class="enterprise-hero border-b border-slate-200/80 py-10 md:py-14">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <a href="/demos/" class="demo-back no-underline">← All demos</a>
         <p class="enterprise-section-label mb-3">Product demo · 2:26</p>
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-[#1a2b4c] mb-4 leading-tight">
             OCR plugins: your engine, in your AWS account
@@ -25,9 +26,9 @@ image: https://media.docrouter.ai/demos/ocr-plugins-2026/poster-v1.jpg
                class="enterprise-btn-primary inline-flex items-center justify-center px-7 py-3.5 rounded-lg font-semibold text-base transition-colors duration-200 no-underline">
                 Book a live demo
             </a>
-            <a href="/demo/"
+            <a href="/contact/"
                class="enterprise-btn-secondary inline-flex items-center justify-center px-7 py-3.5 rounded-lg font-semibold text-base transition-colors duration-200 no-underline">
-                Watch the main demo
+                Contact us
             </a>
         </div>
     </div>
@@ -97,10 +98,6 @@ image: https://media.docrouter.ai/demos/ocr-plugins-2026/poster-v1.jpg
                 </button></li>
             </ol>
         </section>
-
-        {% include enterprise-cta.html
-            title="Try your engines on your documents"
-            description="Book a live demo and we'll show how OCR plugins run in your AWS account, and which engine reads your documents best." %}
     </main>
 </div>
 
