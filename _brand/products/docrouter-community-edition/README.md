@@ -105,7 +105,7 @@ processing; Business Applications.
 
 ## Version details (filled in when the AMI exists)
 
-- **OS:** Amazon Linux 2023 (x86_64) · **OS user name:** `ec2-user` · **Scanning port:** 22
+- **OS:** Ubuntu 24.04 LTS (x86_64) · **OS user name:** `ubuntu` · **Scanning port:** 22
 - **Instance types:** `t3.xlarge` (evaluation), `m6i.xlarge` (recommended), `m6i.2xlarge`
 - **Security group:** TCP 443 and 80 from the buyer's network; TCP 22 for administration
 - **Access endpoint:** https, port 443, path empty
