@@ -24,6 +24,22 @@ Design: the DocRouter mark in the warm site gradient, "DocRouter" with "Communit
 in a smaller size, exactly as wide as "DocRouter". DocRouter Delta uses the same lockup with a
 blue-violet gradient and "Delta" under "DocRouter" at the same size.
 
+## Screenshots
+
+`screenshots/`, 1600 × 1000, taken from the real app by `tests-ui/demo/marketplace-ce/shoot.ts` in the
+doc-router repository (see that file to retake them):
+
+| File | Shows |
+|---|---|
+| `01-documents.png` | Document list |
+| `02-config-agent.png` | The chat agent creating a tag, schema and prompt and running the extraction |
+| `03-extraction-review.png` | Extracted fields next to the PDF, ready for review |
+| `04-schema-editor.png` | Schema editor |
+| `05-prompts.png` | Versioned prompts, with tag, schema and model |
+| `06-workflow.png` | Workflow editor (document split, OCR, LLM, Python code steps) |
+
+The data is the synthetic insurance claim set from the Datos demo.
+
 ## Listing text (Partner Central → Products and services → Product details)
 
 Check each field's character limit in the form; trim the long description if needed.
