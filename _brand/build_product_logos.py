@@ -11,6 +11,12 @@ which "Community Edition" is exactly as wide as "DocRouter".
 Writes transparent SVG + PNG into _brand/products/<product>/ and the company mark into
 _brand/products/company/, plus a preview sheet _brand/products/product-logos-preview.png.
 
+logo-aws-marketplace (640 x 320) is the AWS Marketplace product logo: the listing page shows the logo
+in a wide box at a small size, where a square lockup leaves the product line a few pixels tall. It is
+2:1, with the text taking most of the width. Community Edition: "DocRouter" over "Community Edition",
+the mark on their left, a little taller than the two lines. Delta: "DocRouterDelta" on one line, one
+word in two colours (the name rolls as one), the mark before it at 1.9 times the capitals.
+
 AWS Marketplace sizes: product logo 120-640 px, 1:1 or 2:1, transparent or white background;
 company (seller profile) logo 220 x 220 px, transparent, 10 px padding on each side.
 
@@ -52,6 +58,7 @@ class Product:
     sub_color: str  # second line on light backgrounds
     sub_color_dark: str  # second line on dark backgrounds
     wide_inline: bool = False  # wide logo: product word on the "DocRouter" line
+    marketplace_joined: bool = False  # Marketplace logo: "DocRouterDelta", one word in two colours
 
 
 PRODUCTS = (
@@ -62,7 +69,7 @@ PRODUCTS = (
     Product(
         "docrouter-delta", "DocRouter Delta", "Delta",
         stops=((0.0, "#4FB3F6"), (0.5, "#5B7CF0"), (1.0, "#7B5CE6")),
-        sub_color="#5B6CE8", sub_color_dark="#A9B6FF", wide_inline=True,
+        sub_color="#5B6CE8", sub_color_dark="#A9B6FF", wide_inline=True, marketplace_joined=True,
     ),
 )
 
@@ -84,10 +91,16 @@ def text_group(text: str, font_path: Path, cap_height: float, color: str) -> tup
     return f'<g transform="translate(0 {cap_height:.2f})">{"".join(chunks)}</g>', x
 
 
-def wordmark(p: Product, on_dark: bool, centered: bool, inline: bool = False) -> tuple[str, float, float]:
-    """"DocRouter" over the product line, or both on one line. Returns (svg, width, height)."""
+def wordmark(p: Product, on_dark: bool, centered: bool, inline: bool = False,
+             joined: bool = False) -> tuple[str, float, float]:
+    """"DocRouter" over the product line, or both on one line (``joined``: with no space between,
+    one word in two colours). Returns (svg, width, height)."""
     accent = p.sub_color_dark if on_dark else p.sub_color
     title_color = "#FFFFFF" if on_dark else NAVY
+    if joined:
+        first, fw = text_group("DocRouter", TITLE_FONT, TITLE_CAP, title_color)
+        second, sw = text_group(p.subtitle, TITLE_FONT, TITLE_CAP, accent)
+        return f'<g>{first}</g><g transform="translate({fw:.2f} 0)">{second}</g>', fw + sw, TITLE_CAP
     if inline:
         # "DocRouter Delta": one line, same size and font, the product word in the accent color.
         first, fw = text_group("DocRouter ", TITLE_FONT, TITLE_CAP, title_color)
@@ -152,6 +165,32 @@ def wide(sym: str, sym_w: float, word: str, ww: float, wh: float) -> tuple[str, 
     return body, sym_w + gap + ww, ICON_HEIGHT
 
 
+def marketplace(sym: str, sym_w: float, word: str, ww: float, wh: float) -> tuple[str, float, float]:
+    """The stacked wordmark with the mark on its left, the mark only a little taller than the two
+    lines: the text, not the mark, takes most of the width, since the listing shows the logo small."""
+    m = MARK_OVER_TEXT * wh / ICON_HEIGHT  # the mark's scale
+    mark_w, mark_h = sym_w * m, ICON_HEIGHT * m
+    gap = 0.10 * mark_h
+    body = (
+        f'<g transform="scale({m:.6f})">{sym}</g>'
+        f'<g transform="translate({mark_w + gap:.2f} {(mark_h - wh) / 2:.2f})">{word}</g>'
+    )
+    return body, mark_w + gap + ww, mark_h
+
+
+def marketplace_joined(sym: str, sym_w: float, word: str, ww: float, wh: float) -> tuple[str, float, float]:
+    """The mark before the one-line name ("DocRouterDelta"), 1.9 times the capitals' height and
+    centered on them."""
+    m = JOINED_MARK_OVER_CAPS * wh / ICON_HEIGHT
+    mark_w, mark_h = sym_w * m, ICON_HEIGHT * m
+    gap = 0.28 * wh
+    body = (
+        f'<g transform="scale({m:.6f})">{sym}</g>'
+        f'<g transform="translate({mark_w + gap:.2f} {(mark_h - wh) / 2:.2f})">{word}</g>'
+    )
+    return body, mark_w + gap + ww, mark_h
+
+
 def write(folder: Path, name: str, svg: str, px_w: int, px_h: int) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{name}.svg").write_text(svg)
@@ -163,6 +202,9 @@ def write(folder: Path, name: str, svg: str, px_w: int, px_h: int) -> Path:
 
 SQUARE = (640, 640, 40)
 WIDE = (640, 320, 28)
+MARKETPLACE = (640, 320, 16)  # AWS Marketplace: 120-640 px, 1:1 or 2:1
+MARK_OVER_TEXT = 1.25  # the Marketplace logo's mark height, relative to the two text lines
+JOINED_MARK_OVER_CAPS = 1.9  # the joined Marketplace logo's mark height, relative to the capitals
 
 
 def layouts(p: Product, raw: str, raw_w: float, on_dark: bool):
@@ -192,6 +234,13 @@ def build_product(p: Product, raw: str, raw_w: float, square_scale: float) -> li
                           fit(sq, sw, sh, *SQUARE, p.label, defs, square_scale), 640, 640), on_dark))
         out.append((write(folder, f"logo-wide{suffix}",
                           fit(wd, dw, dh, *WIDE, p.label, defs), 640, 320), on_dark))
+        if not on_dark:  # the listing page is white
+            if p.marketplace_joined:
+                mp = marketplace_joined(sym, raw_w, *wordmark(p, on_dark, centered=False, joined=True))
+            else:
+                mp = marketplace(sym, raw_w, *wordmark(p, on_dark, centered=False))
+            out.append((write(folder, "logo-aws-marketplace",
+                              fit(*mp, *MARKETPLACE, p.label, defs), 640, 320), on_dark))
         out.append((write(folder, f"mark{suffix}",
                           fit(sym, raw_w, ICON_HEIGHT, 512, 512, 24, p.label, defs), 512, 512), on_dark))
     return out

@@ -9,8 +9,9 @@ Built by `_brand/build_product_logos.py` (do not edit the files by hand). Transp
 
 | File | Size | Use |
 |---|---|---|
-| `logo-square.png` / `.svg` | 640 × 640 | Marketplace product logo (1:1); light backgrounds |
-| `logo-wide.png` / `.svg` | 640 × 320 | Marketplace product logo (2:1); website headers |
+| `logo-aws-marketplace.png` / `.svg` | 640 × 320 | **The AWS Marketplace product logo** (2:1): the listing page shows the logo small in a wide box, so the text takes most of the width |
+| `logo-square.png` / `.svg` | 640 × 640 | Square logo (1:1); light backgrounds. Too small on the Marketplace page: its product line is a few pixels tall there |
+| `logo-wide.png` / `.svg` | 640 × 320 | Wide logo (2:1); website headers |
 | `mark.png` / `.svg` | 512 × 512 | Icon |
 | `*-white.*` | same | Dark backgrounds |
 
