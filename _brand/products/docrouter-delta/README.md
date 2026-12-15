@@ -43,10 +43,12 @@ synthetic insurance claim set of the Datos demo, the same data as Community Edit
 | `04-schema-editor.png` | Schema editor (field builder) |
 | `05-prompts.png` | Versioned prompts, each with its tags, schema and Bedrock model |
 | `06-bedrock-models.png` | System > LLM providers: the Amazon Bedrock models, with Chat, tests, limits and prices |
+| `07-flow.png` | Flow editor, the Surgery schedule flow (as in doc-router): a document upload is split into pages, OCR and an LLM read each page, and Python code groups the pages by patient |
+| `08-ocr-plugins.png` | System > Plugins: the OCR engines (Amazon Textract, Mistral OCR and the embedded PDF text built in; Docling, PaddleOCR and Tesseract on AWS Lambda) |
 
 How they were taken: a copy of the developer database (`uv run db backup dev`, loaded into a
-throwaway database), the app on it with workers off, the four OCR-comparison test scans removed and the
-prompts moved off the retired Claude Haiku 4.5 in the copy, then a headless Chrome (Playwright)
+throwaway database), the app on it with workers off, the four OCR-comparison test scans removed, the
+prompts moved off the retired Claude Haiku 4.5 the development-only OCR plugin removed, and doc-router's Surgery schedule flow recreated in the copy, then a headless Chrome (Playwright)
 signed in as the admin and captured each page. The in-app name is still "Smart Document Router", as
 in Community Edition.
 
