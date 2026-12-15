@@ -38,7 +38,7 @@ synthetic insurance claim set of the Datos demo, the same data as Community Edit
 | File | Shows |
 |---|---|
 | `01-documents.png` | Document list, with tags, OCR and extraction state |
-| `02-extraction-review.png` | A scanned repair estimate next to the fields extracted from it |
+| `02-extraction-review.png` | A repair estimate (`08_estimate_summary.pdf`, case CLAIM-AUTO-0001) next to the fields extracted from it, its line items expanded |
 | `03-case.png` | A claim's case and its documents |
 | `04-schema-editor.png` | Schema editor (field builder) |
 | `05-prompts.png` | Versioned prompts, each with its tags, schema and Bedrock model |
