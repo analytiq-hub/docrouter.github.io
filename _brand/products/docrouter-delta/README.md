@@ -2,7 +2,8 @@
 
 The enterprise DocRouter on AWS Marketplace: an AMI deployed by a CloudFormation stack that also creates
 its S3 bucket, IAM role, secrets and PostgreSQL database (Aurora or RDS), or connects to the buyer's own.
-OCR with Amazon Textract and LLMs on Amazon Bedrock, through the instance's role.
+OCR with Amazon Textract; LLMs on Amazon Bedrock through the instance's role, or from other providers
+(OpenAI, Anthropic, Google Gemini and others) with the buyer's own API keys.
 
 - **Marketplace product name:** DocRouter Delta
 - **SKU:** `DOCROUTER-DELTA-AMI-CFN`
@@ -64,8 +65,8 @@ named in full the first time, as Marketplace's reviewers ask.
 **Short description**
 
 > Turn business documents into structured data in your own AWS account. DocRouter Delta reads documents
-> with Amazon Textract, extracts the fields you define with LLMs on Amazon Bedrock, and lets your team
-> review the results before they go to your systems. Deployed by CloudFormation with Aurora or RDS.
+> with Amazon Textract, extracts the fields you define with LLMs on Amazon Bedrock or the provider of
+> your choice, and lets your team review the results before they go to your systems. Deployed by CloudFormation with Aurora or RDS.
 
 **Long description**
 
@@ -74,29 +75,32 @@ named in full the first time, as Marketplace's reviewers ask.
 >
 > Documents arrive through the web app, the REST API or connectors such as an Amazon S3 bucket.
 > DocRouter Delta reads them with Amazon Textract, tags and routes them with rules, and extracts the
-> data you define with versioned prompts and JSON schemas, run by the LLMs you choose on Amazon
-> Bedrock (Anthropic Claude, OpenAI and others), or other providers with your own
-> API keys. Reviewers check and correct the extracted fields next to the document. Cases group a matter's documents; knowledge bases (pgvector) let users search and chat across
+> data you define with versioned prompts and JSON schemas, run by the LLMs you choose: on Amazon
+> Bedrock (Anthropic Claude, OpenAI and others) through the instance's IAM role, or from OpenAI,
+> Anthropic, Google Gemini, Mistral, Azure and other providers with your own API keys. Reviewers check
+> and correct the extracted fields next to the document. Cases group a matter's documents; knowledge
+> bases (pgvector) let users search and chat across
 > collections; flows chain processing steps; webhooks send results to your systems. Bulk runs process
 > thousands of documents with per-model concurrency limits, and retention rules delete what you no
 > longer need.
 >
 > A CloudFormation stack deploys everything in your AWS account: the EC2 instance, a PostgreSQL 18
 > database in Amazon Aurora Serverless v2 or Amazon RDS (or your existing one), an Amazon S3 bucket,
-> secrets in AWS Secrets Manager and a least-privilege IAM role. The instance holds no data and uses
-> no access keys; upgrading is a stack update with the new version's AMI. Encryption uses AWS-managed
+> secrets in AWS Secrets Manager and a least-privilege IAM role. The instance holds no data and needs
+> no AWS access keys; upgrading is a stack update with the new version's AMI. Encryption uses AWS-managed
 > keys or your AWS KMS key, and database connections use TLS.
 >
 > Teams are isolated by PostgreSQL row-level security. Users sign in with passwords or your identity
 > provider (OpenID Connect). Amazon Textract, Amazon Bedrock and the database are billed to your AWS
-> account at AWS's prices; your documents never leave it.
+> account at AWS's prices. With Amazon Bedrock, documents stay within AWS; an LLM provider outside AWS
+> receives the text it is asked to process and bills you directly.
 
 **Highlights**
 
-> 1. Runs entirely in your AWS account: documents in your S3 bucket, data in your Aurora or RDS database,
->    OCR and LLMs through Amazon Textract and Amazon Bedrock with no access keys.
-> 2. Extraction you control: your schemas and versioned prompts, the LLM of your choice, human review
->    next to the document, and webhooks to your systems.
+> 1. Runs in your AWS account: documents in your S3 bucket, data in your Aurora or RDS database, OCR
+>    with Amazon Textract and LLMs on Amazon Bedrock through the instance's IAM role, no AWS access keys.
+> 2. Extraction you control: your schemas and versioned prompts, LLMs on Amazon Bedrock or from OpenAI,
+>    Anthropic, Google and others with your own keys, human review, and webhooks to your systems.
 > 3. One CloudFormation stack: a new Aurora or RDS database or your own, least-privilege IAM, KMS
 >    encryption, upgrades by updating the stack.
 
