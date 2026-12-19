@@ -24,9 +24,14 @@ Private offers are available for both [DocRouter Community Edition]({{ '/docs/aw
 4. **You review and accept it** in your AWS account: check the EULA, the duration, the price per instance type and, if there is one, the payment schedule. Then choose **Accept terms** or **Accept contract**, and confirm. A confirmation page summarizes the agreement.
 5. **You install DocRouter** as described in the install guides: [Community Edition]({{ '/docs/aws-marketplace-community-edition/' | relative_url }}) or [Delta]({{ '/docs/aws-marketplace-delta/' | relative_url }}), both with CloudFormation. If DocRouter is already running in that account, accepting the offer changes its price; you don't need to launch a new instance.
 
-Sign in to the AWS account named in the offer before opening the link. In any other account, the link shows "Page not found" (404).
+<details class="my-4 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2" markdown="1">
+<summary class="cursor-pointer font-medium text-gray-700">Can't see the offer?</summary>
 
-To see the **Private offers** page, your IAM user or role needs one of the managed policies **AWSMarketplaceRead-only**, **AWSMarketplaceManageSubscriptions** or **AWSMarketplaceFullAccess**. To accept an offer, use **AWSMarketplaceManageSubscriptions** or **AWSMarketplaceFullAccess**.
+- **"Page not found" (404):** sign in to the AWS account named in the offer, then open the link again.
+- **No Private offers page, or no Accept button:** ask your AWS administrator for the **AWSMarketplaceManageSubscriptions** policy. Viewing offers alone also works with **AWSMarketplaceRead-only**.
+- **Offer expired:** contact us and we'll extend it or send a new one.
+
+</details>
 
 ## What we need from you
 
