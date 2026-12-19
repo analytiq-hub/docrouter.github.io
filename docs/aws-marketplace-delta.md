@@ -5,7 +5,9 @@ permalink: /docs/aws-marketplace-delta/
 description: "Install DocRouter Delta from AWS Marketplace with CloudFormation: Aurora Serverless v2, RDS for PostgreSQL or your own database, S3, Secrets Manager and a least-privilege IAM role. Upgrades, database operations and uninstall."
 ---
 
-<img src="{{ '/assets/images/aws-marketplace/delta/logo-wide.png' | relative_url }}" alt="DocRouter Delta" style="max-width: 320px; height: auto; display: block; margin: 0 0 1.5rem 0;" />
+<div class="not-prose max-w-md mb-6">
+  {% include aws-marketplace-card.html product="delta" %}
+</div>
 
 DocRouter Delta is the enterprise DocRouter on [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-ztcfsggkl64mc). A CloudFormation stack deploys it in your AWS account with a PostgreSQL database in Amazon Aurora or Amazon RDS (or your existing one), an Amazon S3 bucket for documents, secrets in AWS Secrets Manager and a least-privilege IAM role.
 

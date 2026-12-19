@@ -7,7 +7,7 @@ description: "Deploy DocRouter on customer-owned infrastructure with Docker Comp
 
 Deploy DocRouter on your servers (Docker Compose or Kubernetes) while connecting to managed cloud APIs for OCR, storage, email, and LLM inference.
 
-**Running on AWS?** Install DocRouter from [AWS Marketplace]({{ '/docs/aws-marketplace/' | relative_url }}) instead: a CloudFormation stack in your own AWS account, billed through AWS.
+**Running on AWS?** Install {% include aws-marketplace-chip.html product="ce" %} or {% include aws-marketplace-chip.html product="delta" %} from AWS Marketplace instead: a CloudFormation stack in your own AWS account, billed through AWS. See [AWS Marketplace]({{ '/docs/aws-marketplace/' | relative_url }}).
 
 ## Guides
 

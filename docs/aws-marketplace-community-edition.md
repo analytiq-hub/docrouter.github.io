@@ -5,7 +5,9 @@ permalink: /docs/aws-marketplace-community-edition/
 description: "Install DocRouter Community Edition from AWS Marketplace with a CloudFormation stack that creates its VPC, S3 bucket and IAM role. First sign-in, backups, upgrades and uninstall."
 ---
 
-<img src="{{ '/assets/images/aws-marketplace/community-edition/logo-wide.png' | relative_url }}" alt="DocRouter Community Edition" style="max-width: 320px; height: auto; display: block; margin: 0 0 1.5rem 0;" />
+<div class="not-prose max-w-md mb-6">
+  {% include aws-marketplace-card.html product="ce" %}
+</div>
 
 DocRouter Community Edition is the open-source DocRouter ([Apache 2.0](https://github.com/analytiq-hub/doc-router)) packaged as an AMI on [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-atvmg2emhy25w). One EC2 instance in your AWS account runs everything: the web app, the API, the background workers and the database. The database and documents are kept on the instance's encrypted disk.
 

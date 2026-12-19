@@ -62,6 +62,7 @@ description: "Get help with DocRouter—documentation, email support, and techni
                                     <a href="{{ '/contact/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline">Contact us</a> with your AWS account ID, the product (Community Edition or Delta) and its version.
                                     <a href="{{ '/docs/aws-marketplace/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline">Install guides →</a>
                                 </p>
+                                <p class="m-0 mt-2 flex flex-wrap gap-2">{% include aws-marketplace-chip.html product="ce" %}{% include aws-marketplace-chip.html product="delta" %}</p>
                             </div>
                         </div>
                     </div>

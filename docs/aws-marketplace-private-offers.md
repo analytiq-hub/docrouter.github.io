@@ -66,7 +66,7 @@ things_to_know:
   </div>
 </div>
 
-Private offers are available for both [DocRouter Community Edition]({{ '/docs/aws-marketplace-community-edition/' | relative_url }}) and [DocRouter Delta]({{ '/docs/aws-marketplace-delta/' | relative_url }}).
+Private offers are available for both products: {% include aws-marketplace-chip.html product="ce" %} and {% include aws-marketplace-chip.html product="delta" %}.
 
 ## Why buy through a private offer
 

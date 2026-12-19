@@ -149,3 +149,21 @@ reference rows between thin `slate-200` dividers: the title in navy (`text-sm fo
 hover), a short `text-xs text-slate-500` description, and on the right the domain in `text-xs
 text-slate-400` with the icon (the domain is hidden on phones; the icon stays). Copy the markup from
 `docs/aws-marketplace-private-offers.md`.
+
+## AWS Marketplace card and chip
+
+The two AWS Marketplace products are always shown the same way, and every instance links to the
+listing (new tab). Product data (names, listing URLs, logos, badges) is in `_data/aws_marketplace.yml`;
+change a URL or a badge there, once.
+
+| Include | Looks like | Use for |
+|---|---|---|
+| `aws-marketplace-card.html product="ce"` (or `"delta"`) | The listing header redrawn in the site's style: square logo tile, name, "Sold by DocRouter.AI", the listing's badges, "View on AWS Marketplace" | Top of the AWS Marketplace overview (two side by side in a `grid sm:grid-cols-2 gap-4`) and of each install guide |
+| `aws-marketplace-chip.html product="ce"` | A pill: product mark, short name, a mini "Deployed on AWS" badge, external icon | Inside sentences and small spaces: notes, pricing header, Support |
+
+- The badges copy AWS's listing labels and colors ("Deployed on AWS" `#ce567c`, "Free Trial" `#2ea597`,
+  2px border, 6px corners, 12px text). Keep them in step with what the live listing shows.
+- Don't recreate AWS's own logos or the orange purchase button. If the official "Available in AWS
+  Marketplace" badge is added (from AWS Partner Central, under AWS's trademark license), use it unaltered.
+- The chip doesn't sit well among other pill-style buttons (e.g. the home page's link pills); use a plain
+  link there.

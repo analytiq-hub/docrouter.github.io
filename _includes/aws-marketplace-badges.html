@@ -1,0 +1,18 @@
+{%- comment -%}
+  The labels an AWS Marketplace listing shows under its title, in AWS's colors (2px border, 6px
+  corners). Used by aws-marketplace-card.html and aws-marketplace-chip.html; not for direct use.
+  Params: badges (list of labels), size ("sm" for the chip), limit (show only the first N).
+{%- endcomment -%}
+{%- assign badge_limit = include.limit | default: 99 -%}
+{%- for label in include.badges limit: badge_limit -%}
+  {%- case label -%}
+    {%- when "Deployed on AWS" -%}{%- assign badge_border = "border-[#ce567c]" -%}
+    {%- when "Free Trial" -%}{%- assign badge_border = "border-[#2ea597]" -%}
+    {%- else -%}{%- assign badge_border = "border-slate-300" -%}
+  {%- endcase -%}
+  {%- if include.size == "sm" -%}
+  <span class="inline-flex items-center rounded-[5px] border-[1.5px] {{ badge_border }} bg-white px-1 text-[10px] leading-[14px] text-[#0f141a] whitespace-nowrap">{{ label }}</span>
+  {%- else -%}
+  <span class="inline-flex items-center rounded-md border-2 {{ badge_border }} bg-white px-1.5 text-xs leading-[18px] text-[#0f141a] whitespace-nowrap">{{ label }}</span>
+  {%- endif -%}
+{%- endfor -%}

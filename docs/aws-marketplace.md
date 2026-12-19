@@ -7,10 +7,12 @@ description: "Run DocRouter in your own AWS account from AWS Marketplace: DocRou
 
 DocRouter is sold on AWS Marketplace as two products. Both run in your own AWS account and Region. Your documents and extracted data stay in your environment, and the software fee appears on your AWS bill.
 
-| Product | AWS Marketplace listing | Install guide |
-| ------- | ----------------------- | ------------- |
-| **DocRouter Community Edition** | [View on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-atvmg2emhy25w) | [Community Edition on AWS Marketplace]({{ '/docs/aws-marketplace-community-edition/' | relative_url }}) |
-| **DocRouter Delta** | [View on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-ztcfsggkl64mc) | [DocRouter Delta on AWS Marketplace]({{ '/docs/aws-marketplace-delta/' | relative_url }}) |
+<div class="not-prose grid sm:grid-cols-2 gap-4 my-6">
+  {% include aws-marketplace-card.html product="ce" %}
+  {% include aws-marketplace-card.html product="delta" %}
+</div>
+
+Install guides: [Community Edition]({{ '/docs/aws-marketplace-community-edition/' | relative_url }}) · [DocRouter Delta]({{ '/docs/aws-marketplace-delta/' | relative_url }})
 
 Need a custom price, contract length or payment schedule? See [Private Offers]({{ '/docs/aws-marketplace-private-offers/' | relative_url }}).
 

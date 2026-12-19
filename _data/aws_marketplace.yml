@@ -1,0 +1,19 @@
+# DocRouter products on AWS Marketplace. Used by _includes/aws-marketplace-card.html and
+# _includes/aws-marketplace-chip.html (rules: CLAUDE.md, "AWS Marketplace card and chip").
+# badges: the labels the listing shows under its title; keep them in step with the live listing.
+ce:
+  name: "DocRouter Community Edition"
+  short_name: "Community Edition"
+  url: "https://aws.amazon.com/marketplace/pp/prodview-atvmg2emhy25w"
+  guide: "/docs/aws-marketplace-community-edition/"
+  logo: "/assets/images/aws-marketplace/community-edition/logo-square.png"
+  mark: "/assets/images/aws-marketplace/community-edition/mark.png"
+  badges: ["Deployed on AWS", "Free Trial"]
+delta:
+  name: "DocRouter Delta"
+  short_name: "DocRouter Delta"
+  url: "https://aws.amazon.com/marketplace/pp/prodview-ztcfsggkl64mc"
+  guide: "/docs/aws-marketplace-delta/"
+  logo: "/assets/images/aws-marketplace/delta/logo-square.png"
+  mark: "/assets/images/aws-marketplace/delta/mark.png"
+  badges: ["Deployed on AWS", "Free Trial"]
