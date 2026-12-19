@@ -20,6 +20,8 @@ pricing:
     text: "on each AWS Marketplace listing. For a custom price, term or payment schedule, see [Private Offers](/docs/aws-marketplace-private-offers/)."
 ---
 
+<div class="docs-compact" markdown="1">
+
 DocRouter is on AWS Marketplace as two products. Both run in your own AWS account and Region: your documents and extracted data stay in your environment, and the software fee appears on your AWS bill.
 
 <div class="not-prose grid sm:grid-cols-2 gap-4 my-6">
@@ -133,4 +135,6 @@ Both products run in the four US Regions, Canada (Central), and the main Regions
     <span class="text-xs text-slate-500">Docker Compose and Kubernetes, outside AWS Marketplace</span>
     <span class="ml-auto text-sm text-slate-400 group-hover:text-blue-600 transition-colors" aria-hidden="true">→</span>
   </a>
+</div>
+
 </div>

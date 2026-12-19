@@ -54,10 +54,12 @@ things_to_know:
     text: "you move to the public price or lose the subscription, depending on the type of agreement. Ask us about renewal before the end date."
 ---
 
+<div class="docs-compact" markdown="1">
+
 <div class="not-prose rounded-xl bg-[#1a2b4c] text-white p-6 md:p-10 mb-10">
   <p class="enterprise-section-label text-blue-300 mb-3">AWS Marketplace</p>
   <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Your terms, on your AWS bill</h2>
-  <p class="text-slate-300 leading-relaxed mb-6 max-w-2xl">
+  <p class="text-base text-slate-300 leading-relaxed mb-6 max-w-2xl">
     A private offer is a version of a DocRouter listing made for your organization alone, with a price, contract length, payment schedule or EULA negotiated with DocRouter.AI. Only the AWS accounts named in the offer can see and accept it.
   </p>
   <div class="flex flex-wrap gap-3">
@@ -166,4 +168,6 @@ things_to_know:
     <span class="text-xs text-slate-500">Where offers appear in the console</span>
     <span class="ml-auto flex items-center gap-1 text-xs text-slate-400"><span class="hidden sm:inline">docs.aws.amazon.com</span>{% include icons/external.svg class="w-3.5 h-3.5" %}</span>
   </a>
+</div>
+
 </div>

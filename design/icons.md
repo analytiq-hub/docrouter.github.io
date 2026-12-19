@@ -6,7 +6,7 @@ description: "Internal reference: the outline icons available to icon-list-panel
 sitemap: false
 noindex: true
 # Every file in _includes/icons/, without .svg. Add a name here when you add an icon.
-icons: [building, card, check, clock, cube, document, dot, external, globe, refresh, tag, trend]
+icons: [archive, building, card, check, clock, cube, database, document, dot, external, globe, key, lock, refresh, server, shield, tag, trend]
 demo_icon_list:
   - icon: clock
     title: "Icon list panel:"

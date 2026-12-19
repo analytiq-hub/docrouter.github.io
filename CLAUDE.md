@@ -167,3 +167,19 @@ change a URL or a badge there, once.
   Marketplace" badge is added (from AWS Partner Central, under AWS's trademark license), use it unaltered.
 - The chip doesn't sit well among other pill-style buttons (e.g. the home page's link pills); use a plain
   link there.
+
+## Docs tables and steps
+
+The AWS Marketplace pages use three conventions from `assets/css/enterprise.css`; use them for other
+docs pages that mix Markdown with the panels and cards above.
+
+- **Compact type.** Wrap the page's Markdown in `<div class="docs-compact" markdown="1">` … `</div>`
+  (right after the front matter, closed at the end). The docs layout is `prose-lg` (18px); this sets body
+  text to 14px, `##` to 20px and `###` to 16px, in navy, so text lines up with the 14px panels, cards and
+  tables. Blocks marked `not-prose` keep their own styles.
+- **Tables.** Put `{: .minimal-table}` on the line after a Markdown table (parameter tables with a
+  Default column: `{: .minimal-table .param-table}`): thin row dividers, small text, the same column
+  widths in every table of a kind, and on phones each row stacks (with "Default:" before the default).
+- **Numbered steps.** Write the heading without its number and give the number on the next line:
+  `### Launch the stack` then `{: .step data-step="1"}`. It gets the small outline circle used in the
+  private offers timeline.

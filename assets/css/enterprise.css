@@ -358,3 +358,104 @@
   object-fit: contain;
   display: block;
 }
+
+/* Minimal tables in docs (Markdown tables with {: .minimal-table}; parameter tables add .param-table).
+   Thin row dividers, small text; on phones each row stacks. Rules: CLAUDE.md, "Docs tables and steps". */
+.prose table.minimal-table {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 1.25rem 0 1.75rem;
+  border-top: 1px solid #e2e8f0;
+}
+.prose table.minimal-table thead th {
+  color: var(--dr-navy);
+  font-weight: 600;
+  padding: 0.625rem 1rem 0.625rem 0;
+  border-bottom: 1px solid #e2e8f0;
+  background: none;
+}
+.prose table.minimal-table tbody td {
+  color: #475569;
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+.prose table.minimal-table tbody tr { border: 0; }
+.prose table.minimal-table tbody td:first-child { color: var(--dr-navy); font-weight: 500; }
+.prose table.minimal-table tbody td:first-child strong { font-weight: 500; color: inherit; }
+.prose table.minimal-table code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #334155;
+  background: #f1f5f9;
+  border-radius: 0.25rem;
+  padding: 0.05rem 0.2rem;
+}
+.prose table.minimal-table code::before,
+.prose table.minimal-table code::after { content: none; }
+/* Same column widths in every table of a kind, so stacked tables line up. */
+@media (min-width: 640px) {
+  .prose table.minimal-table { table-layout: fixed; width: 100%; }
+  .prose table.minimal-table.param-table th:nth-child(1) { width: 30%; }
+  .prose table.minimal-table.param-table th:nth-child(2) { width: 19%; }
+  .prose table.minimal-table:not(.param-table) th:nth-child(1) { width: 22%; }
+}
+@media (max-width: 639px) {
+  .prose table.minimal-table,
+  .prose table.minimal-table tbody,
+  .prose table.minimal-table tr,
+  .prose table.minimal-table td { display: block; width: 100%; }
+  .prose table.minimal-table thead { display: none; }
+  .prose table.minimal-table tbody tr { padding: 0.75rem 0; border-bottom: 1px solid #e2e8f0; }
+  .prose table.minimal-table tbody td { border: 0; padding: 0.125rem 0; }
+  .prose table.minimal-table.param-table tbody td:nth-child(2)::before {
+    content: "Default: ";
+    color: #94a3b8;
+  }
+}
+
+/* Numbered steps in docs: "### Launch the stack {: .step data-step="1"}" gets a small outline circle,
+   as in the private offers timeline. */
+.prose h3.step { display: flex; align-items: center; gap: 0.75rem; }
+.prose h3.step::before {
+  content: attr(data-step);
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Compact docs type: wrap a docs page's Markdown in <div class="docs-compact" markdown="1">…</div> so its
+   text and headings line up with the 14px panels, cards and tables (the docs layout is prose-lg, 18px).
+   Elements inside .not-prose blocks (cards, panels, rows) keep their own styles. Used by the AWS
+   Marketplace pages; rules in CLAUDE.md, "Docs tables and steps". */
+.prose .docs-compact { font-size: 0.875rem; line-height: 1.65; color: #475569; }
+.prose .docs-compact :where(p, li):not(:where(.not-prose, .not-prose *)) { margin-top: 0.75em; margin-bottom: 0.75em; }
+.prose .docs-compact :where(ol, ul):not(:where(.not-prose, .not-prose *)) { padding-left: 1.25rem; }
+.prose .docs-compact :where(li):not(:where(.not-prose, .not-prose *)) { padding-left: 0.25rem; }
+.prose .docs-compact :where(strong):not(:where(.not-prose, .not-prose *)) { color: var(--dr-navy); font-weight: 600; }
+.prose .docs-compact :where(a):not(:where(.not-prose, .not-prose *)) { color: #2563eb; text-decoration: none; font-weight: 500; }
+.prose .docs-compact :where(a):not(:where(.not-prose, .not-prose *)):hover { color: #1e40af; }
+.prose .docs-compact :where(h2):not(:where(.not-prose, .not-prose *)) {
+  font-size: 1.25rem; line-height: 1.4; font-weight: 700; color: var(--dr-navy);
+  margin-top: 2.5rem; margin-bottom: 0.75rem;
+}
+.prose .docs-compact :where(h3):not(:where(.not-prose, .not-prose *)) {
+  font-size: 1rem; line-height: 1.5; font-weight: 600; color: var(--dr-navy);
+  margin-top: 1.75rem; margin-bottom: 0.5rem;
+}
+.prose .docs-compact > :first-child { margin-top: 0; }
+.prose .docs-compact :where(code):not(:where(.not-prose, .not-prose *)) {
+  font-family: "JetBrains Mono", monospace; font-size: 0.8125rem; font-weight: 400;
+  color: #334155; background: #f1f5f9; border-radius: 0.25rem; padding: 0.05rem 0.2rem;
+}
+.prose .docs-compact :where(code):not(:where(.not-prose, .not-prose *))::before, .prose .docs-compact :where(code):not(:where(.not-prose, .not-prose *))::after { content: none; }
