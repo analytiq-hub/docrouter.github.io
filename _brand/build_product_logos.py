@@ -5,8 +5,10 @@ Both products use the same lockup around the traced head mark from build_logos.p
 with the product line under it. The product line is set in one size for both products, the size at
 which "Community Edition" is exactly as wide as "DocRouter".
 - DocRouter Community Edition: warm site gradient, "Community Edition".
-- DocRouter Delta: a cooler, richer blue-violet gradient, "Delta". In the wide (horizontal) logo
-  Delta reads "DocRouter Delta" on one line, centered on the mark.
+- DocRouter Delta: the same colors as Community Edition (the products are not told apart by color),
+  "Delta". In the square logo "Delta" is set in the title font, larger (1.7 times the shared product
+  line), so the short word fills the line. In the wide (horizontal) logo Delta reads "DocRouter Delta"
+  on one line, centered on the mark.
 
 Writes transparent SVG + PNG into _brand/products/<product>/ and the company mark into
 _brand/products/company/, plus a preview sheet _brand/products/product-logos-preview.png.
@@ -58,6 +60,8 @@ class Product:
     sub_color: str  # second line on light backgrounds
     sub_color_dark: str  # second line on dark backgrounds
     wide_inline: bool = False  # wide logo: product word on the "DocRouter" line
+    sub_font: Path = SUB_FONT  # square logo: the product line's font
+    sub_scale: float = 1.0  # square logo: the product line's size, relative to the shared size
     marketplace_joined: bool = False  # Marketplace logo: "DocRouterDelta", one word in two colours
 
 
@@ -68,8 +72,8 @@ PRODUCTS = (
     ),
     Product(
         "docrouter-delta", "DocRouter Delta", "Delta",
-        stops=((0.0, "#4FB3F6"), (0.5, "#5B7CF0"), (1.0, "#7B5CE6")),
-        sub_color="#5B6CE8", sub_color_dark="#A9B6FF", wide_inline=True, marketplace_joined=True,
+        stops=GRADIENT_STOPS, sub_color="#FF7A45", sub_color_dark="#FFB27A",
+        wide_inline=True, marketplace_joined=True, sub_font=TITLE_FONT, sub_scale=1.7,
     ),
 )
 
@@ -108,9 +112,10 @@ def wordmark(p: Product, on_dark: bool, centered: bool, inline: bool = False,
         return f'<g>{first}</g><g transform="translate({fw:.2f} 0)">{second}</g>', fw + sw, TITLE_CAP
     title, tw = text_group("DocRouter", TITLE_FONT, TITLE_CAP, title_color)
     # One product-line size for all products: "Community Edition" exactly as wide as "DocRouter".
+    # A product can scale it and change its font (Delta: a short word, larger, in the title font).
     _, ref_w = text_group("Community Edition", SUB_FONT, 100.0, accent)
-    sub_cap = 100.0 * tw / ref_w
-    sub, sw = text_group(p.subtitle, SUB_FONT, sub_cap, accent)
+    sub_cap = 100.0 * tw / ref_w * p.sub_scale
+    sub, sw = text_group(p.subtitle, p.sub_font, sub_cap, accent)
     sx = (tw - sw) / 2 if centered else 0.0
     sub_y = TITLE_CAP + LINE_GAP
     body = f'<g>{title}</g><g transform="translate({sx:.2f} {sub_y:.2f})">{sub}</g>'

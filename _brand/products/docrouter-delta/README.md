@@ -26,10 +26,12 @@ Built by `_brand/build_product_logos.py` (do not edit the files by hand). Transp
 | `mark.png` / `.svg` | 512 × 512 | Icon |
 | `*-white.*` | same | Dark backgrounds |
 
-Design: the same lockup as DocRouter Community Edition, with a blue-violet gradient on the mark.
-Square (stacked) logo: "DocRouter" with "Delta" under it, at the size of "Community Edition".
-Wide (horizontal) logo: "DocRouter Delta" on one line, centered on the mark, "Delta" in the accent
-color.
+Design: the same lockup and the same colors as DocRouter Community Edition (warm gradient on the mark,
+"Delta" in the same coral, #FF7A45; #FFB27A on dark backgrounds): the products are not told apart by
+color. Square (stacked) logo: "DocRouter" with "Delta" under it, in the title font at 1.7 times the
+size of "Community Edition", so the short word fills the line. Wide (horizontal) logo: "DocRouter
+Delta" on one line, centered on the mark, "Delta" in the accent color. The Marketplace logo
+(logo-aws-marketplace) changed color with it: upload the new one in the seller portal.
 
 ## Screenshots
 

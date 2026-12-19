@@ -22,8 +22,9 @@ Built by `_brand/build_product_logos.py` (do not edit the files by hand). Transp
 | `*-white.*` | same | Dark backgrounds |
 
 Design: the DocRouter mark in the warm site gradient, "DocRouter" with "Community Edition" under it
-in a smaller size, exactly as wide as "DocRouter". DocRouter Delta uses the same lockup with a
-blue-violet gradient and "Delta" under "DocRouter" at the same size.
+in a smaller size, exactly as wide as "DocRouter". DocRouter Delta uses the same lockup and the
+same colors (the products are not told apart by color), with "Delta" under "DocRouter", larger and in
+the title font.
 
 ## Screenshots
 
