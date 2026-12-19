@@ -99,3 +99,37 @@ _includes/
 4. **Document customizations** - Add comments explaining site-specific additions
 
 This architecture allows for easy theme updates while preserving site customizations.
+## Panel styles
+
+Two includes render a list of labelled items as one panel: a white `enterprise-card`, two columns on
+desktop, one on phones. First used on `docs/aws-marketplace-private-offers.md`.
+
+| Include | Icons | Use for |
+|---|---|---|
+| `icon-list-panel.html` | Thin light-grey outlines (`text-slate-400`, stroke 1.25), no tile or background | Benefits and facts ("Why buy", "Things to know") |
+| `checklist-panel.html` | A blue check on every item (`text-blue-600`, stroke 2) | What the reader must provide or do ("What we need from you") |
+
+Not for parameters, settings or API fields: use a table or plain bullets.
+
+Items live in the page's front matter (or `_data/`), and the page calls the include:
+
+```yaml
+things_to_know:
+  - icon: clock
+    title: "Expiry:"
+    text: "every offer has an expiration date. [Contact us](/contact/) to extend it."
+```
+```liquid
+{% include icon-list-panel.html items=page.things_to_know %}
+{% include checklist-panel.html items=page.needs %}
+```
+
+- `title` is the bold lead-in (plain text; add the colon yourself). `text` takes Markdown; bold and links
+  are styled to match. Quote both in YAML, since they often contain colons.
+- With an odd number of items the last one spans both columns; pass `span_last=false` to stop that
+  (for a short last item). `wide: true` makes any single item span.
+- `icon` is a file name in `_includes/icons/` without `.svg`, or `none`. A misspelled name fails the
+  build. All icons are shown at `/design/icons/` (an unlisted, noindex page). Icons are Heroicons
+  outline; name them for the picture (`clock`), not one page's meaning (`expiry`). To add one, copy its
+  path into a new file in `_includes/icons/` and add the name to the `icons:` list in `design/icons.md`.
+- Keep a panel to about 4–8 items, each one or two sentences.

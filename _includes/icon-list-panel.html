@@ -1,0 +1,43 @@
+{%- comment -%}
+  Icon list panel: one card, a two-column list, each item an outline icon, a bold lead-in and text.
+  Design rules: CLAUDE.md, "Panel styles". Icons: _includes/icons/ (all shown at /design/icons/).
+
+  Usage:
+    {% include icon-list-panel.html items=page.things_to_know %}
+
+  Parameters:
+    items      Required. A list, usually from front matter or _data/. Each item:
+                 title  Bold lead-in (plain text; include its colon if you want one).
+                 text   The rest of the sentence. Markdown allowed (**bold**, [links](/url/)).
+                 icon   Optional. A file name in _includes/icons/ without .svg, or "none".
+                 wide   Optional. true makes this item span both columns.
+    icon       Optional. Default icon for items that name none (default: "dot").
+    tone       Optional. "muted" (default): thin light-grey outlines that stay in the background.
+                         "accent": heavier blue icons, as in checklist-panel.html.
+    span_last  Optional. With an odd number of items, the last one spans both columns.
+               Pass span_last=false to keep it in one column.
+{%- endcomment -%}
+{%- assign items = include.items -%}
+{%- assign odd = items.size | modulo: 2 -%}
+{%- if include.tone == "accent" -%}
+  {%- assign icon_class = "w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" -%}
+  {%- assign icon_stroke = 2 -%}
+{%- else -%}
+  {%- assign icon_class = "w-5 h-5 text-slate-400 flex-shrink-0 mt-0.5" -%}
+  {%- assign icon_stroke = 1.25 -%}
+{%- endif -%}
+<div class="not-prose enterprise-card p-5 md:p-6 my-6">
+  <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-4 list-none p-0 m-0">
+  {%- for it in items -%}
+    {%- assign span = it.wide -%}
+    {%- if forloop.last and odd == 1 and include.span_last != false -%}{%- assign span = true -%}{%- endif -%}
+    {%- assign icon_name = it.icon | default: include.icon | default: "dot" %}
+    <li class="flex gap-3{% if span %} sm:col-span-2{% endif %}">
+      {%- unless icon_name == "none" %}
+      {% include icons/{{ icon_name }}.svg class=icon_class stroke=icon_stroke %}
+      {%- endunless %}
+      <p class="text-sm text-slate-600 m-0"><strong class="text-[#1a2b4c]">{{ it.title }}</strong> {{ it.text | markdownify | remove: "<p>" | remove: "</p>" | replace: "<strong>", '<strong class="text-[#1a2b4c]">' | replace: "<a ", '<a class="text-blue-600 hover:text-blue-800 no-underline font-medium" ' | strip }}</p>
+    </li>
+  {%- endfor %}
+  </ul>
+</div>

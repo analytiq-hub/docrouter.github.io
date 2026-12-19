@@ -1,0 +1,12 @@
+{%- comment -%}
+  Checklist panel: the icon list panel with a blue check on every item. Use it for what the reader
+  must provide or do; use icon-list-panel.html for benefits and facts. Design rules: CLAUDE.md,
+  "Panel styles".
+
+  Usage:
+    {% include checklist-panel.html items=page.needs %}
+
+  Parameters: items and span_last, as in icon-list-panel.html. Items take title, text and wide;
+  an item's own icon still wins over the check, if you ever need that.
+{%- endcomment -%}
+{%- include icon-list-panel.html items=include.items icon="check" tone="accent" span_last=include.span_last -%}

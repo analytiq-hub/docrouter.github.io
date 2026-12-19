@@ -14,6 +14,11 @@
 <meta name="google-site-verification" content="{{ site.google_site_verification }}">
 {%- endif -%}
 
+<!-- Internal pages (e.g. /design/icons/): front matter noindex: true keeps them out of search engines -->
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+
 <!-- JSON-LD structured data -->
 {%- include json-ld.html -%}
 

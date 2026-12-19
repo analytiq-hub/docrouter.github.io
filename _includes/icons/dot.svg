@@ -1,0 +1,2 @@
+{%- comment -%} A plain dot: the fallback when an item names no icon. Params: class (stroke is fixed so the dot stays visible). {%- endcomment -%}
+<svg class="{{ include.class }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 12h.01"/></svg>
