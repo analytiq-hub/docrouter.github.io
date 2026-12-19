@@ -146,10 +146,24 @@ Private offers are available for both [DocRouter Community Edition]({{ '/docs/aw
 
 ## AWS documentation
 
-- [Private offers in AWS Marketplace ↗](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html){:target="_blank" rel="noopener"}: the AWS Marketplace Buyer Guide
-- [Viewing and subscribing to a private offer ↗](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers-subscribing.html){:target="_blank" rel="noopener"}: step by step, by product type
-- [Private offers page ↗](https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-offers-page.html){:target="_blank" rel="noopener"}: where offers appear in the console
+<div class="not-prose my-6 divide-y divide-slate-200 border-y border-slate-200">
+  <a href="https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html" target="_blank" rel="noopener noreferrer" class="group flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-3 no-underline">
+    <span class="text-sm font-medium text-[#1a2b4c] group-hover:text-blue-600 transition-colors">Private offers in AWS Marketplace</span>
+    <span class="text-xs text-slate-500">AWS Marketplace Buyer Guide</span>
+    <span class="ml-auto flex items-center gap-1 text-xs text-slate-400"><span class="hidden sm:inline">docs.aws.amazon.com</span>{% include icons/external.svg class="w-3.5 h-3.5" %}</span>
+  </a>
+  <a href="https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers-subscribing.html" target="_blank" rel="noopener noreferrer" class="group flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-3 no-underline">
+    <span class="text-sm font-medium text-[#1a2b4c] group-hover:text-blue-600 transition-colors">Viewing and subscribing to a private offer</span>
+    <span class="text-xs text-slate-500">Step by step, by product type</span>
+    <span class="ml-auto flex items-center gap-1 text-xs text-slate-400"><span class="hidden sm:inline">docs.aws.amazon.com</span>{% include icons/external.svg class="w-3.5 h-3.5" %}</span>
+  </a>
+  <a href="https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-offers-page.html" target="_blank" rel="noopener noreferrer" class="group flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-3 no-underline">
+    <span class="text-sm font-medium text-[#1a2b4c] group-hover:text-blue-600 transition-colors">Private offers page</span>
+    <span class="text-xs text-slate-500">Where offers appear in the console</span>
+    <span class="ml-auto flex items-center gap-1 text-xs text-slate-400"><span class="hidden sm:inline">docs.aws.amazon.com</span>{% include icons/external.svg class="w-3.5 h-3.5" %}</span>
+  </a>
+</div>
 
-<p class="not-prose mt-10 pt-6 border-t border-slate-200 text-slate-600">
+<p class="not-prose mt-8 text-slate-600">
   Ready? <a href="{{ '/contact/' | relative_url }}" class="font-semibold text-blue-600 hover:text-blue-800 no-underline">Request a private offer →</a>
 </p>

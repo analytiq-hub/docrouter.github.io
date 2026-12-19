@@ -138,3 +138,14 @@ things_to_know:
   one should read differently (the pricing models on the private offers page).
 - Side notes that apply to a whole panel (who bills what, exceptions) go under it as a small
   `text-xs text-slate-500` line, not as another item.
+
+## External links
+
+Links that leave the site open in a new tab (`target="_blank" rel="noopener noreferrer"`) and carry the
+`external` icon (`{% include icons/external.svg class="w-3.5 h-3.5" %}`), never a typed `↗`.
+
+A list of external references (e.g. "AWS documentation" on the private offers page) is a set of
+reference rows between thin `slate-200` dividers: the title in navy (`text-sm font-medium`, blue on
+hover), a short `text-xs text-slate-500` description, and on the right the domain in `text-xs
+text-slate-400` with the icon (the domain is hidden on phones; the icon stays). Copy the markup from
+`docs/aws-marketplace-private-offers.md`.
