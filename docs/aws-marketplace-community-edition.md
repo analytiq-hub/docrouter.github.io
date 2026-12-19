@@ -119,4 +119,4 @@ Back up first. Then:
 
 ## Release notes and support
 
-Each version's release notes are on the [AWS Marketplace listing](https://aws.amazon.com/marketplace/pp/prodview-atvmg2emhy25w). For help, email [andrei@docrouter.ai](mailto:andrei@docrouter.ai) with your AWS account ID and the version, or see [Support]({{ '/support/' | relative_url }}).
+Each version's release notes are on the [AWS Marketplace listing](https://aws.amazon.com/marketplace/pp/prodview-atvmg2emhy25w). For help, [contact us]({{ '/contact/' | relative_url }}) with your AWS account ID and the version.

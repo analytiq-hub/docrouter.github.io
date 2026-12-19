@@ -138,4 +138,4 @@ Kept on purpose: the S3 bucket, the application secret in Secrets Manager and th
 
 ## Release notes and support
 
-Each version's release notes are on the [AWS Marketplace listing](https://aws.amazon.com/marketplace/pp/prodview-ztcfsggkl64mc). For help, email [andrei@docrouter.ai](mailto:andrei@docrouter.ai) with your AWS account ID and the version, or see [Support]({{ '/support/' | relative_url }}).
+Each version's release notes are on the [AWS Marketplace listing](https://aws.amazon.com/marketplace/pp/prodview-ztcfsggkl64mc). For help, [contact us]({{ '/contact/' | relative_url }}) with your AWS account ID and the version.

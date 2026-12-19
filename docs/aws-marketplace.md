@@ -58,7 +58,7 @@ Amazon Bedrock models differ by Region. After installing, **Check AWS setup** (S
 
 ## Support
 
-Email [andrei@docrouter.ai](mailto:andrei@docrouter.ai) with your AWS account ID, the product and the version. See also [Support]({{ '/support/' | relative_url }}).
+[Contact us]({{ '/contact/' | relative_url }}) with your AWS account ID, the product and the version.
 
 ## Related
 
