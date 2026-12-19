@@ -3,60 +3,113 @@ layout: docs
 title: "AWS Marketplace"
 permalink: /docs/aws-marketplace/
 description: "Run DocRouter in your own AWS account from AWS Marketplace: DocRouter Community Edition and DocRouter Delta, billed through your AWS account."
+choose:
+  - title: "Community Edition:"
+    text: "a self-contained deployment on one instance, for an evaluation, a team or a department."
+  - title: "Delta:"
+    text: "a managed database with RDS backups and scaling, documents in S3, cases, row-level security between teams, sign-in through your identity provider (OpenID Connect), and upgrades by stack update."
+pricing:
+  - icon: card
+    title: "Billed through your AWS account:"
+    text: "an hourly software fee per instance type, or a 12-month contract, plus the AWS resources you run (EC2, and for Delta the database)."
+  - icon: clock
+    title: "14-day free trial:"
+    text: "of the software fee. AWS resources are billed during the trial."
+  - icon: tag
+    title: "Prices:"
+    text: "on each AWS Marketplace listing. For a custom price, term or payment schedule, see [Private Offers](/docs/aws-marketplace-private-offers/)."
 ---
 
-DocRouter is sold on AWS Marketplace as two products. Both run in your own AWS account and Region. Your documents and extracted data stay in your environment, and the software fee appears on your AWS bill.
+DocRouter is on AWS Marketplace as two products. Both run in your own AWS account and Region: your documents and extracted data stay in your environment, and the software fee appears on your AWS bill.
 
 <div class="not-prose grid sm:grid-cols-2 gap-4 my-6">
   {% include aws-marketplace-card.html product="ce" %}
   {% include aws-marketplace-card.html product="delta" %}
 </div>
 
-Install guides: [Community Edition]({{ '/docs/aws-marketplace-community-edition/' | relative_url }}) · [DocRouter Delta]({{ '/docs/aws-marketplace-delta/' | relative_url }})
-
-Need a custom price, contract length or payment schedule? See [Private Offers]({{ '/docs/aws-marketplace-private-offers/' | relative_url }}).
+<p class="not-prose flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+  <span>Guides:</span>
+  <a href="{{ '/docs/aws-marketplace-community-edition/' | relative_url }}" class="font-medium text-blue-600 hover:text-blue-800 no-underline">Community Edition →</a>
+  <a href="{{ '/docs/aws-marketplace-delta/' | relative_url }}" class="font-medium text-blue-600 hover:text-blue-800 no-underline">DocRouter Delta →</a>
+  <a href="{{ '/docs/aws-marketplace-private-offers/' | relative_url }}" class="font-medium text-blue-600 hover:text-blue-800 no-underline">Private offers →</a>
+</p>
 
 ## Which product?
 
-| | Community Edition | Delta |
-| --- | --- | --- |
-| **Delivery** | AMI with CloudFormation: the stack creates a VPC (or uses yours), an S3 bucket, an IAM role and the instance | AMI with CloudFormation: the stack also creates the database, or connects to yours |
-| **Where data lives** | On the EC2 instance's encrypted disk (database and documents) | Documents in an Amazon S3 bucket; everything else in PostgreSQL. The instance holds no data |
-| **Database** | MongoDB on the instance | PostgreSQL 18 in Amazon Aurora Serverless v2 or Amazon RDS, created by the stack, or your existing Aurora or RDS PostgreSQL database |
-| **OCR and LLMs** | Amazon Textract and Amazon Bedrock through the instance's IAM role; other LLM providers with your own API keys | Amazon Textract and Amazon Bedrock through the instance's IAM role; OpenAI, Anthropic, Google Gemini, Mistral, Azure and other providers with your own API keys |
-| **Upgrades** | On the instance: `sudo docrouter-upgrade vX.Y.Z` | Update the stack with the new version's AMI; the instance is replaced and the data stays |
-| **Backups** | `sudo docrouter-backup` over SSH (daily backups kept on the instance) | Managed by Amazon RDS (automated backups, snapshots) |
-| **Instance types** | t3.xlarge (evaluation), m6i.xlarge (recommended), m6i.2xlarge, m7i.xlarge, m7i.2xlarge | m6i.large (minimum), m6i.xlarge (recommended), m6i.2xlarge, m7i.xlarge, m7i.2xlarge |
-| **Source** | Open source ([Apache 2.0](https://github.com/analytiq-hub/doc-router)) | Proprietary |
+<div class="not-prose my-6 divide-y divide-slate-200 border-y border-slate-200 text-sm">
+  <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
+    <span class="hidden sm:block"></span>
+    <span class="font-semibold text-[#1a2b4c]">Community Edition</span>
+    <span class="font-semibold text-[#1a2b4c]">Delta</span>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
+    <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">Delivery</span>
+    <span class="text-slate-600">CloudFormation: a VPC (or yours), an S3 bucket, an IAM role and the instance</span>
+    <span class="text-slate-600">CloudFormation: the same, plus a new database or a connection to yours</span>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
+    <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">Where data lives</span>
+    <span class="text-slate-600">On the instance's encrypted disk: the database and documents</span>
+    <span class="text-slate-600">Documents in Amazon S3, everything else in PostgreSQL; the instance holds no data</span>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
+    <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">Database</span>
+    <span class="text-slate-600">MongoDB on the instance</span>
+    <span class="text-slate-600">PostgreSQL 18 in Aurora Serverless v2 or RDS, or your existing Aurora or RDS PostgreSQL</span>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
+    <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">OCR and LLMs</span>
+    <span class="text-slate-600">Amazon Textract and Amazon Bedrock through the instance's IAM role; other LLM providers with your own API keys</span>
+    <span class="text-slate-600">Amazon Textract and Amazon Bedrock through the instance's IAM role; OpenAI, Anthropic, Google Gemini, Mistral, Azure and others with your own API keys</span>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
+    <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">Upgrades</span>
+    <span class="text-slate-600">On the instance: <code class="font-mono text-[12px] text-slate-700 bg-slate-100 rounded px-1">sudo docrouter-upgrade vX.Y.Z</code></span>
+    <span class="text-slate-600">Update the stack with the new AMI; the instance is replaced, the data stays</span>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
+    <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">Backups</span>
+    <span class="text-slate-600"><code class="font-mono text-[12px] text-slate-700 bg-slate-100 rounded px-1">sudo docrouter-backup</code> over SSH; daily backups kept on the instance</span>
+    <span class="text-slate-600">Amazon RDS automated backups and snapshots</span>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
+    <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">Instance types</span>
+    <span class="text-slate-600">t3.xlarge (evaluation), m6i.xlarge (recommended), m6i.2xlarge, m7i.xlarge, m7i.2xlarge</span>
+    <span class="text-slate-600">m6i.large (minimum), m6i.xlarge (recommended), m6i.2xlarge, m7i.xlarge, m7i.2xlarge</span>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
+    <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">Source</span>
+    <span class="text-slate-600">Open source (<a href="https://github.com/analytiq-hub/doc-router" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 no-underline">Apache 2.0</a>)</span>
+    <span class="text-slate-600">Proprietary</span>
+  </div>
+</div>
 
-Choose **Community Edition** for a self-contained deployment on one instance: an evaluation, a team, or a department. Choose **Delta** when you want a managed database with RDS backups and scaling, documents in S3, cases, PostgreSQL row-level security between teams, sign-in through your identity provider (OpenID Connect), and upgrades by stack update.
+{% include icon-list-panel.html items=page.choose icon="none" panel_class="rounded-xl border border-blue-100 bg-[#f0f7ff]" %}
 
 ## Pricing and free trial
 
-Both products are billed through your AWS account: an hourly software fee per instance type, or a 12-month contract, plus the AWS resources you run (EC2, and for Delta the database). Both offer a 14-day free trial of the software fee; AWS resources are billed during the trial. Current prices are on each AWS Marketplace listing.
+{% include icon-list-panel.html items=page.pricing %}
 
-Amazon Textract, Amazon Bedrock and the other AWS services DocRouter calls are billed by AWS at AWS's prices. LLM providers outside AWS bill you directly.
+<p class="not-prose -mt-3 mb-6 text-xs text-slate-500">Amazon Textract, Amazon Bedrock and the other AWS services DocRouter calls are billed by AWS at AWS’s prices. LLM providers outside AWS bill you directly.</p>
 
 ## AWS Regions
 
-| Region | Community Edition | Delta |
-| ------ | :---------------: | :---: |
-| US East (N. Virginia) `us-east-1` | ✓ | ✓ |
-| US East (Ohio) `us-east-2` | ✓ | ✓ |
-| US West (N. California) `us-west-1` | ✓ | ✓ |
-| US West (Oregon) `us-west-2` | ✓ | ✓ |
-| Canada (Central) `ca-central-1` | ✓ | ✓ |
-| Europe (Ireland) `eu-west-1` | ✓ | ✓ |
-| Europe (London) `eu-west-2` | ✓ | ✓ |
-| Europe (Paris) `eu-west-3` | ✓ | ✓ |
-| Europe (Frankfurt) `eu-central-1` | ✓ | ✓ |
-| Asia Pacific (Tokyo) `ap-northeast-1` | | ✓ |
-| Asia Pacific (Seoul) `ap-northeast-2` | ✓ | ✓ |
-| Asia Pacific (Mumbai) `ap-south-1` | | ✓ |
-| Asia Pacific (Singapore) `ap-southeast-1` | ✓ | ✓ |
-| Asia Pacific (Sydney) `ap-southeast-2` | ✓ | ✓ |
+Both products run in the four US Regions, Canada (Central), and the main Regions in Europe and Asia Pacific. Each listing shows its current Regions in the Pricing tab, under "AWS Region of your deployment".
 
-Amazon Bedrock models differ by Region. After installing, **Check AWS setup** (System > AWS) shows which models your account can call.
+<div class="not-prose my-6 divide-y divide-slate-200 border-y border-slate-200">
+  <a href="https://aws.amazon.com/marketplace/pp/prodview-atvmg2emhy25w" target="_blank" rel="noopener noreferrer" class="group flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-3 no-underline">
+    <span class="text-sm font-medium text-[#1a2b4c] group-hover:text-blue-600 transition-colors">DocRouter Community Edition</span>
+    <span class="text-xs text-slate-500">Regions: the listing’s Pricing tab</span>
+    <span class="ml-auto flex items-center gap-1 text-xs text-slate-400"><span class="hidden sm:inline">aws.amazon.com</span>{% include icons/external.svg class="w-3.5 h-3.5" %}</span>
+  </a>
+  <a href="https://aws.amazon.com/marketplace/pp/prodview-ztcfsggkl64mc" target="_blank" rel="noopener noreferrer" class="group flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-3 no-underline">
+    <span class="text-sm font-medium text-[#1a2b4c] group-hover:text-blue-600 transition-colors">DocRouter Delta</span>
+    <span class="text-xs text-slate-500">Regions: the listing’s Pricing tab</span>
+    <span class="ml-auto flex items-center gap-1 text-xs text-slate-400"><span class="hidden sm:inline">aws.amazon.com</span>{% include icons/external.svg class="w-3.5 h-3.5" %}</span>
+  </a>
+</div>
+
+<p class="not-prose -mt-3 mb-6 text-xs text-slate-500">Amazon Bedrock models differ by Region. After installing, Check AWS setup (System &gt; AWS) shows which models your account can call.</p>
 
 ## Support
 
@@ -64,6 +117,20 @@ Amazon Bedrock models differ by Region. After installing, **Check AWS setup** (S
 
 ## Related
 
-- [AWS Configuration]({{ '/docs/aws-configuration/' | relative_url }}): Amazon Bedrock model access and Amazon SES setup
-- [LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }}): LLM providers and API keys
-- [On-Prem Installation]({{ '/docs/on-prem-installation/' | relative_url }}): Docker Compose and Kubernetes, outside AWS Marketplace
+<div class="not-prose my-6 divide-y divide-slate-200 border-y border-slate-200">
+  <a href="{{ '/docs/aws-configuration/' | relative_url }}" class="group flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-3 no-underline">
+    <span class="text-sm font-medium text-[#1a2b4c] group-hover:text-blue-600 transition-colors">AWS Configuration</span>
+    <span class="text-xs text-slate-500">Amazon Bedrock model access and Amazon SES setup</span>
+    <span class="ml-auto text-sm text-slate-400 group-hover:text-blue-600 transition-colors" aria-hidden="true">→</span>
+  </a>
+  <a href="{{ '/docs/llm-configuration/' | relative_url }}" class="group flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-3 no-underline">
+    <span class="text-sm font-medium text-[#1a2b4c] group-hover:text-blue-600 transition-colors">LLM Configuration</span>
+    <span class="text-xs text-slate-500">LLM providers and API keys</span>
+    <span class="ml-auto text-sm text-slate-400 group-hover:text-blue-600 transition-colors" aria-hidden="true">→</span>
+  </a>
+  <a href="{{ '/docs/on-prem-installation/' | relative_url }}" class="group flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-3 no-underline">
+    <span class="text-sm font-medium text-[#1a2b4c] group-hover:text-blue-600 transition-colors">On-Prem Installation</span>
+    <span class="text-xs text-slate-500">Docker Compose and Kubernetes, outside AWS Marketplace</span>
+    <span class="ml-auto text-sm text-slate-400 group-hover:text-blue-600 transition-colors" aria-hidden="true">→</span>
+  </a>
+</div>
