@@ -7,6 +7,8 @@ description: "Configure AWS for DocRouter on-prem: account setup, IAM user/role 
 
 Provision and connect AWS so DocRouter can use S3, Textract, optional SES, and optional Bedrock. Install the app first via [Docker Compose]({{ '/docs/docker-compose-install/' | relative_url }}) or [Kubernetes]({{ '/docs/kubernetes-install/' | relative_url }}). Overview: [On-Prem Installation]({{ '/docs/on-prem-installation/' | relative_url }}).
 
+Installing from [AWS Marketplace]({{ '/docs/aws-marketplace/' | relative_url }})? The CloudFormation stacks create the S3 bucket and a least-privilege IAM role for you. From this page you only need [Bedrock model access](#bedrock-model-access) and [SES setup](#ses-setup-optional).
+
 ## Step 1 — Create an AWS account
 
 1. Go to [https://aws.amazon.com](https://aws.amazon.com) and create an account (or use an existing organizational account).

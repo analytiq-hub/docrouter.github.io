@@ -49,6 +49,21 @@ description: "Get help with DocRouter—documentation, email support, and techni
                                 </a>
                             </div>
                         </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="solution-challenge-icon solution-challenge-icon--inline text-blue-600 flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-[#1a2b4c] m-0 mb-1">AWS Marketplace buyers</p>
+                                <p class="text-slate-600 text-sm m-0">
+                                    Email <a href="mailto:andrei@docrouter.ai?subject=AWS Marketplace support" class="text-blue-600 hover:text-blue-800 no-underline">andrei@docrouter.ai</a> with your AWS account ID, the product (Community Edition or Delta) and its version.
+                                    <a href="{{ '/docs/aws-marketplace/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline">Install guides →</a>
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

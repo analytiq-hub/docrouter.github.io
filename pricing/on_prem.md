@@ -11,6 +11,7 @@ description: "DocRouter on-premises / on-VPC pricing. Deploy DocRouter inside yo
         <h1 class="text-4xl md:text-5xl font-bold text-[#1a2b4c] mb-4">On-premises plans</h1>
         <p class="text-lg text-slate-600 max-w-2xl mx-auto">
             Deploy DocRouter inside your cloud or data center with your own LLM APIs. For hosted plans, see <a href="{{ '/pricing/saas/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">SAAS pricing</a>.
+            Running on AWS? DocRouter is also on <a href="{{ '/docs/aws-marketplace/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">AWS Marketplace</a>: hourly or 12-month billing through your AWS account, a 14-day free trial, and <a href="{{ '/docs/aws-marketplace-private-offers/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">private offers</a>.
         </p>
     </div>
 </section>

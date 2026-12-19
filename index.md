@@ -423,6 +423,10 @@ image: /assets/images/og-default.png
                                class="inline-flex items-center whitespace-nowrap text-blue-300 hover:text-white font-medium text-sm no-underline transition-colors">
                                 On-prem deployment →
                             </a>
+                            <a href="{{ '/docs/aws-marketplace/' | relative_url }}"
+                               class="inline-flex items-center whitespace-nowrap text-blue-300 hover:text-white font-medium text-sm no-underline transition-colors">
+                                AWS Marketplace →
+                            </a>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -488,6 +492,7 @@ image: /assets/images/og-default.png
                            rel="noopener noreferrer"
                            class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline px-3 py-1.5 rounded-md bg-blue-50">GitHub</a>
                         <a href="{{ '/docs/on-prem-installation/' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline px-3 py-1.5 rounded-md bg-blue-50">Install docs</a>
+                        <a href="{{ '/docs/aws-marketplace/' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline px-3 py-1.5 rounded-md bg-blue-50">AWS Marketplace</a>
                         <a href="{{ '/docs/rest-api/' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline px-3 py-1.5 rounded-md bg-blue-50">API docs</a>
                     </div>
                 </div>

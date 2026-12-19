@@ -165,6 +165,16 @@ header_pages:
             url: "/docs/cursor"
           - title: "GitHub Copilot"
             url: "/docs/github-copilot"
+      - title: "AWS Marketplace"
+        children:
+          - title: "Overview"
+            url: "/docs/aws-marketplace"
+          - title: "Community Edition"
+            url: "/docs/aws-marketplace-community-edition"
+          - title: "DocRouter Delta"
+            url: "/docs/aws-marketplace-delta"
+          - title: "Private Offers"
+            url: "/docs/aws-marketplace-private-offers"
       - title: "On-Prem Installation"
         children:
           - title: "Overview"
@@ -277,6 +287,16 @@ docs_sidebar_pages:
         url: "/docs/cursor"
       - title: "GitHub Copilot"
         url: "/docs/github-copilot"
+  - title: "AWS Marketplace"
+    children:
+      - title: "Overview"
+        url: "/docs/aws-marketplace"
+      - title: "Community Edition"
+        url: "/docs/aws-marketplace-community-edition"
+      - title: "DocRouter Delta"
+        url: "/docs/aws-marketplace-delta"
+      - title: "Private Offers"
+        url: "/docs/aws-marketplace-private-offers"
   - title: "On-Prem Installation"
     children:
       - title: "Overview"
