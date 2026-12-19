@@ -66,7 +66,11 @@ things_to_know:
   </div>
 </div>
 
-Private offers are available for both products: {% include aws-marketplace-chip.html product="ce" %} and {% include aws-marketplace-chip.html product="delta" %}.
+<div class="not-prose flex flex-wrap items-center gap-2 text-sm text-slate-600">
+  <span>For both products:</span>
+  {% include aws-marketplace-chip.html product="ce" %}
+  {% include aws-marketplace-chip.html product="delta" %}
+</div>
 
 ## Why buy through a private offer
 
