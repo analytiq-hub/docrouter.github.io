@@ -10,9 +10,9 @@ OCR with Amazon Textract; LLMs on Amazon Bedrock through the instance's role, or
 - **Product type:** Server product → AMI, one delivery option: **AMI with CloudFormation** (no standalone
   AMI: the instance needs the stack's database, bucket and role)
 - **Source:** proprietary (the doc-router-delta repository, private)
-- **Version text:** `deploy/ami/listing/vX.Y.Z.md` in doc-router-delta (release notes, the delivery
-  option's title, descriptions and usage instructions, Regions); the steps are in its
-  `deploy/ami/README.md`, "Submit"
+- **Version text:** in doc-router-delta, `deploy/ami/listing.md` (the delivery option's title,
+  descriptions and usage instructions, Regions) and `deploy/ami/release-notes.md` (a section per
+  version); `uv run aws-marketplace` submits them (its `deploy/ami/README.md`, "Submit"
 
 ## Logos
 
@@ -124,8 +124,8 @@ processing; Business Applications.
 
 ## Version details
 
-In doc-router-delta: `deploy/ami/listing/vX.Y.Z.md` (the text) and `deploy/ami/README.md`, "Submit"
-(the version form's other fields).
+In doc-router-delta: `deploy/ami/listing.md` and `deploy/ami/release-notes.md` (the text), submitted by
+`uv run aws-marketplace` (`deploy/ami/README.md`, "Submit").
 
 - **OS:** Ubuntu 24.04 LTS (x86_64) · **OS user name:** `ubuntu` · **Scanning port:** 22
 - **Instance types:** `m6i.large`, `m6i.xlarge` (recommended), `m6i.2xlarge`, `m7i.xlarge`,
