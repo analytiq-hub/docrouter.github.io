@@ -32,15 +32,10 @@ needs:
   - title: "Start date and contact:"
     text: "when the offer should start, and the **name and email** of the person who will accept it."
 pricing_models:
-  - icon: clock
-    title: "Hourly with annual:"
+  - title: "Hourly with annual:"
     text: "a negotiated hourly price per instance type, plus an optional long-term price for each instance type for the length of the offer."
-  - icon: card
-    title: "Payment schedule (installments):"
+  - title: "Payment schedule (installments):"
     text: "you pay the amounts on the dates listed in the offer, whatever your usage. The offer includes a number of instances per instance type; instances beyond those are billed at the offer's hourly price."
-  - icon: cube
-    title: "Not part of the offer:"
-    text: "AWS resources (EC2, and for Delta the database) are billed by AWS as usual."
 things_to_know:
   - icon: clock
     title: "Expiry:"
@@ -122,16 +117,16 @@ Private offers are available for both [DocRouter Community Edition]({{ '/docs/aw
     </li>
   </ol>
 
-  <details class="group mt-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-    <summary class="flex items-center gap-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-medium text-[#1a2b4c]">
-      <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/></svg>
+  <details class="group mt-6">
+    <summary class="inline-flex items-center gap-1.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm text-slate-500 hover:text-[#1a2b4c] transition-colors">
+      <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/></svg>
       Can't see the offer?
     </summary>
-    <ul class="mt-3 mb-1 space-y-2 text-sm text-slate-600 list-disc pl-11">
-      <li><strong>"Page not found" (404):</strong> sign in to the AWS account named in the offer, then open the link again.</li>
-      <li><strong>No Private offers page, or no Accept button:</strong> ask your AWS administrator for the <strong>AWSMarketplaceManageSubscriptions</strong> policy. Viewing offers alone also works with <strong>AWSMarketplaceRead-only</strong>.</li>
-      <li><strong>Offer expired:</strong> <a href="{{ '/contact/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">contact us</a> and we'll extend it or send a new one.</li>
-    </ul>
+    <div class="mt-3 ml-1.5 pl-4 border-l border-slate-200 space-y-2 text-sm text-slate-600">
+      <p class="m-0"><span class="font-medium text-[#1a2b4c]">"Page not found" (404):</span> sign in to the AWS account named in the offer, then open the link again.</p>
+      <p class="m-0"><span class="font-medium text-[#1a2b4c]">No Private offers page, or no Accept button:</span> ask your AWS administrator for the AWSMarketplaceManageSubscriptions policy. Viewing offers alone also works with AWSMarketplaceRead-only.</p>
+      <p class="m-0"><span class="font-medium text-[#1a2b4c]">Offer expired:</span> <a href="{{ '/contact/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline">contact us</a> and we'll extend it or send a new one.</p>
+    </div>
   </details>
 </div>
 
@@ -141,7 +136,9 @@ Private offers are available for both [DocRouter Community Edition]({{ '/docs/aw
 
 ## Pricing models
 
-{% include icon-list-panel.html items=page.pricing_models %}
+{% include icon-list-panel.html items=page.pricing_models icon="none" panel_class="rounded-xl border border-blue-100 bg-[#f0f7ff]" %}
+
+<p class="not-prose -mt-3 mb-6 text-xs text-slate-500">AWS resources (EC2, and for Delta the database) are billed by AWS as usual.</p>
 
 ## Things to know
 

@@ -133,3 +133,8 @@ things_to_know:
   outline; name them for the picture (`clock`), not one page's meaning (`expiry`). To add one, copy its
   path into a new file in `_includes/icons/` and add the name to the `icons:` list in `design/icons.md`.
 - Keep a panel to about 4–8 items, each one or two sentences.
+- `panel_class` swaps the white card for another surface. Use the tint
+  `panel_class="rounded-xl border border-blue-100 bg-[#f0f7ff]"` when several panels follow each other and
+  one should read differently (the pricing models on the private offers page).
+- Side notes that apply to a whole panel (who bills what, exceptions) go under it as a small
+  `text-xs text-slate-500` line, not as another item.

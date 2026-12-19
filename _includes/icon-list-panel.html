@@ -16,6 +16,9 @@
                          "accent": heavier blue icons, as in checklist-panel.html.
     span_last  Optional. With an odd number of items, the last one spans both columns.
                Pass span_last=false to keep it in one column.
+    panel_class Optional. Replaces the panel's surface (default "enterprise-card", a white card), e.g.
+               "rounded-xl border border-blue-100 bg-[#f0f7ff]" for a tinted panel that sets a
+               section apart from the white panels around it.
 {%- endcomment -%}
 {%- assign items = include.items -%}
 {%- assign odd = items.size | modulo: 2 -%}
@@ -26,7 +29,7 @@
   {%- assign icon_class = "w-5 h-5 text-slate-400 flex-shrink-0 mt-0.5" -%}
   {%- assign icon_stroke = 1.25 -%}
 {%- endif -%}
-<div class="not-prose enterprise-card p-5 md:p-6 my-6">
+<div class="not-prose {{ include.panel_class | default: 'enterprise-card' }} p-5 md:p-6 my-6">
   <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-4 list-none p-0 m-0">
   {%- for it in items -%}
     {%- assign span = it.wide -%}
