@@ -163,7 +163,3 @@ Private offers are available for both [DocRouter Community Edition]({{ '/docs/aw
     <span class="ml-auto flex items-center gap-1 text-xs text-slate-400"><span class="hidden sm:inline">docs.aws.amazon.com</span>{% include icons/external.svg class="w-3.5 h-3.5" %}</span>
   </a>
 </div>
-
-<p class="not-prose mt-8 text-slate-600">
-  Ready? <a href="{{ '/contact/' | relative_url }}" class="font-semibold text-blue-600 hover:text-blue-800 no-underline">Request a private offer →</a>
-</p>
