@@ -29,9 +29,9 @@ curl -fsSL https://raw.githubusercontent.com/analytiq-hub/doc-router/main/tools/
 
 1. Open [http://localhost:8080](http://localhost:8080)
 2. Log in as `admin` / `admin`
-3. Click the **User Icon** (top right) → **Settings** → **Development**
-4. Click **AWS Setup** → **Manage**, then follow the instructions to set up your AWS account with an S3 bucket and IAM permissions. Details: [AWS Configuration]({{ '/docs/aws-configuration/' | relative_url }}).
-5. Click **LLM Configuration** → **Manage**. Set up the desired LLM key under **Actions** → **Edit Token**. Details: [LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }}).
+3. Click **Settings** at the bottom of the left sidebar.
+4. Under **System**, click **AWS**, then **Edit configuration**: enter the credentials and the S3 bucket, and check the setup. Details: [AWS Configuration]({{ '/docs/aws-configuration/' | relative_url }}).
+5. Under **System**, click **LLM**: enable a provider and enter its API key. Details: [LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }}).
 
 ## Next steps
 

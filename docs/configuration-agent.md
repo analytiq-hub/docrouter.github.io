@@ -39,8 +39,6 @@ It is an agent, not a chatbot: it doesn't just answer, it changes your configura
 
 {% include icon-list-panel.html items=page.coding_agent %}
 
-![The Configuration Agent in the Chat tab, next to the document](/assets/images/document_agent.png){: .docs-shot}
-
 ## Configuration Agent or Knowledge Base Chat?
 
 Both open in a chat panel, but they do different jobs:
@@ -71,24 +69,29 @@ In DocRouter Delta, the Configuration Agent also works with knowledge bases.
 ### Open a document
 {: .step data-step="1"}
 
-Open any document in the DocRouter app, then its **Chat** tab.
+1. Open any document in the DocRouter app.
+2. Open its **Chat** tab, next to the document.
+{: .substeps data-step="1"}
 
 ### Describe the goal
 {: .step data-step="2"}
 
-In plain language, for example:
-
-- "Create a schema for this invoice with vendor, date, line items, and total."
-- "Write a prompt to extract the vendor and total, using the Invoice schema, and run it."
-- "Tag this document `invoice` and make the prompt run on that tag."
-- "The date came out as 03/04/2026; make the prompt return YYYY-MM-DD."
+1. Type what you need in the message box, in plain language, and press Enter. For example:
+   - "Create a schema for this invoice with vendor, date, line items, and total."
+   - "Write a prompt to extract the vendor and total, using the Invoice schema, and run it."
+   - "Tag this document `invoice` and make the prompt run on that tag."
+   - "The date came out as 03/04/2026; make the prompt return YYYY-MM-DD."
+{: .substeps data-step="2"}
 
 ### Approve the changes
 {: .step data-step="3"}
 
-Review each change the agent proposes and approve it. It keeps going until the extraction is right; iterate in the same thread, or start a new one.
+1. The agent reads the document and your configuration, then proposes each change, here `create_schema`. Review it and click **Approve**.
+{: .substeps data-step="3"}
 
-Conversations are saved in **threads** per document, so you can pick them up later.
+It keeps going until the extraction is right; iterate in the same thread, or start a new one. Conversations are saved in **threads** per document, so you can pick them up later.
+
+![The Configuration Agent in the Chat tab: a request, the agent's reasoning and tool calls, and a schema waiting for approval](/assets/images/configuration-agent.webp){: .docs-shot}
 
 ## REST API
 

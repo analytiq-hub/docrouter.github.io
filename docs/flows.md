@@ -26,7 +26,7 @@ concepts:
     text: "status, timing, inputs, outputs and print output for each node; click a node after a run to see what went through it."
   - icon: key
     title: "Credentials:"
-    text: "OAuth tokens and API keys are stored once per organization under **Settings → Credentials** and injected at run time, never kept in the graph."
+    text: "OAuth tokens and API keys are stored once per organization on the **Credentials** tab of **Flows** and injected at run time, never kept in the graph."
 learn_more:
   - { title: "Flows blog post", url: "/ai/engineering/docrouter-flows-visual-workflow-automation-for-intelligent-document-processing/", text: "Visual workflow automation for intelligent document processing" }
   - { title: "Architecture", url: "/docs/architecture/", text: "System overview, the document pipeline and the Flows runtime" }
@@ -160,7 +160,7 @@ Built-in trigger and action nodes for common enterprise sources:
 
 **Setup:**
 
-1. **Create a credential** — **Settings → Credentials** → choose connector type (e.g. Gmail OAuth2) → complete OAuth.
+1. **Create a credential** — **Flows → Credentials** tab → choose connector type (e.g. Gmail OAuth2) → complete OAuth.
 2. **Add the trigger node** — select credential, set poll interval, optional filter (e.g. `from:vendor@acme.com has:attachment`).
 3. **Wire the rest** — trigger emits one item per message or file; attachments arrive in the item's `binary` payload.
 

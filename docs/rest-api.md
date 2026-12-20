@@ -22,51 +22,31 @@ Everything in the DocRouter app is available through the REST API: build custom 
 
 ## Authentication
 
-The API uses bearer tokens. Choose the token type for your integration:
+The API uses bearer tokens. Most integrations use an **organization token**:
 
-| Token | Scope | Create it under |
+| Token | Scope | Who creates it, and where |
 |---|---|---|
-| Account token | APIs under `/v0/account` (user-scoped) | **Settings → Account Tokens** |
-| Organization token | APIs under `/v0/orgs/{organization_id}` (team-scoped) | **Settings → Organization Tokens** |
+| Organization token | APIs under `/v0/orgs/{organization_id}`, for one organization | Any member: **Settings → Organization → API tokens** |
+| Account token | APIs under `/v0/account` (users, organizations, system settings) | System administrators only: **Settings → User → Account tokens** |
 {: .minimal-table}
 
-Send the token in the `Authorization: Bearer …` header.
+Send the token in the `Authorization: Bearer …` header. In DocRouter Delta, organizations are called **teams**; team tokens are created the same way.
 
-### Open your settings
+### Create an organization token
 {: .step data-step="1"}
 
-<div class="docs-split" markdown="1">
-<div markdown="1">
+1. Click **Settings** at the bottom of the app's left sidebar.
+2. Under **Organization**, click **API tokens**. The token is for the organization selected in the header.
+3. Click **Generate organization token**.
+4. Enter a comment that says what the token is for, and a lifetime in days (leave it empty for no expiration).
+5. Click **Generate**, then copy the token: it is shown only once.
+{: .substeps data-step="1"}
 
-Click your user menu → **Settings**.
-
-</div>
-<div markdown="1">
-
-![The Settings menu](/assets/images/manage_tokens1.jpeg){: .docs-shot}
-
-</div>
-</div>
-
-### Manage tokens
-{: .step data-step="2"}
-
-<div class="docs-split" markdown="1">
-<div markdown="1">
-
-Click **Manage** next to Account Tokens or Organization Tokens, then create a token and copy it.
-
-</div>
-<div markdown="1">
-
-![The token management screen](/assets/images/manage_tokens2.jpeg){: .docs-shot}
-
-</div>
-</div>
+![The Generate organization token dialog on the API tokens page](/assets/images/rest-api-token.webp){: .docs-shot}
 
 ## Examples
 
-### List your organizations (account token)
+### List the organizations (account token, system administrators)
 
 ```bash
 curl -X GET "https://app.docrouter.ai/fastapi/v0/account/organizations" \

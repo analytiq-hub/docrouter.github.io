@@ -18,7 +18,7 @@ The clouds, LLM providers and OCR engines DocRouter Community Edition can use, a
 
 ## Supported clouds
 
-Each cloud is configured under **Settings → Account → Development**. Configure only the clouds whose services you use.
+Each cloud is configured under **Settings → System** (**AWS**, **GCP**, **Azure**), by a system administrator. Configure only the clouds whose services you use.
 
 | Cloud | Services | Configuration |
 |---|---|---|

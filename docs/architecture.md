@@ -105,7 +105,7 @@ Self-host via [Docker Compose]({{ '/docs/docker-compose-install/' | relative_url
 - Org and role-based access control scopes documents, prompts, and flows.
 - Audit-oriented logging supports compliance review; enable CloudTrail (and equivalents) in your cloud accounts for infrastructure audit.
 
-Admin UIs: **Account → Development** for AWS / GCP / Azure setup and LLM Manager. See [LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }}).
+Admin UIs: **Settings → System** for the LLM providers and the AWS, GCP and Azure setup. See [LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }}).
 
 ## Integration patterns
 

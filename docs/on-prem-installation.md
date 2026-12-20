@@ -86,10 +86,10 @@ Credentials are stored encrypted in MongoDB (`cloud_config` for deployment-wide 
 
 | Credential            | Storage                           | Admin UI                            |
 | --------------------- | --------------------------------- | ----------------------------------- |
-| AWS keys + bucket     | `cloud_config` `type: "aws"`      | Account → Development → AWS setup   |
-| GCP service account   | `cloud_config` `type: "gcp"`      | Account → Development → GCP setup   |
-| Azure Foundry SP      | `cloud_config` `type: "azure"`    | Account → Development → Azure setup |
-| OpenAI, Mistral, etc. | `llm_providers.token` (encrypted) | Account → Development → LLM Manager |
+| AWS keys + bucket     | `cloud_config` `type: "aws"`      | Settings → System → AWS   |
+| GCP service account   | `cloud_config` `type: "gcp"`      | Settings → System → GCP   |
+| Azure Foundry SP      | `cloud_config` `type: "azure"`    | Settings → System → Azure |
+| OpenAI, Mistral, etc. | `llm_providers.token` (encrypted) | Settings → System → LLM |
 {: .minimal-table}
 
 

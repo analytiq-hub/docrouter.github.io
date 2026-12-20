@@ -46,7 +46,7 @@ learn_more:
 
 Webhooks notify your application when something happens in DocRouter: a document is uploaded, an extraction completes, or processing fails. Your system reacts right away, without polling.
 
-This page covers **product webhooks**: outbound notifications configured under **Organization Settings → Webhooks**. They are different from the **webhook triggers** in [DocRouter Flows](/docs/flows/), which start a flow when an external system calls an inbound URL.
+This page covers **product webhooks**: outbound notifications configured under **Settings → Organization → Webhooks**. They are different from the **webhook triggers** in [DocRouter Flows](/docs/flows/), which start a flow when an external system calls an inbound URL.
 
 ## Get started
 
@@ -58,7 +58,7 @@ An HTTPS endpoint that accepts POST requests with JSON payloads.
 ### Configure it in DocRouter
 {: .step data-step="2"}
 
-**Organization Settings → Webhooks**: enable webhooks, enter your URL, and select the events.
+**Settings → Organization → Webhooks**: enable webhooks, enter your URL, and select the events.
 
 ### Test it
 {: .step data-step="3"}

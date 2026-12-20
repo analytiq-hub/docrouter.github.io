@@ -45,7 +45,7 @@ On first startup, `setup_llm_providers` copies non-empty env values into encrypt
 ### Option 2 — Admin UI (preferred after install)
 
 1. Sign in as admin.
-2. Go to **Account → Development → LLM Manager** (`/settings/account/development/llm-manager`).
+2. Go to **Settings → System → LLM** (`/settings/account/development/llm-manager`).
 3. Open a provider (e.g. OpenAI, Mistral).
 4. Paste the API key, enable the provider, and select which models are enabled.
 5. Use **Test** on a model to confirm connectivity.
@@ -75,10 +75,10 @@ See [knowledge_base/prompts.md](https://github.com/analytiq-hub/doc-router/blob/
 
 | Credential            | Storage                           | Admin UI                            |
 | --------------------- | --------------------------------- | ----------------------------------- |
-| OpenAI, Mistral, etc. | `llm_providers.token` (encrypted) | Account → Development → LLM Manager |
-| AWS (for Bedrock)     | `cloud_config` `type: "aws"`      | Account → Development → AWS setup   |
-| GCP (for Vertex AI)   | `cloud_config` `type: "gcp"`      | Account → Development → GCP setup   |
-| Azure Foundry SP      | `cloud_config` `type: "azure"`    | Account → Development → Azure setup |
+| OpenAI, Mistral, etc. | `llm_providers.token` (encrypted) | Settings → System → LLM |
+| AWS (for Bedrock)     | `cloud_config` `type: "aws"`      | Settings → System → AWS   |
+| GCP (for Vertex AI)   | `cloud_config` `type: "gcp"`      | Settings → System → GCP   |
+| Azure Foundry SP      | `cloud_config` `type: "azure"`    | Settings → System → Azure |
 {: .minimal-table}
 
 </div>

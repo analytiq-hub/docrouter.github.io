@@ -41,7 +41,7 @@ For Mistral Vertex OCR only, no extra publisher API is required beyond Vertex AI
 
 ### Option A — Admin UI
 
-1. **Account → Development → GCP setup** (`/settings/account/development/gcp-config`).
+1. **Settings → System → GCP** (`/settings/account/development/gcp-config`).
 2. Paste the full service account JSON.
 3. Save.
 
@@ -62,7 +62,7 @@ Default is `global`. LiteLLM uses this as `vertex_location` with `vertex_project
 ## Enable Vertex models in LLM Manager
 {: .step data-step="5"}
 
-1. **Account → Development → LLM Manager → Google Vertex AI**.
+1. **Settings → System → LLM → Google Vertex AI**.
 2. Enable the provider.
 3. Enable models, for example:
    - `vertex_ai/gemini-2.5-flash` — strong quality/latency balance for extraction

@@ -178,7 +178,7 @@ On startup, after the admin user exists, these values are encrypted and stored i
 
 ### Via admin UI (ongoing)
 
-**Account → Development → AWS setup** (`/settings/account/development/aws-config`)
+**Settings → System → AWS** (`/settings/account/development/aws-config`)
 
 Stores access key ID, secret access key, and S3 bucket name in `cloud_config`. This overrides `.env` for runtime behavior.
 

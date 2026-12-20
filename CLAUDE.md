@@ -212,7 +212,8 @@ docs pages that mix Markdown with the panels and cards above.
   window 1100px wide so it shows at 768px). Never draw arrows or labels on images by hand. Keep a script's
   pointers and the page's lists in step. First used on Quick Start (`_demos/quick-start-2026/`): the steps
   are in `steps.cjs`, shared by the screenshots (`screenshots.cjs`) and the tutorial video
-  (`record-video.cjs`).
+  (`record-video.cjs`). Screenshots for other pages (REST API, Configuration Agent, the home page widget)
+  are in `_demos/app-screenshots/`.
 
 ## Videos
 

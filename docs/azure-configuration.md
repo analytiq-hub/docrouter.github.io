@@ -41,7 +41,7 @@ Foundry auth uses `AsyncClientSecretCredential` and scope `https://ai.azure.com/
 
 ### Option A — Admin UI (preferred)
 
-1. **Account → Development → Azure setup** (`/settings/account/development/azure-config`).
+1. **Settings → System → Azure** (`/settings/account/development/azure-config`).
 2. Enter:
    - **Tenant ID**
    - **Client ID**
@@ -65,7 +65,7 @@ On startup, if no Azure config exists yet in the database, non-empty values are 
 ## Enable Foundry models in LLM Manager
 {: .step data-step="4"}
 
-1. **Account → Development → LLM Manager → Microsoft Foundry** (provider `azure_ai`).
+1. **Settings → System → LLM → Microsoft Foundry** (provider `azure_ai`).
 2. Enable the provider. Do **not** paste an API key — Foundry uses the service principal from Azure setup.
 3. Enable models such as:
    - `azure_ai/deepseek-v3-0324`
@@ -90,8 +90,8 @@ This path does not use the Azure setup service principal.
 
 | Credential | Storage | Admin UI |
 | ---------- | ------- | -------- |
-| Entra SP + API base | `cloud_config` `type: "azure"` | Account → Development → Azure setup |
-| Azure OpenAI API key | `llm_providers.token` | Account → Development → LLM Manager |
+| Entra SP + API base | `cloud_config` `type: "azure"` | Settings → System → Azure |
+| Azure OpenAI API key | `llm_providers.token` | Settings → System → LLM |
 {: .minimal-table}
 
 </div>

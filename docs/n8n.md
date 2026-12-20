@@ -23,7 +23,7 @@ If you use **Microsoft Power Automate** instead, see the [Power Automate integra
 
 - **Package:** [n8n-nodes-docrouter](https://www.npmjs.com/package/n8n-nodes-docrouter) — community nodes and credentials for Documents, Tags, Prompts, Schemas, Knowledge Base, Webhooks, and more.
 - **Install:** In n8n: **Settings → Community Nodes → Install**, enter `n8n-nodes-docrouter`. Or: `npm install n8n-nodes-docrouter` and restart n8n.
-- **Credentials:** Create an API token in DocRouter (**Settings → User → Developer**), then add a **DocRouter Organization API** credential in n8n.
+- **Credentials:** Create an organization token in DocRouter (**Settings → Organization → API tokens**; see [REST API](/docs/rest-api/#authentication)), then add a **DocRouter Organization API** credential in n8n.
 
 For install steps, examples (e.g. Gmail → DocRouter, webhook triggers), and usage, see [How We Built the DocRouter n8n Nodes With Cursor]({{ site.baseurl }}{% post_url 2026-01-31-how-we-built-docrouter-n8n-nodes-with-cursor %}).
 
@@ -31,7 +31,7 @@ For install steps, examples (e.g. Gmail → DocRouter, webhook triggers), and us
 
 ## Webhooks + n8n
 
-Use a **DocRouter Webhook** trigger node in n8n, or create a generic Webhook node and paste its URL into **DocRouter → Organization Settings → Webhooks**. Select events such as `llm.completed` to receive extracted data. Use other n8n nodes to send that JSON to your ERP, CRM, or database.
+Use a **DocRouter Webhook** trigger node in n8n, or create a generic Webhook node and paste its URL into **DocRouter → Settings → Organization → Webhooks**. Select events such as `llm.completed` to receive extracted data. Use other n8n nodes to send that JSON to your ERP, CRM, or database.
 
 ## Related
 
