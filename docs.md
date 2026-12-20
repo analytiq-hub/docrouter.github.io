@@ -11,7 +11,7 @@ core:
   - { title: "Tags", url: "/docs/tags/", text: "Route documents to the right prompts" }
   - { title: "Prompts", url: "/docs/prompts/", text: "Instructions for data extraction" }
   - { title: "Schemas", url: "/docs/schemas/", text: "Structured output and validation" }
-  - { title: "Document Agent", url: "/docs/document-agent/", text: "Configure schemas, tags and prompts with AI" }
+  - { title: "Configuration Agent", url: "/docs/configuration-agent/", text: "An agent that sets up and tests extraction for you" }
   - { title: "DocRouter Flows", url: "/docs/flows/", text: "Visual pipelines built into DocRouter" }
   - { title: "Knowledge Bases", url: "/docs/knowledge-bases/", text: "Context for better accuracy" }
   - { title: "Knowledge Base Chat", url: "/docs/chat-agents/", text: "Chat with your documents" }

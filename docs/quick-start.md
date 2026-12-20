@@ -23,7 +23,7 @@ learn_more:
   - { title: "Tags", url: "/docs/tags/", text: "The routing that connects uploads to prompts" }
   - { title: "Prompts", url: "/docs/prompts/", text: "Extraction instructions for your documents" }
   - { title: "Schemas", url: "/docs/schemas/", text: "Structured JSON output for extractions" }
-  - { title: "Document Agent", url: "/docs/document-agent/", text: "Configure schemas, tags and prompts with AI" }
+  - { title: "Configuration Agent", url: "/docs/configuration-agent/", text: "An agent that writes schemas, prompts and tags, and tests them" }
   - { title: "Knowledge Bases", url: "/docs/knowledge-bases/", text: "Reference context, and Knowledge Base Chat" }
   - { title: "DocRouter Flows", url: "/docs/flows/", text: "Visual pipelines: split, OCR, LLM, connectors, delivery" }
 ---

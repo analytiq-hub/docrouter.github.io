@@ -65,7 +65,7 @@ For speed and cost on production document workflows:
 | Use case                 | Recommended model               | Provider                 |
 | ------------------------ | ------------------------------- | ------------------------ |
 | Document processing      | `gemini/gemini-3-flash-preview` | Vertex AI or Gemini API  |
-| Document Agent           | `claude-opus-4-6`               | AWS Bedrock or Anthropic |
+| Configuration Agent      | `claude-opus-4-6`               | AWS Bedrock or Anthropic |
 | Chat With Knowledge Base | openai-5.2                      | OpenAI                   |
 {: .minimal-table}
 

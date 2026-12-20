@@ -86,7 +86,7 @@ Figure 2 shows the **Smart Agent Kit**, which we built for DocRouter’s Documen
 
 ### Smart Agent Kit — evaluating DocRouter’s Document Agent
 
-DocRouter’s [**Document Agent**](/docs/document-agent/) sets up document extraction in plain language. It uses many tools: creating and validating schemas, writing prompts, attaching tags, running extraction, and more.
+DocRouter’s [**Document Agent**](/docs/configuration-agent/) sets up document extraction in plain language. It uses many tools: creating and validating schemas, writing prompts, attaching tags, running extraction, and more.
 
 Because this is a tool-using coding agent, chat fluency is not enough to tell us whether it worked.
 

@@ -2,7 +2,7 @@
 layout: docs
 title: "Video Tutorials"
 permalink: /docs/video-tutorials/
-description: "Watch five short videos to configure DocRouter: upload documents, set up tags and prompts, use the Document Agent, and automate with workflows and Flows."
+description: "Watch five short videos to configure DocRouter: upload documents, set up tags and prompts, use the Configuration Agent, and automate with workflows and Flows."
 videos:
   - id: fYbOUW0i2IY
     title: "Upload and process documents"
@@ -13,9 +13,9 @@ videos:
     text: "Set up tags, prompts and schemas, so each document type gets the right extraction instructions and structured output."
     guides: [["Tags", "/docs/tags/"], ["Prompts", "/docs/prompts/"], ["Schemas", "/docs/schemas/"]]
   - id: 3E0FZNYQhGo
-    title: "Use the Document Agent"
-    text: "Configure schemas, prompts and tags in plain language, then run and review extraction on the current document."
-    guides: [["Document Agent", "/docs/document-agent/"]]
+    title: "Use the Configuration Agent"
+    text: "Describe what to extract; the agent writes the schema, prompt and tags, runs the extraction and revises it, with your approval."
+    guides: [["Configuration Agent", "/docs/configuration-agent/"]]
   - id: TgImp5atXYY
     title: "Process large documents with workflows"
     text: "Automate high-volume and multi-step processing with n8n, Power Automate, Temporal and the REST API."

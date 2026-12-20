@@ -26,7 +26,7 @@ best_practices:
   - title: "All fields required:"
     text: "in strict mode every field is in the `required` array; missing data comes back as empty strings or defaults."
   - title: "Design schemas with AI:"
-    text: "it's much easier to have AI design schemas and prompts than to write them by hand. Use the [DocRouter MCP server](/docs/mcp/) in Claude Code or Cursor, or the [Document Agent](/docs/document-agent/)."
+    text: "it's much easier to have AI design schemas and prompts than to write them by hand. Use the [DocRouter MCP server](/docs/mcp/) in Claude Code or Cursor, or the [Configuration Agent](/docs/configuration-agent/) in the Chat tab on a document."
 learn_more:
   - { title: "Prompts", url: "/docs/prompts/", text: "Instructions for data extraction" }
   - { title: "REST API", url: "/docs/rest-api/", text: "Create and manage schemas programmatically" }
