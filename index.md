@@ -414,38 +414,29 @@ image: /assets/images/og-default.png
                         <p class="text-slate-300 leading-relaxed mb-6">
                             SaaS, AWS Marketplace or on-premises. API-first architecture with sandbox environments, role-based access, and audit-ready workflows.
                         </p>
-                        <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2">
-                            <a href="{{ '/products/saas/' | relative_url }}"
-                               class="inline-flex items-center whitespace-nowrap text-blue-300 hover:text-white font-medium text-sm no-underline transition-colors">
-                                SaaS →
-                            </a>
-                            <a href="{{ '/products/aws-marketplace/' | relative_url }}"
-                               class="inline-flex items-center whitespace-nowrap text-blue-300 hover:text-white font-medium text-sm no-underline transition-colors">
-                                AWS Marketplace →
-                            </a>
-                            <a href="{{ '/products/on-prem/' | relative_url }}"
-                               class="inline-flex items-center whitespace-nowrap text-blue-300 hover:text-white font-medium text-sm no-underline transition-colors">
-                                On-premises →
-                            </a>
+                        <div class="mt-auto">
                             <a href="{{ '/products/' | relative_url }}"
                                class="inline-flex items-center whitespace-nowrap text-blue-300 hover:text-white font-medium text-sm no-underline transition-colors">
-                                Compare →
+                                Compare all options →
                             </a>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
-                        <div class="rounded-lg bg-white/5 border border-white/10 p-4">
+                        <a href="{{ '/products/saas/' | relative_url }}"
+                           class="rounded-lg bg-white/5 border border-white/10 p-4 block no-underline text-white transition-colors hover:bg-white/10 hover:border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a2b4c]">
                             <svg class="w-6 h-6 text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
                             <p class="text-sm font-medium">SaaS</p>
-                        </div>
-                        <div class="rounded-lg bg-white/5 border border-white/10 p-4">
+                        </a>
+                        <a href="{{ '/products/aws-marketplace/' | relative_url }}"
+                           class="rounded-lg bg-white/5 border border-white/10 p-4 block no-underline text-white transition-colors hover:bg-white/10 hover:border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a2b4c]">
                             {% include icons/cube.svg class="w-6 h-6 text-blue-400 mb-2" stroke=1.5 %}
                             <p class="text-sm font-medium">AWS Marketplace</p>
-                        </div>
-                        <div class="rounded-lg bg-white/5 border border-white/10 p-4">
+                        </a>
+                        <a href="{{ '/products/on-prem/' | relative_url }}"
+                           class="rounded-lg bg-white/5 border border-white/10 p-4 block no-underline text-white transition-colors hover:bg-white/10 hover:border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a2b4c]">
                             <svg class="w-6 h-6 text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                             <p class="text-sm font-medium">On-premises</p>
-                        </div>
+                        </a>
                         <div class="rounded-lg bg-white/5 border border-white/10 p-4">
                             <svg class="w-6 h-6 text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                             <p class="text-sm font-medium">Compliance-first</p>
