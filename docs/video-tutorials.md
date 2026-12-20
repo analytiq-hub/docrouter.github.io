@@ -3,156 +3,62 @@ layout: docs
 title: "Video Tutorials"
 permalink: /docs/video-tutorials/
 description: "Watch five short videos to configure DocRouter: upload documents, set up tags and prompts, use the Document Agent, and automate with workflows and Flows."
+videos:
+  - id: fYbOUW0i2IY
+    title: "Upload and process documents"
+    text: "Create a tag and a prompt, upload a document with the tag, and review the extraction results."
+    guides: [["Quick Start", "/docs/quick-start/"]]
+  - id: 2d1Jc1O40rg
+    title: "Configure document processing"
+    text: "Set up tags, prompts and schemas, so each document type gets the right extraction instructions and structured output."
+    guides: [["Tags", "/docs/tags/"], ["Prompts", "/docs/prompts/"], ["Schemas", "/docs/schemas/"]]
+  - id: 3E0FZNYQhGo
+    title: "Use the Document Agent"
+    text: "Configure schemas, prompts and tags in plain language, then run and review extraction on the current document."
+    guides: [["Document Agent", "/docs/document-agent/"]]
+  - id: TgImp5atXYY
+    title: "Process large documents with workflows"
+    text: "Automate high-volume and multi-step processing with n8n, Power Automate, Temporal and the REST API."
+    guides: [["Workflows", "/docs/workflows/"]]
+  - id: hUc96WceVQ0
+    title: "Configure Flows"
+    text: "Build visual pipelines in DocRouter Flows: document triggers, split, OCR, LLM extraction and delivery steps."
+    guides: [["DocRouter Flows", "/docs/flows/"]]
+next_steps:
+  - { title: "Quick Start", url: "/docs/quick-start/", text: "The written walkthrough, with sample files" }
+  - { title: "How It Works", url: "/docs/how-it-works/", text: "The pipeline at a glance" }
+  - { title: "DocRouter app", url: "https://app.docrouter.ai", text: "Try it in your account" }
 ---
 
-<div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-4 md:p-8 mb-6 md:mb-10 text-center">
-  <h2 class="text-xl md:text-2xl font-semibold text-white mb-2">Learn DocRouter in five videos</h2>
-  <p class="text-sm md:text-base text-blue-100">Follow the playlist in order, or jump to the topic you need. Each video links to the matching written guide.</p>
-</div>
+<div class="docs-compact" markdown="1">
+
+Learn DocRouter in five short videos. Watch them in order, or jump to the topic you need; each one links to the matching written guide.
 
 ## Full playlist
 
-<div class="aspect-video rounded-xl overflow-hidden shadow-lg ring-1 ring-gray-200 mb-10">
-  <iframe
-    class="w-full h-full"
-    src="https://www.youtube.com/embed/videoseries?list=PLVVmBBkImic8"
-    title="DocRouter configuration video playlist"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-  </iframe>
+<div class="not-prose aspect-video rounded-xl overflow-hidden border border-slate-200 bg-white my-4">
+  <iframe class="w-full h-full" src="https://www.youtube.com/embed/videoseries?list=PLVVmBBkImic8" title="DocRouter configuration video playlist" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-<p class="text-gray-600 mb-10">
-  <a href="https://www.youtube.com/playlist?list=PLVVmBBkImic8" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">Open playlist on YouTube</a>
-</p>
-
----
+<p class="not-prose text-sm"><a href="https://www.youtube.com/playlist?list=PLVVmBBkImic8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-blue-600 hover:text-blue-800 no-underline">Open the playlist on YouTube {% include icons/external.svg class="w-3.5 h-3.5" %}</a></p>
 
 ## Watch in order
 
-<div class="space-y-10">
+{% for v in page.videos %}
+### {{ v.title }}
+{: .step data-step="{{ forloop.index }}" #video-{{ forloop.index }}}
 
-<div class="rounded-xl border border-gray-200 bg-white p-4 md:p-6" id="video-1">
-  <div class="flex items-center gap-3 mb-3">
-    <span class="bg-blue-600 text-white text-sm font-bold px-3 py-1 rounded-full">1</span>
-    <h3 class="text-xl font-semibold text-gray-900 m-0">Upload and Process Documents</h3>
-  </div>
-  <p class="text-gray-600 mb-4">Create a tag and prompt, upload a document with the tag applied, and review automatic extraction results.</p>
-  <div class="aspect-video rounded-lg overflow-hidden shadow-md ring-1 ring-gray-200 mb-4">
-    <iframe
-      class="w-full h-full"
-      src="https://www.youtube.com/embed/fYbOUW0i2IY"
-      title="DocRouter.AI - Upload and Process Documents"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
-  </div>
-  <p class="text-sm text-gray-600 m-0">
-    Related guide: <a href="{{ '/docs/quick-start/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Quick Start</a>
-  </p>
+{{ v.text }}
+
+<div class="not-prose aspect-video rounded-lg overflow-hidden border border-slate-200 bg-white my-4">
+  <iframe class="w-full h-full" src="https://www.youtube.com/embed/{{ v.id }}" title="DocRouter: {{ v.title }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-<div class="rounded-xl border border-gray-200 bg-white p-4 md:p-6" id="video-2">
-  <div class="flex items-center gap-3 mb-3">
-    <span class="bg-blue-600 text-white text-sm font-bold px-3 py-1 rounded-full">2</span>
-    <h3 class="text-xl font-semibold text-gray-900 m-0">How To Configure Document Processing</h3>
-  </div>
-  <p class="text-gray-600 mb-4">Set up tags, prompts, and schemas so DocRouter routes each document type to the right extraction instructions and structured output.</p>
-  <div class="aspect-video rounded-lg overflow-hidden shadow-md ring-1 ring-gray-200 mb-4">
-    <iframe
-      class="w-full h-full"
-      src="https://www.youtube.com/embed/2d1Jc1O40rg"
-      title="DocRouter.AI - How To Configure Document Processing"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
-  </div>
-  <p class="text-sm text-gray-600 m-0">
-    Related guides:
-    <a href="{{ '/docs/tags/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Tags</a>,
-    <a href="{{ '/docs/prompts/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Prompts</a>,
-    <a href="{{ '/docs/schemas/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Schemas</a>
-  </p>
-</div>
-
-<div class="rounded-xl border border-gray-200 bg-white p-4 md:p-6" id="video-3">
-  <div class="flex items-center gap-3 mb-3">
-    <span class="bg-blue-600 text-white text-sm font-bold px-3 py-1 rounded-full">3</span>
-    <h3 class="text-xl font-semibold text-gray-900 m-0">How To Use The Document Agent</h3>
-  </div>
-  <p class="text-gray-600 mb-4">Configure schemas, prompts, and tags in plain language with the Document Agent, then run and review extraction on the current document.</p>
-  <div class="aspect-video rounded-lg overflow-hidden shadow-md ring-1 ring-gray-200 mb-4">
-    <iframe
-      class="w-full h-full"
-      src="https://www.youtube.com/embed/3E0FZNYQhGo"
-      title="DocRouter.AI - How To Use The Document Agent"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
-  </div>
-  <p class="text-sm text-gray-600 m-0">
-    Related guide: <a href="{{ '/docs/document-agent/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Document Agent</a>
-  </p>
-</div>
-
-<div class="rounded-xl border border-gray-200 bg-white p-4 md:p-6" id="video-4">
-  <div class="flex items-center gap-3 mb-3">
-    <span class="bg-blue-600 text-white text-sm font-bold px-3 py-1 rounded-full">4</span>
-    <h3 class="text-xl font-semibold text-gray-900 m-0">How To Process Large Documents With Workflows</h3>
-  </div>
-  <p class="text-gray-600 mb-4">Automate high-volume and multi-step document processing with N8N, Power Automate, Temporal, and the REST API.</p>
-  <div class="aspect-video rounded-lg overflow-hidden shadow-md ring-1 ring-gray-200 mb-4">
-    <iframe
-      class="w-full h-full"
-      src="https://www.youtube.com/embed/TgImp5atXYY"
-      title="DocRouter.AI - How To Process Large Documents With Workflows"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
-  </div>
-  <p class="text-sm text-gray-600 m-0">
-    Related guide: <a href="{{ '/docs/workflows/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Workflows</a>
-  </p>
-</div>
-
-<div class="rounded-xl border border-gray-200 bg-white p-4 md:p-6" id="video-5">
-  <div class="flex items-center gap-3 mb-3">
-    <span class="bg-blue-600 text-white text-sm font-bold px-3 py-1 rounded-full">5</span>
-    <h3 class="text-xl font-semibold text-gray-900 m-0">How Are Flows Configured?</h3>
-  </div>
-  <p class="text-gray-600 mb-4">Build visual pipelines in DocRouter Flows: document triggers, split, OCR, LLM extraction, and downstream delivery steps.</p>
-  <div class="aspect-video rounded-lg overflow-hidden shadow-md ring-1 ring-gray-200 mb-4">
-    <iframe
-      class="w-full h-full"
-      src="https://www.youtube.com/embed/hUc96WceVQ0"
-      title="DocRouter.AI - How Are Flows Configured?"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
-  </div>
-  <p class="text-sm text-gray-600 m-0">
-    Related guide: <a href="{{ '/docs/flows/' | relative_url }}" class="text-blue-600 hover:text-blue-800">DocRouter Flows</a>
-  </p>
-</div>
-
-</div>
-
----
+<p class="not-prose -mt-1 mb-10 text-xs text-slate-500">{% if v.guides.size > 1 %}Related guides:{% else %}Related guide:{% endif %} {% for g in v.guides %}<a href="{{ g[1] | relative_url }}" class="font-medium text-blue-600 hover:text-blue-800 no-underline">{{ g[0] }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+{% endfor %}
 
 ## Next steps
 
-- <a href="{{ '/docs/quick-start/' | relative_url }}">Quick Start</a> — Written walkthrough with sample files
-- <a href="{{ '/docs/how-it-works/' | relative_url }}">How It Works</a> — High-level pipeline overview
-- <a href="https://app.docrouter.ai" target="_blank" rel="noopener noreferrer">Open DocRouter App</a> — Try it in your account
+{% include link-rows.html items=page.next_steps %}
+
+</div>
