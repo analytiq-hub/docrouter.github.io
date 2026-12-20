@@ -243,5 +243,6 @@ the navigation.
 - No prices for On-Premises or AWS Marketplace: "Contact us" (On-Premises) or the listings (AWS
   Marketplace). Only DocRouter SaaS shows prices.
 - Write "SaaS", never "SAAS".
-- Menu items can carry a `description:` (a grey line under the title) and `divider: true`; both come from
-  the site's overrides of the theme's `nav-children-desktop.html` and `nav-children-mobile.html`.
+- Menu items can carry a `description:` (a grey line under the title) and `divider: true`; both come from the
+  theme (analytiq-pages-theme v1.0.7 and later), so the site needs no menu overrides. Fix menu styling in the
+  theme, not with a copy in `_includes/`.
