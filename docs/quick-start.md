@@ -193,7 +193,7 @@ Connect DocRouter to your systems with the REST API. The key operations:
 #### Upload documents with tags
 
 ```bash
-curl -X POST https://api.docrouter.ai/v0/orgs/YOUR_ORG_ID/documents \
+curl -X POST https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/documents \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -210,11 +210,11 @@ curl -X POST https://api.docrouter.ai/v0/orgs/YOUR_ORG_ID/documents \
 
 ```bash
 # List documents
-curl -X GET "https://api.docrouter.ai/v0/orgs/YOUR_ORG_ID/documents?skip=0&limit=10" \
+curl -X GET "https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/documents?skip=0&limit=10" \
   -H "Authorization: Bearer YOUR_API_KEY"
 
 # Get one document
-curl -X GET https://api.docrouter.ai/v0/orgs/YOUR_ORG_ID/documents/DOCUMENT_ID \
+curl -X GET https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/documents/DOCUMENT_ID \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
@@ -222,11 +222,11 @@ curl -X GET https://api.docrouter.ai/v0/orgs/YOUR_ORG_ID/documents/DOCUMENT_ID \
 
 ```bash
 # The LLM extraction result (when the state is "llm_completed")
-curl -X GET https://api.docrouter.ai/v0/orgs/YOUR_ORG_ID/llm/result/DOCUMENT_ID \
+curl -X GET https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/llm/result/DOCUMENT_ID \
   -H "Authorization: Bearer YOUR_API_KEY"
 
 # All the results for a document
-curl -X GET https://api.docrouter.ai/v0/orgs/YOUR_ORG_ID/llm/results/DOCUMENT_ID/download \
+curl -X GET https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/llm/results/DOCUMENT_ID/download \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
