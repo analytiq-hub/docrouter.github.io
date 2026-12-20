@@ -175,8 +175,9 @@ docs pages that mix Markdown with the panels and cards above.
 
 - **Compact type.** Wrap the page's Markdown in `<div class="docs-compact" markdown="1">` … `</div>`
   (right after the front matter, closed at the end). The docs layout is `prose-lg` (18px); this sets body
-  text to 14px, `##` to 20px and `###` to 16px, in navy, so text lines up with the 14px panels, cards and
-  tables. Blocks marked `not-prose` keep their own styles.
+  text to 15px, `##` to 21px and `###` to 17px, in navy. Tables, and the `text-sm` text of panels, cards
+  and rows inside the wrapper, are raised to 15px as well, so everything lines up; `text-xs` notes stay
+  small. Blocks marked `not-prose` otherwise keep their own styles.
 - **Tables.** Put `{: .minimal-table}` on the line after a Markdown table (parameter tables with a
   Default column: `{: .minimal-table .param-table}`): thin row dividers, small text, the same column
   widths in every table of a kind, and on phones each row stacks (with "Default:" before the default).

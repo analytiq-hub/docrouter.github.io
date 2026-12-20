@@ -435,10 +435,11 @@
 }
 
 /* Compact docs type: wrap a docs page's Markdown in <div class="docs-compact" markdown="1">…</div> so its
-   text and headings line up with the 14px panels, cards and tables (the docs layout is prose-lg, 18px).
-   Elements inside .not-prose blocks (cards, panels, rows) keep their own styles. Used by the AWS
+   body text is 15px and headings scale with it (the docs layout is prose-lg, 18px). Tables and the 14px
+   (text-sm) text of panels, cards and rows inside it are raised to 15px too, so everything lines up;
+   text-xs notes stay small. Other styles of .not-prose blocks are left alone. Used by the AWS
    Marketplace pages; rules in CLAUDE.md, "Docs tables and steps". */
-.prose .docs-compact { font-size: 0.875rem; line-height: 1.65; color: #475569; }
+.prose .docs-compact { font-size: 0.9375rem; line-height: 1.65; color: #475569; }
 .prose .docs-compact :where(p, li):not(:where(.not-prose, .not-prose *)) { margin-top: 0.75em; margin-bottom: 0.75em; }
 .prose .docs-compact :where(ol, ul):not(:where(.not-prose, .not-prose *)) { padding-left: 1.25rem; }
 .prose .docs-compact :where(li):not(:where(.not-prose, .not-prose *)) { padding-left: 0.25rem; }
@@ -446,16 +447,19 @@
 .prose .docs-compact :where(a):not(:where(.not-prose, .not-prose *)) { color: #2563eb; text-decoration: none; font-weight: 500; }
 .prose .docs-compact :where(a):not(:where(.not-prose, .not-prose *)):hover { color: #1e40af; }
 .prose .docs-compact :where(h2):not(:where(.not-prose, .not-prose *)) {
-  font-size: 1.25rem; line-height: 1.4; font-weight: 700; color: var(--dr-navy);
+  font-size: 1.3125rem; line-height: 1.4; font-weight: 700; color: var(--dr-navy);
   margin-top: 2.5rem; margin-bottom: 0.75rem;
 }
 .prose .docs-compact :where(h3):not(:where(.not-prose, .not-prose *)) {
-  font-size: 1rem; line-height: 1.5; font-weight: 600; color: var(--dr-navy);
+  font-size: 1.0625rem; line-height: 1.5; font-weight: 600; color: var(--dr-navy);
   margin-top: 1.75rem; margin-bottom: 0.5rem;
 }
 .prose .docs-compact > :first-child { margin-top: 0; }
+.prose .docs-compact table.minimal-table { font-size: 0.9375rem; }
+.prose .docs-compact table.minimal-table code { font-size: 0.8125rem; }
+.prose .docs-compact .text-sm { font-size: 0.9375rem; line-height: 1.5rem; }
 .prose .docs-compact :where(code):not(:where(.not-prose, .not-prose *)) {
-  font-family: "JetBrains Mono", monospace; font-size: 0.8125rem; font-weight: 400;
+  font-family: "JetBrains Mono", monospace; font-size: 0.875rem; font-weight: 400;
   color: #334155; background: #f1f5f9; border-radius: 0.25rem; padding: 0.05rem 0.2rem;
 }
 .prose .docs-compact :where(code):not(:where(.not-prose, .not-prose *))::before, .prose .docs-compact :where(code):not(:where(.not-prose, .not-prose *))::after { content: none; }
