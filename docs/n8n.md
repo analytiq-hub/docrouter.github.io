@@ -7,7 +7,7 @@ related:
   - { title: "DocRouter Flows", url: "/docs/flows/", text: "Built-in visual automation inside DocRouter" }
   - { title: "Power Automate", url: "/docs/power-automate/", text: "Custom connector for Microsoft Power Automate" }
   - { title: "Webhooks", url: "/docs/webhooks/", text: "Event types, payloads, authentication" }
-  - { title: "Workflows", url: "/docs/workflows/", text: "Overview of workflow options" }
+  - { title: "Workflow Platforms", url: "/docs/workflow-platforms/", text: "Overview of workflow options" }
   - { title: "Integrations", url: "/docs/integrations/", text: "All integration options" }
 ---
 

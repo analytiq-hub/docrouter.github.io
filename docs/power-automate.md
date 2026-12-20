@@ -5,7 +5,7 @@ permalink: /docs/power-automate/
 description: "Use DocRouter from Microsoft Power Automate with the open-source DocRouter Organization custom connector. Deploy with paconn and follow the sandbox sample flow on GitHub."
 related:
   - { title: "n8n", url: "/docs/n8n/", text: "Community nodes for the same APIs in n8n" }
-  - { title: "Workflows", url: "/docs/workflows/", text: "Webhooks and automation overview" }
+  - { title: "Workflow Platforms", url: "/docs/workflow-platforms/", text: "Webhooks and automation overview" }
   - { title: "Webhooks", url: "/docs/webhooks/", text: "Event types and payloads" }
   - { title: "Integrations", url: "/docs/integrations/", text: "All integration options" }
 ---

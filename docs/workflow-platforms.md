@@ -1,8 +1,8 @@
 ---
 layout: docs
-title: "Workflows"
-permalink: /docs/workflows/
-description: "Automate document processing with DocRouter Flows (built-in) or external platforms — n8n, Microsoft Power Automate, Temporal, webhooks, and custom backends."
+title: "Workflow Platforms"
+permalink: /docs/workflow-platforms/
+description: "Connect DocRouter to external workflow platforms (n8n, Microsoft Power Automate, Temporal, webhooks and custom backends) or use the built-in DocRouter Flows."
 platforms:
   - { title: "n8n", url: "/docs/n8n/", text: "Visual workflows with community nodes; the package, install, credentials and webhooks" }
   - { title: "Microsoft Power Automate", url: "/docs/power-automate/", text: "The open-source DocRouter Organization custom connector, deployed with paconn" }
@@ -17,7 +17,7 @@ learn_more:
 
 <div class="docs-compact" markdown="1">
 
-Automate document processing with the built-in visual flows inside DocRouter, or connect DocRouter to an external workflow platform.
+Connect DocRouter to an external workflow platform, or use the built-in [DocRouter Flows](/docs/flows/). This page compares the options and introduces the platform guides.
 
 - **Built-in:** [DocRouter Flows](/docs/flows/): a visual canvas, document-native nodes, connectors and execution logs.
 - **External:** n8n, Power Automate, Temporal, webhooks, the REST API and the SDKs.

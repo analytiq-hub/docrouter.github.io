@@ -5,7 +5,7 @@ permalink: /docs/integrations/
 description: "Connect DocRouter to n8n, Microsoft Power Automate, Temporal, Python/TypeScript SDKs, and AI coding tools like Claude Code, Cursor, and GitHub Copilot via MCP."
 workflow:
   - { title: "DocRouter Flows", url: "/docs/flows/", text: "Built-in visual automation inside DocRouter" }
-  - { title: "Workflows", url: "/docs/workflows/", text: "Flows and the external workflow platforms, compared" }
+  - { title: "Workflow Platforms", url: "/docs/workflow-platforms/", text: "n8n, Power Automate, Temporal and REST, compared with Flows" }
   - { title: "n8n", url: "/docs/n8n/", text: "Community nodes for visual workflows" }
   - { title: "Power Automate", url: "/docs/power-automate/", text: "The DocRouter custom connector for Microsoft cloud flows" }
   - { title: "Temporal", url: "/docs/temporal/", text: "Durable, coded workflows" }

@@ -19,7 +19,7 @@ videos:
   - id: TgImp5atXYY
     title: "Process large documents with workflows"
     text: "Automate high-volume and multi-step processing with n8n, Power Automate, Temporal and the REST API."
-    guides: [["Workflows", "/docs/workflows/"]]
+    guides: [["Workflow Platforms", "/docs/workflow-platforms/"]]
   - id: hUc96WceVQ0
     title: "Configure Flows"
     text: "Build visual pipelines in DocRouter Flows: document triggers, split, OCR, LLM extraction and delivery steps."

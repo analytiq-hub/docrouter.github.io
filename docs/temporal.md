@@ -6,7 +6,7 @@ description: "Integrate DocRouter with Temporal for durable document workflow or
 related:
   - { title: "DocRouter Flows", url: "/docs/flows/", text: "Built-in visual automation (alternative to coded Temporal workflows)" }
   - { title: "Webhooks", url: "/docs/webhooks/", text: "Event types, payloads, authentication" }
-  - { title: "Workflows", url: "/docs/workflows/", text: "Overview of workflow options" }
+  - { title: "Workflow Platforms", url: "/docs/workflow-platforms/", text: "Overview of workflow options" }
   - { title: "Integrations", url: "/docs/integrations/", text: "All integration options" }
 ---
 

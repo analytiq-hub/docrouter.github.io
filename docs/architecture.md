@@ -5,7 +5,7 @@ permalink: /docs/architecture/
 description: "How DocRouter is built: frontend, API, queue workers, MongoDB, OCR and LLM services, the document pipeline, and workflow automation via Flows and external platforms."
 related:
   - { title: "How It Works", url: "/docs/how-it-works/", text: "The user-facing pipeline" }
-  - { title: "Workflows", url: "/docs/workflows/", text: "Automation options, built-in and external" }
+  - { title: "Workflow Platforms", url: "/docs/workflow-platforms/", text: "Automation options, built-in and external" }
   - { title: "DocRouter Flows", url: "/docs/flows/", text: "The built-in visual automation" }
   - { title: "Platform", url: "/docs/platform/", text: "Clouds, LLM providers and OCR modes" }
   - { title: "On-Prem Installation", url: "/docs/on-prem-installation/", text: "Install and cloud setup" }
@@ -64,7 +64,7 @@ Statuses progress through states such as `ocr_completed` → `llm_completed`. Fl
 
 ## Automation layer (workflows)
 
-Customers need more than a fixed Upload → OCR → LLM path: branching, schedules, email/drive triggers, agents, and delivery to ERP or review queues. DocRouter supports built-in and external [workflows]({{ '/docs/workflows/' | relative_url }}).
+Customers need more than a fixed Upload → OCR → LLM path: branching, schedules, email/drive triggers, agents, and delivery to ERP or review queues. DocRouter supports built-in and external [workflows]({{ '/docs/workflow-platforms/' | relative_url }}).
 
 ### Built-in: DocRouter Flows
 

@@ -12,6 +12,7 @@ core:
   - { title: "Prompts", url: "/docs/prompts/", text: "Instructions for data extraction" }
   - { title: "Schemas", url: "/docs/schemas/", text: "Structured output and validation" }
   - { title: "Document Agent", url: "/docs/document-agent/", text: "Configure schemas, tags and prompts with AI" }
+  - { title: "DocRouter Flows", url: "/docs/flows/", text: "Visual pipelines built into DocRouter" }
   - { title: "Knowledge Bases", url: "/docs/knowledge-bases/", text: "Context for better accuracy" }
   - { title: "Knowledge Base Chat", url: "/docs/chat-agents/", text: "Chat with your documents" }
 apis:
@@ -20,8 +21,7 @@ apis:
   - { title: "Python SDK", url: "/docs/python-sdk/", text: "Client library for Python" }
   - { title: "TypeScript SDK", url: "/docs/typescript-sdk/", text: "Client library for Node.js and the browser" }
 integrations:
-  - { title: "DocRouter Flows", url: "/docs/flows/", text: "Built-in visual automation" }
-  - { title: "Workflows", url: "/docs/workflows/", text: "n8n, Power Automate, Temporal and more" }
+  - { title: "Workflow Platforms", url: "/docs/workflow-platforms/", text: "n8n, Power Automate, Temporal and more" }
   - { title: "MCP Server", url: "/docs/mcp/", text: "Claude Code, Cursor, GitHub Copilot" }
   - { title: "All integrations", url: "/docs/integrations/", text: "Workflow tools, AI assistants, developer tools" }
 marketplace:

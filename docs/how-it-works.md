@@ -25,7 +25,7 @@ learn_more:
   - { title: "Tags", url: "/docs/tags/", text: "The routing that connects uploads to prompts" }
   - { title: "Prompts", url: "/docs/prompts/", text: "The instructions that drive extraction" }
   - { title: "Schemas", url: "/docs/schemas/", text: "Structured output for extraction results" }
-  - { title: "Workflows", url: "/docs/workflows/", text: "Flows and the external workflow platforms, compared" }
+  - { title: "Workflow Platforms", url: "/docs/workflow-platforms/", text: "External workflow platforms, compared with Flows" }
 ---
 
 <div class="docs-compact" markdown="1">

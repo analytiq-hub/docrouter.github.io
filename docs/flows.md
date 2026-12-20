@@ -33,7 +33,7 @@ learn_more:
   - { title: "Prompts", url: "/docs/prompts/", text: "The LLM instructions the Run LLM node uses" }
   - { title: "Tags", url: "/docs/tags/", text: "Filter document event triggers and route uploads" }
   - { title: "Webhooks", url: "/docs/webhooks/", text: "Product event notifications (different from flow webhook triggers)" }
-  - { title: "Workflows", url: "/docs/workflows/", text: "n8n, Power Automate, Temporal" }
+  - { title: "Workflow Platforms", url: "/docs/workflow-platforms/", text: "n8n, Power Automate, Temporal" }
   - { title: "REST API", url: "/docs/rest-api/", text: "Programmatic flow management" }
   - { title: "Open Source", url: "/docs/open-source/", text: "The Apache 2.0 license and self-hosting" }
   - { title: "On-Prem Installation", url: "/docs/on-prem-installation/", text: "Docker Compose, Kubernetes and cloud configuration" }
