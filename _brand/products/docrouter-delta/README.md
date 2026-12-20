@@ -31,7 +31,9 @@ Design: the same lockup and the same colors as DocRouter Community Edition (warm
 color. Square (stacked) logo: "DocRouter" with "Delta" under it, in the title font at 1.7 times the
 size of "Community Edition", so the short word fills the line. Wide (horizontal) logo: "DocRouter
 Delta" on one line, centered on the mark, "Delta" in the accent color. The Marketplace logo
-(logo-aws-marketplace) changed color with it: upload the new one in the seller portal.
+(logo-aws-marketplace) changed color with it; the new one is live on the listing since 2026-12-20
+(uploaded as `docrouter-delta/logo-aws-marketplace-v2.png` in the listing artifacts bucket, set by an
+`UpdateInformation` change set). After a logo change, upload it under a new name and send a new change set.
 
 ## Screenshots
 
