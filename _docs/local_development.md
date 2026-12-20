@@ -1,9 +1,3 @@
----
-layout: page
-title: Local Development Setup
-description: "Set up the DocRouter.AI website locally for development with Jekyll. Step-by-step guide for macOS, Linux, and Windows using Ruby, Bundler, and Make."
----
-
 # Local Development Setup
 
 This guide explains how to set up Jekyll locally for development and testing of the Analytiq Hub website.
