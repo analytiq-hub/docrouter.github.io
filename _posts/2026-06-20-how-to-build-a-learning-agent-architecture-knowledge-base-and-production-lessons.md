@@ -3,7 +3,7 @@ layout: post
 title: "How to Build a Learning Agent: Architecture, Knowledge Base, and Production Lessons"
 date: 2026-06-20 00:00:00 +0000
 author: "Andrei Radulescu-Banu"
-image: /assets/images/learning-agent-splash.png
+image: /assets/images/learning-agent-splash.jpg
 categories: [ai, programming, engineering]
 description: "Architecture, knowledge base design, and production lessons for building a learning agent."
 ---

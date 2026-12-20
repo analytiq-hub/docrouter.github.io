@@ -4,7 +4,7 @@ title: "From Jekyll Minima to Tailwind: A Seamless Migration Story"
 date: 2025-08-20
 author: Andrei Radulescu-Banu
 mathjax: true
-image: /assets/images/jekyll-tailwind.png
+image: /assets/images/jekyll-tailwind.jpg
 categories: [webdev, jekyll, tailwind]
 description: "How Claude Code migrated a Jekyll Minima site to Tailwind CSS — covering the migration workflow and Tailwind's advantages for AI-assisted web development."
 ---

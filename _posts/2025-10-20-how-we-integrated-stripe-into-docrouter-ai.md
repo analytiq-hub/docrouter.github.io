@@ -3,7 +3,7 @@ layout: post
 title: "How We Integrated Stripe Into DocRouter.AI"
 date: 2025-10-20 00:00:00 +0000
 author: "Andrei Radulescu-Banu & Randy Carlton"
-image: /assets/images/how_to_integrate_stripe.png
+image: /assets/images/how_to_integrate_stripe.jpg
 categories: [tech, programming, ai, tutorials]
 description: "A guide to integrating Stripe into an AI SaaS: SPU credit and subscription pricing, webhook sync, MongoDB schema, Stripe Checkout, and billing strategy."
 ---
@@ -57,7 +57,7 @@ Pricing must be tailored to all types of customers you have at the current stage
 
 The diagram below describes different pricing strategies practiced in the industry:
 
-![Pricing Strategies for AI](/assets/images/stripe_AI_pricing_strategy.png)
+![Pricing Strategies for AI](/assets/images/stripe_AI_pricing_strategy.webp)
 
 Ideally, products would be priced with an __Outcome-Base Model__ (top right quadrant). This works well if a business is vertical in an industry, and if product value has high attribution.
 
@@ -378,7 +378,7 @@ This separation lets us develop and debug payment flows safely without risking r
 
 Take what you are thinking and try __10x that price__ for a fixed price. If they say yes, everyone is happy. If they say no, you can talk about fair pricing for the value you are providing for their business (aka Outcome-based pricing) typically aligned of a cost/revenue metric that matters a lot to your customer.
 
-![Pricing Strategies for AI](/assets/images/stripe_AI_pricing_strategy.png)
+![Pricing Strategies for AI](/assets/images/stripe_AI_pricing_strategy.webp)
 
 If you're implementing your own pricing strategy and need expert advice, Randy Carlton offers consultation on pricing for AI and SaaS businesses.
 

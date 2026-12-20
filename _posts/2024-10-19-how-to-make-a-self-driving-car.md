@@ -3,7 +3,7 @@ layout: post
 title: "How to make a self-driving car"
 date: 2024-10-19
 author: Andrei Radulescu-Banu
-image: /assets/images/how-to-make-a-self-driving-car.png
+image: /assets/images/how-to-make-a-self-driving-car.jpg
 categories: [ai, programming, tech, reviews]
 description: "A hands-on engineer's take on self-driving car system design: lidar, ROS, perception, mapping, and cloud data infrastructure — with AI Camp 2024 slides."
 ---

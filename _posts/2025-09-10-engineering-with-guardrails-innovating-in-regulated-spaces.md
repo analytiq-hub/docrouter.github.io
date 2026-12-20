@@ -3,7 +3,7 @@ layout: post
 title: "Navigating Compliance in Startups: A Guide for Regulated Industries"
 date: 2025-09-10
 author: Andrei Radulescu-Banu
-image: /assets/images/engineering_with_guardrails.png
+image: /assets/images/engineering_with_guardrails.jpg
 categories: [ai, programming, tech, reviews]
 description: "Startup compliance insights: HIPAA, SOC 2, and GDPR mistakes, the true cost of non-compliance, and how to build fast in healthcare, fintech, and AI."
 ---

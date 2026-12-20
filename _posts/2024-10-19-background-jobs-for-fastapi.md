@@ -3,7 +3,7 @@ layout: post
 title: "Background Jobs for FastAPI"
 date: 2024-10-19
 author: Andrei Radulescu-Banu
-image: /assets/images/background-jobs-for-fastapi.png
+image: /assets/images/background-jobs-for-fastapi.jpg
 categories: [ai, programming, tech, reviews]
 description: "Two approaches to FastAPI background jobs with MongoDB queues: async coroutines vs. separate worker processes, with code examples for OCR and LLM tasks."
 ---

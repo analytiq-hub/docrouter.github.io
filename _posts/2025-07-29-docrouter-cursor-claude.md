@@ -3,7 +3,7 @@ layout: post
 title: "DocRouter.AI: Adventures in CSS and AI Coding"
 date: 2025-07-29
 author: Andrei Radulescu-Banu
-image: /assets/images/doc_router_cursor_claude.png
+image: /assets/images/doc_router_cursor_claude.jpg
 categories: [ai, programming, tech, reviews]
 description: "How DocRouter.AI was built with Cursor and Claude Code — lessons on AI-assisted coding, schemas, web forms, FormIO/Tailwind integration, and MongoDB design."
 ---
@@ -12,7 +12,7 @@ DocRouter.AI transforms messy, multi-layout business documents into clean, struc
 
 ## DocRouter.AI User Experience
 
-<img src="/assets/images/doc_router_user_experience.png" alt="DocRouter.AI User Experience" style="display: block; margin: 2rem auto; width: 80%; border-radius: 0.5rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);">
+<img src="/assets/images/doc_router_user_experience.webp" alt="DocRouter.AI User Experience" style="display: block; margin: 2rem auto; width: 80%; border-radius: 0.5rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);">
 
 We're developing DocRouter.AI as open source because experience shows it leads to better-designed, more resilient code over time. Business value comes from our SaaS version at app.docrouter.ai and enterprise on-VPC installations. We also offer consulting to help other companies build software using similar styles and tools.
 

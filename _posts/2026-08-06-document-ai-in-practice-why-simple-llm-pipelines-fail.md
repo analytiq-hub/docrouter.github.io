@@ -3,7 +3,7 @@ layout: post
 title: "Document AI in Practice: Why Simple LLM Pipelines Fail"
 date: 2026-08-06 00:00:00 +0000
 author: "Andrei Radulescu-Banu"
-image: /assets/images/document-ai-in-practice-splash.png
+image: /assets/images/document-ai-in-practice-splash.jpg
 categories: [ai, engineering]
 description: "Uploading a PDF to an LLM is easy. Building reliable document AI is not. The first edition of Document AI in Practice explores why simple pipelines fail when documents become large, messy, and operationally important."
 ---
@@ -54,7 +54,7 @@ description: "Uploading a PDF to an LLM is easy. Building reliable document AI i
 
     <figure class="m-0">
       <img
-        src="{{ '/assets/images/document-ai-useful-questions.png' | relative_url }}"
+        src="{{ '/assets/images/document-ai-useful-questions.webp' | relative_url }}"
         alt="The useful questions in document AI — a decision framework"
         class="w-full rounded-xl border border-slate-200 shadow-sm"
       />
@@ -94,7 +94,7 @@ description: "Uploading a PDF to an LLM is easy. Building reliable document AI i
 
     <figure class="m-0">
       <img
-        src="{{ '/assets/images/document-ai-quality-factors.png' | relative_url }}"
+        src="{{ '/assets/images/document-ai-quality-factors.webp' | relative_url }}"
         alt="What affects document-processing quality?"
         class="w-full rounded-xl border border-slate-200 shadow-sm"
       />
@@ -144,7 +144,7 @@ description: "Uploading a PDF to an LLM is easy. Building reliable document AI i
 
     <figure class="m-0">
       <img
-        src="{{ '/assets/images/document-ai-cost-at-scale.png' | relative_url }}"
+        src="{{ '/assets/images/document-ai-cost-at-scale.webp' | relative_url }}"
         alt="What drives document-processing cost at scale?"
         class="w-full rounded-xl border border-slate-200 shadow-sm"
       />
@@ -228,7 +228,7 @@ description: "Uploading a PDF to an LLM is easy. Building reliable document AI i
 
     <figure class="m-0">
       <img
-        src="{{ '/assets/images/document-ai-large-document-orchestration.png' | relative_url }}"
+        src="{{ '/assets/images/document-ai-large-document-orchestration.webp' | relative_url }}"
         alt="Why large documents require orchestration"
         class="w-full rounded-xl border border-slate-200 shadow-sm"
       />
@@ -290,7 +290,7 @@ description: "Uploading a PDF to an LLM is easy. Building reliable document AI i
 
     <figure class="m-0">
       <img
-        src="{{ '/assets/images/document-ai-messy-pages.png' | relative_url }}"
+        src="{{ '/assets/images/document-ai-messy-pages.webp' | relative_url }}"
         alt="Not every page is machine-readable"
         class="w-full rounded-xl border border-slate-200 shadow-sm"
       />
@@ -333,7 +333,7 @@ description: "Uploading a PDF to an LLM is easy. Building reliable document AI i
 
     <figure class="m-0">
       <img
-        src="{{ '/assets/images/document-ai-language-and-script.png' | relative_url }}"
+        src="{{ '/assets/images/document-ai-language-and-script.webp' | relative_url }}"
         alt="Language and script matter"
         class="w-full rounded-xl border border-slate-200 shadow-sm"
       />
@@ -378,7 +378,7 @@ description: "Uploading a PDF to an LLM is easy. Building reliable document AI i
 
     <figure class="m-0">
       <img
-        src="{{ '/assets/images/document-ai-multi-step-workflows.png' | relative_url }}"
+        src="{{ '/assets/images/document-ai-multi-step-workflows.webp' | relative_url }}"
         alt="Many document tasks require multiple steps"
         class="w-full rounded-xl border border-slate-200 shadow-sm"
       />
@@ -466,7 +466,7 @@ description: "Uploading a PDF to an LLM is easy. Building reliable document AI i
 
     <figure class="m-0">
       <img
-        src="{{ '/assets/images/document-ai-docrouter-approach.png' | relative_url }}"
+        src="{{ '/assets/images/document-ai-docrouter-approach.webp' | relative_url }}"
         alt="DocRouter orchestration: multi-model routing, tools, and human review"
         class="w-full rounded-xl border border-slate-200 shadow-sm"
       />

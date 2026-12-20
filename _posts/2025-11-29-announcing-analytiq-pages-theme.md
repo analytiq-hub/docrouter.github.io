@@ -4,7 +4,7 @@ title: "Announcing Analytiq Pages: Jekyll Theme with Tailwind CSS"
 date: 2025-11-29
 author: Andrei Radulescu-Banu
 mathjax: false
-image: /assets/images/announcing_analytiq_pages_theme.png
+image: /assets/images/announcing_analytiq_pages_theme.jpg
 categories: [webdev, jekyll, tailwind, github-pages, theme, release]
 description: "Announcing Analytiq Pages Theme: a modern open-source Jekyll theme with Tailwind CSS, dropdown navigation, case studies, and GitHub Pages hosting."
 ---
