@@ -3,13 +3,23 @@ layout: default
 title: "DocRouter.AI — AI Data Layer for Operational Documents"
 description: "DocRouter is the AI data layer for operational documents. Extract structured data from invoices, manifests, insurance forms, and more—cut manual data entry by up to 90% and processing errors by up to 95%."
 image: /assets/images/og-default.png
+solves:
+  - title: "Orchestrate large packets:"
+    text: "split, classify, route, and reconcile 500-page medical, legal, or insurance packets—not a single model call."
+  - title: "Control cost at scale:"
+    text: "route easy work to inexpensive models and reserve stronger models for hard cases—so quality stays high without runaway spend."
+  - title: "Handle messy real documents:"
+    text: "combine OCR, vision, multimodal models, and review for handwriting, faxes, stamps, rotated pages, and mixed packets."
+  - title: "Validate against your systems:"
+    text: "check extracted results against policy databases, ERPs, claims systems, and contracts before they become business decisions."
+  - title: "Escalate uncertain results:"
+    text: "send low-confidence or high-stakes cases to human review—and keep automation on the path when confidence is high."
+  - title: "Stay flexible as models change:"
+    text: "swap models, OCR engines, and workflow steps without rebuilding everything when prices and capabilities shift."
 ---
 
 <!-- Hero -->
 <section class="enterprise-hero border-b border-slate-200/80">
-    <div class="enterprise-hero-ring w-96 h-96 -top-20 -right-20 hidden lg:block" aria-hidden="true"></div>
-    <div class="enterprise-hero-ring w-64 h-64 top-1/2 -left-16 hidden lg:block" aria-hidden="true"></div>
-
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div class="text-left">
@@ -44,11 +54,14 @@ image: /assets/images/og-default.png
                     <img src="{{ '/assets/images/nvidia_inception.png' | relative_url }}" alt="NVIDIA Inception" class="h-10 w-auto object-contain opacity-90" />
                 </div>
             </div>
-            <div class="relative">
-                <div class="rounded-xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-900/5">
-                    {% include user-experience-widget.html %}
+            <figure class="relative m-0">
+                <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                    <img src="{{ '/assets/images/extraction-results.webp' | relative_url }}"
+                         alt="A homeowner application in DocRouter, next to the applicant's name and address extracted from it"
+                         width="2560" height="1384" class="w-full h-auto block">
                 </div>
-            </div>
+                <figcaption class="mt-3 text-xs text-slate-500 text-center">A document next to the data DocRouter extracted from it</figcaption>
+            </figure>
         </div>
     </div>
 </section>
@@ -144,49 +157,8 @@ image: /assets/images/og-default.png
                     DocRouter is built for large packets, messy pages, cost control, system validation, and human review when confidence is low.
                 </p>
             </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="enterprise-card p-6">
-                    <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Orchestrate large packets</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Split, classify, route, and reconcile 500-page medical, legal, or insurance packets—not a single model call.</p>
-                </div>
-                <div class="enterprise-card p-6">
-                    <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Control cost at scale</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Route easy work to inexpensive models and reserve stronger models for hard cases—so quality stays high without runaway spend.</p>
-                </div>
-                <div class="enterprise-card p-6">
-                    <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Handle messy real documents</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Combine OCR, vision, multimodal models, and review for handwriting, faxes, stamps, rotated pages, and mixed packets.</p>
-                </div>
-                <div class="enterprise-card p-6">
-                    <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Validate against your systems</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Check extracted results against policy databases, ERPs, claims systems, and contracts before they become business decisions.</p>
-                </div>
-                <div class="enterprise-card p-6">
-                    <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Escalate uncertain results</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Send low-confidence or high-stakes cases to human review—and keep automation on the path when confidence is high.</p>
-                </div>
-                <div class="enterprise-card p-6">
-                    <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Stay flexible as models change</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Swap models, OCR engines, and workflow steps without rebuilding everything when prices and capabilities shift.</p>
-                </div>
+            <div class="max-w-6xl mx-auto">
+                {% include checklist-panel.html items=page.solves %}
             </div>
             <p class="text-center mt-8 text-sm text-slate-600">
                 Read how we approach it in
@@ -207,29 +179,29 @@ image: /assets/images/og-default.png
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="enterprise-card p-6">
-                    <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    <div class="mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                     </div>
                     <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Extract</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">Pull structured fields from any document type with schema-driven AI extraction.</p>
                 </div>
                 <div class="enterprise-card p-6">
-                    <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <div class="mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                     </div>
                     <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Validate</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">Confidence scoring and human-in-the-loop review for compliance-critical workflows.</p>
                 </div>
                 <div class="enterprise-card p-6">
-                    <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    <div class="mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                     </div>
                     <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Route</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">Visual flows and workflows that automate decisions across your document pipeline.</p>
                 </div>
                 <div class="enterprise-card p-6">
-                    <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-4">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <div class="mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     </div>
                     <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Integrate</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">REST APIs, SDKs, webhooks, and N8N nodes for seamless system connectivity.</p>
@@ -294,21 +266,21 @@ image: /assets/images/og-default.png
                 </div>
             </figure>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                <a href="{{ '/case-studies/boston-medical-data/' | relative_url }}" class="enterprise-card enterprise-proof-card p-6 no-underline flex flex-col">
+                <a href="{{ '/case-studies/boston-medical-data/' | relative_url }}" class="enterprise-card p-6 no-underline flex flex-col">
                     <p class="text-xs font-semibold uppercase tracking-wide text-blue-600 mb-3">Deployment</p>
                     <p class="text-3xl font-bold text-blue-600 mb-2">175K+ docs</p>
                     <p class="text-[#1a2b4c] font-semibold mb-2">Boston Medical Data</p>
                     <p class="text-slate-600 text-sm mb-4">Live on-prem DocRouter for anesthesia RCM—multi-page surgery packets classified, grouped by patient, and extracted at 99.9% precision.</p>
                     <span class="mt-auto text-blue-600 text-sm font-medium">Read case study →</span>
                 </a>
-                <a href="{{ '/case-studies/insurance_wholesaler/' | relative_url }}" class="enterprise-card enterprise-proof-card p-6 no-underline flex flex-col">
+                <a href="{{ '/case-studies/insurance_wholesaler/' | relative_url }}" class="enterprise-card p-6 no-underline flex flex-col">
                     <p class="text-xs font-semibold uppercase tracking-wide text-blue-600 mb-3">Pilot</p>
                     <p class="text-3xl font-bold text-blue-600 mb-2">90%+ typed</p>
                     <p class="text-[#1a2b4c] font-semibold mb-2">Insurance ACORD &amp; clearance</p>
                     <p class="text-slate-600 text-sm mb-4">Specialty wholesaler, ~7,000 submissions a year, about half handwritten. ACORD extraction and clearance checks in pilot testing; ~80% on handwritten forms, with human review for the rest.</p>
                     <span class="mt-auto text-blue-600 text-sm font-medium">Read case study →</span>
                 </a>
-                <a href="{{ '/case-studies/investigation-support-agent/' | relative_url }}" class="enterprise-card enterprise-proof-card p-6 no-underline flex flex-col">
+                <a href="{{ '/case-studies/investigation-support-agent/' | relative_url }}" class="enterprise-card p-6 no-underline flex flex-col">
                     <p class="text-xs font-semibold uppercase tracking-wide text-blue-600 mb-3">Consulting</p>
                     <p class="text-3xl font-bold text-blue-600 mb-2">Cited answers</p>
                     <p class="text-[#1a2b4c] font-semibold mb-2">Claims investigation support</p>
@@ -316,20 +288,11 @@ image: /assets/images/og-default.png
                     <span class="mt-auto text-blue-600 text-sm font-medium">Read case study →</span>
                 </a>
             </div>
-        </section>
-
-        <!-- Quality measurement -->
-        <section class="mb-16 md:mb-20 bg-slate-50 rounded-xl border border-slate-200/80 p-8 md:p-12">
-            <p class="enterprise-section-label text-center mb-3">Quality</p>
-            <h2 class="text-2xl md:text-3xl font-bold text-[#1a2b4c] mb-4 text-center">How we measure quality</h2>
-            <p class="text-slate-600 text-center max-w-2xl mx-auto leading-relaxed">
-                A workflow is judged within an evaluation framework: expert-reviewed cases, the evidence the workflow retrieved, and the corrections a reviewer makes.
-            </p>
-            <p class="text-slate-600 text-center max-w-2xl mx-auto leading-relaxed mt-4">
-                See more:
+            <p class="text-center mt-8 text-sm text-slate-600 max-w-3xl mx-auto">
+                <span class="font-semibold text-[#1a2b4c]">How we measure quality:</span> a workflow is judged within an evaluation framework: expert-reviewed cases, the evidence the workflow retrieved, and the corrections a reviewer makes. See
                 <a href="{% post_url 2026-08-07-offline-evaluation-for-ai-agents %}" class="text-blue-600 hover:text-blue-800 font-medium no-underline">Offline Evaluation Frameworks for AI Agents</a>
                 and the
-                <a href="{{ '/assets/files/Offline_Evaluation_Frameworks_for_AI_Agents_White_Paper.pdf' | relative_url }}" class="text-blue-600 hover:text-blue-800 font-medium no-underline">White Paper</a>.
+                <a href="{{ '/assets/files/Offline_Evaluation_Frameworks_for_AI_Agents_White_Paper.pdf' | relative_url }}" class="text-blue-600 hover:text-blue-800 font-medium no-underline">white paper</a>.
             </p>
         </section>
 
@@ -345,8 +308,8 @@ image: /assets/images/og-default.png
             <div class="grid md:grid-cols-2 gap-6">
                 <div class="enterprise-card p-6">
                     <div class="flex items-start gap-4 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <div class="flex-shrink-0 pt-0.5">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         </div>
                         <div>
                             <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Insurance documents</h3>
@@ -358,8 +321,8 @@ image: /assets/images/og-default.png
                 </div>
                 <div class="enterprise-card p-6">
                     <div class="flex items-start gap-4 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        <div class="flex-shrink-0 pt-0.5">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                         </div>
                         <div>
                             <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Shipping Manifests</h3>
@@ -371,8 +334,8 @@ image: /assets/images/og-default.png
                 </div>
                 <div class="enterprise-card p-6">
                     <div class="flex items-start gap-4 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        <div class="flex-shrink-0 pt-0.5">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                         </div>
                         <div>
                             <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Medical Revenue Cycle</h3>
@@ -384,8 +347,8 @@ image: /assets/images/og-default.png
                 </div>
                 <div class="enterprise-card p-6">
                     <div class="flex items-start gap-4 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <div class="flex-shrink-0 pt-0.5">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
                         <div>
                             <h3 class="text-lg font-semibold text-[#1a2b4c] mb-2">Finance: Loan Origination &amp; KYC</h3>
@@ -486,14 +449,11 @@ image: /assets/images/og-default.png
                         <li class="flex gap-2"><span class="text-blue-600 font-bold">·</span> Workflows support</li>
                         <li class="flex gap-2"><span class="text-blue-600 font-bold">·</span> Docs for on-prem install and quick start</li>
                     </ul>
-                    <div class="flex flex-wrap gap-2">
-                        <a href="https://github.com/analytiq-hub/doc-router"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline px-3 py-1.5 rounded-md bg-blue-50">GitHub</a>
-                        <a href="{{ '/docs/on-prem-installation/' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline px-3 py-1.5 rounded-md bg-blue-50">Install docs</a>
-                        <a href="{{ '/docs/aws-marketplace/' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline px-3 py-1.5 rounded-md bg-blue-50">AWS Marketplace</a>
-                        <a href="{{ '/docs/rest-api/' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline px-3 py-1.5 rounded-md bg-blue-50">API docs</a>
+                    <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                        <a href="https://github.com/analytiq-hub/doc-router" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 no-underline">GitHub {% include icons/external.svg class="w-3.5 h-3.5" %}</a>
+                        <a href="{{ '/docs/on-prem-installation/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline">Install docs →</a>
+                        <a href="{{ '/docs/aws-marketplace/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline">AWS Marketplace →</a>
+                        <a href="{{ '/docs/rest-api/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline">API docs →</a>
                     </div>
                 </div>
             </div>
