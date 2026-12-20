@@ -27,11 +27,12 @@ description: "Meet the DocRouter team—AI and document processing experts build
                     <p class="text-blue-600 font-semibold text-sm mb-3">CEO and Founder</p>
                     <p class="text-slate-600 text-sm mb-2">20+ years in LLMs, computer vision, fintech, digital health, self-driving cars, and Wall St infrastructure</p>
                     <p class="text-slate-600 text-sm mb-2">Speaker at <a href="{{ '/talks/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline">Boston tech events</a>: Startup Boston, AI Camp, AI Tinkerers, Boston PyData</p>
+                    <p class="text-slate-600 text-sm mb-2">Hack MIT panel judge, AI Furnace panelist, AI Camp co-organizer; founding member of Smaht.AI and member of Tribe.AI</p>
                     <p class="text-slate-600 text-sm mb-4">Math PhD, MIT</p>
                     <a href="https://www.linkedin.com/in/andrei-radulescu-banu/"
                        target="_blank"
                        rel="noopener noreferrer"
-                       class="text-blue-600 hover:text-blue-800 text-sm font-medium no-underline">View LinkedIn profile →</a>
+                       class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm font-medium no-underline">LinkedIn profile {% include icons/external.svg class="w-3.5 h-3.5" %}</a>
                 </div>
             </div>
         </section>
@@ -49,7 +50,7 @@ description: "Meet the DocRouter team—AI and document processing experts build
                     <a href="https://www.linkedin.com/in/juan-pablo-mesa-l%C3%B3pez-1633b8148/"
                        target="_blank"
                        rel="noopener noreferrer"
-                       class="text-blue-600 hover:text-blue-800 text-sm font-medium no-underline">View LinkedIn profile →</a>
+                       class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm font-medium no-underline">LinkedIn profile {% include icons/external.svg class="w-3.5 h-3.5" %}</a>
                 </div>
             </div>
         </section>
@@ -67,7 +68,7 @@ description: "Meet the DocRouter team—AI and document processing experts build
                     <a href="https://www.linkedin.com/in/mwylot/"
                        target="_blank"
                        rel="noopener noreferrer"
-                       class="text-blue-600 hover:text-blue-800 text-sm font-medium no-underline">View LinkedIn profile →</a>
+                       class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm font-medium no-underline">LinkedIn profile {% include icons/external.svg class="w-3.5 h-3.5" %}</a>
                 </div>
             </div>
         </section>

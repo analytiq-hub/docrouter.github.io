@@ -1,20 +1,22 @@
 ---
 layout: default
-title: "Talks - Analytiq Hub"
+title: "Talks — DocRouter"
+description: "Talks and panels by the DocRouter team on document AI, agents, and LLM engineering: recordings, slides, and write-ups."
 permalink: /talks/
 ---
 
-<div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-4 md:py-12">
-    <!-- Header -->
-    <header class="mb-12 pb-8 border-b border-gray-200">
-        <p class="text-gray-600 text-xl leading-relaxed">
-            Speaking engagements and public presentations on AI
-        </p>
-    </header>
+<section class="enterprise-hero border-b border-slate-200/80 py-10 md:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="enterprise-section-label mb-3">Resources</p>
+        <h1 class="text-4xl md:text-5xl font-bold text-[#1a2b4c] mb-4">Talks</h1>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">Speaking engagements and public presentations on AI</p>
+    </div>
+</section>
 
+<div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
     <main>
         <!-- Talks Container -->
-        <div class="space-y-8" id="talks-container">
+        <div class="space-y-6" id="talks-container">
             {% include talk-card.html 
                 title="DocRouter Flows: Visual Workflow Automation for Intelligent Document Processing"
                 speaker="Andrei Radulescu-Banu"
@@ -108,7 +110,7 @@ permalink: /talks/
                 logos="/assets/images/startup_boston_week.png"
                 image="/assets/images/engineering_with_guardrails.jpg"
                 links="https://sbw2025.sched.com/event/264KN/engineering-with-guardrails-innovating-in-regulated-spaces;Event Details|https://streamyard.com/watch/GWAw3FHAfUZy;Recording|https://www.linkedin.com/feed/update/urn:li:activity:7371516401406124032/;LinkedIn Post"
-                abstract="Building fast doesn’t mean ignoring the rules—especially in healthcare, fintech, AI, or consumer hardware. Our panel explores how to embed compliance into the development process without slowing innovation - for CTOs, technical founders, and engineering leaders operating in regulated industries.</p>
+                abstract="Building fast doesn’t mean ignoring the rules—especially in healthcare, fintech, AI, or consumer hardware. Our panel explores how to embed compliance into the development process without slowing innovation - for CTOs, technical founders, and engineering leaders operating in regulated industries.
                 Moderated by Rabeeh Majidi."
             %}
             
