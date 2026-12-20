@@ -447,6 +447,11 @@
 .prose .docs-split { display: grid; gap: 1.5rem; align-items: start; margin: 1rem 0 1.75rem; }
 @media (min-width: 768px) { .prose .docs-split { grid-template-columns: 1fr 1fr; } }
 .prose .docs-split > * > :first-child { margin-top: 0; }
+/* A row of two sections, side by side from md up (the docs landing page): one
+   <div class="docs-columns grid md:grid-cols-2 gap-x-10" markdown="1"> per row, so the headings line up. */
+.prose .docs-columns { margin-top: 2rem; }
+.prose .docs-columns + .docs-columns { margin-top: 0.5rem; }
+.prose .docs-columns > * > :first-child { margin-top: 0; }
 .prose .docs-split > * > :last-child { margin-bottom: 0; }
 .prose img.docs-shot { display: block; width: 100%; height: auto; margin: 0; border: 1px solid #e2e8f0; border-radius: 0.5rem; }
 .prose .docs-caption { font-size: 0.75rem; line-height: 1.4; color: #64748b; margin: 0.5rem 0 0; }
