@@ -1,29 +1,26 @@
+{%- comment -%}
+  Related documentation on the industry solution pages: link rows (as in the docs' link-rows.html). Params
+  give the page-specific descriptions: quick_start, schemas, knowledge, workflows.
+{%- endcomment -%}
 <section class="enterprise-card p-8 mb-12">
-    <h2 class="text-2xl font-bold text-[#1a2b4c] mb-6 text-center">Related documentation</h2>
-    <div class="grid md:grid-cols-3 gap-4">
-        <a href="{{ '/docs/quick-start/' | relative_url }}" class="enterprise-doc-link group">
-            <div class="font-semibold text-[#1a2b4c] group-hover:text-blue-600 mb-1">Quick Start Guide</div>
-            <div class="text-sm text-slate-500">{{ include.quick_start | default: "Set up document extraction in minutes" }}</div>
+    <h2 class="text-2xl font-bold text-[#1a2b4c] mb-2">Related documentation</h2>
+    <div class="divide-y divide-slate-200 border-y border-slate-200 mt-4">
+        {%- capture qs %}{{ include.quick_start | default: "Set up document extraction in minutes" }}{% endcapture %}
+        {%- assign links = "/docs/quick-start/|Quick Start Guide|" | append: qs
+            | append: ";/docs/how-it-works/|How It Works|Platform overview and architecture"
+            | append: ";/docs/schemas/|Schemas|" | append: include.schemas
+            | append: ";/docs/knowledge-bases/|Knowledge Bases|" | append: include.knowledge
+            | append: ";/docs/workflow-platforms/|Workflow Platforms|" | append: include.workflows
+            | append: ";/docs/configuration-agent/|Configuration Agent|An agent that sets up and tests extraction for you"
+            | split: ";" -%}
+        {%- for l in links %}{% assign r = l | split: "|" %}
+        <a href="{{ r[0] | relative_url }}" class="group flex items-baseline gap-3 py-3 no-underline">
+            <span class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0">
+                <span class="text-sm font-medium text-[#1a2b4c] group-hover:text-blue-600 transition-colors">{{ r[1] }}</span>
+                {%- if r[2] %}<span class="text-xs text-slate-500">{{ r[2] }}</span>{% endif %}
+            </span>
+            <span class="ml-auto shrink-0 text-sm text-slate-400 group-hover:text-blue-600 transition-colors" aria-hidden="true">→</span>
         </a>
-        <a href="{{ '/docs/how-it-works/' | relative_url }}" class="enterprise-doc-link group">
-            <div class="font-semibold text-[#1a2b4c] group-hover:text-blue-600 mb-1">How It Works</div>
-            <div class="text-sm text-slate-500">Platform overview and architecture</div>
-        </a>
-        <a href="{{ '/docs/schemas/' | relative_url }}" class="enterprise-doc-link group">
-            <div class="font-semibold text-[#1a2b4c] group-hover:text-blue-600 mb-1">Schemas</div>
-            <div class="text-sm text-slate-500">{{ include.schemas }}</div>
-        </a>
-        <a href="{{ '/docs/knowledge-bases/' | relative_url }}" class="enterprise-doc-link group">
-            <div class="font-semibold text-[#1a2b4c] group-hover:text-blue-600 mb-1">Knowledge Bases</div>
-            <div class="text-sm text-slate-500">{{ include.knowledge }}</div>
-        </a>
-        <a href="{{ '/docs/workflow-platforms/' | relative_url }}" class="enterprise-doc-link group">
-            <div class="font-semibold text-[#1a2b4c] group-hover:text-blue-600 mb-1">Workflow Platforms</div>
-            <div class="text-sm text-slate-500">{{ include.workflows }}</div>
-        </a>
-        <a href="{{ '/docs/configuration-agent/' | relative_url }}" class="enterprise-doc-link group">
-            <div class="font-semibold text-[#1a2b4c] group-hover:text-blue-600 mb-1">Configuration Agent</div>
-            <div class="text-sm text-slate-500">An agent that sets up and tests extraction for you</div>
-        </a>
+        {%- endfor %}
     </div>
 </section>

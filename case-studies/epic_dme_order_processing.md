@@ -1,8 +1,10 @@
 ---
 layout: case-study
-title: "Consulting: Epic EHR Order Automation"
+title: "Epic EHR Order Automation"
 subtitle: Custom Epic integration for DME order processing
 permalink: /case-studies/epic_dme_order_processing/
+kind: Consulting
+solution: { title: "Medical Revenue Cycle", url: "/solutions/dme/" }
 ---
 
 *This describes a **consulting engagement**. We built a **custom Epic automation system** for a DME provider.*

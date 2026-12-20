@@ -2,6 +2,8 @@
 layout: default
 title: "AI Supply Chain Document Processing"
 description: "Transform shipping manifests and supply chain documents into structured data. DocRouter handles multi-language, multi-currency documents for real-time logistics visibility."
+case_studies:
+  - { title: "Supply Chain Trade Documents", url: "/case-studies/supply-chain/", text: "Pilot: bills of lading, commodity reports and related trade documents" }
 ---
 
 <section class="enterprise-hero border-b border-slate-200/80 py-10 md:py-14">
@@ -83,6 +85,8 @@ description: "Transform shipping manifests and supply chain documents into struc
                 Read the supply chain pilot case study <span aria-hidden="true">→</span>
             </a>
         </p>
+
+        {% include solution-case-studies.html items=page.case_studies %}
 
         {% include solution-related-docs.html
             quick_start="Set up shipping document extraction in minutes"

@@ -6,6 +6,8 @@ permalink: /case-studies/dme/
 logo: /assets/images/ashvin-logo.png
 logo_alt: Ashvin
 logo_url: https://ashvin.ai
+kind: Consulting
+solution: { title: "Medical Revenue Cycle", url: "/solutions/dme/" }
 ---
 
 *This describes a **consulting engagement**. We architected a **custom platform** with [Ashvin AI](https://ashvin.ai)*

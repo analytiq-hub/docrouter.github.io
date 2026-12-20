@@ -1,9 +1,10 @@
 ---
 layout: case-study
-title: "Consulting: Lab Informatics Support Chat"
+title: "Lab Informatics Support Chat"
 subtitle: In-product AI support agent for Starlims LIMS
 permalink: /case-studies/starlims-chat/
 description: "Consulting engagement: in-product AI chat agent for Starlims LIMS—RAG over manuals and Zendesk to reduce support query resolution time for global lab teams."
+kind: Consulting
 ---
 
 *This describes a **consulting engagement**. As Tribe AI architect contractors, we built a **custom in-product chat agent** for Starlims. It is separate from the DocRouter product.*

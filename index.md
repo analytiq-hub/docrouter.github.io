@@ -248,7 +248,7 @@ solves:
             <!-- Customer quote: Boston Medical Data only (approved wording; do not edit) -->
             <figure class="enterprise-card max-w-4xl mx-auto mb-8 p-6 md:p-8">
                 <div class="md:flex md:items-start md:gap-8">
-                    <svg class="w-10 h-10 text-blue-200 flex-shrink-0 mb-3 md:mb-0" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.3 6C5 8.4 2 12.6 2 17.7 2 22 4.6 25 8.2 25c3 0 5.3-2.3 5.3-5.2 0-2.9-2.1-5-4.8-5-.5 0-1.2.1-1.4.2.5-3.1 3.4-6.7 6.3-8.4L9.3 6zm15.8 0c-4.3 2.4-7.3 6.6-7.3 11.7 0 4.3 2.6 7.3 6.2 7.3 3 0 5.3-2.3 5.3-5.2 0-2.9-2.1-5-4.8-5-.5 0-1.2.1-1.4.2.5-3.1 3.4-6.7 6.3-8.4L25.1 6z"/></svg>
+                    <svg class="w-10 h-10 text-red-500 flex-shrink-0 mb-3 md:mb-0" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.3 6C5 8.4 2 12.6 2 17.7 2 22 4.6 25 8.2 25c3 0 5.3-2.3 5.3-5.2 0-2.9-2.1-5-4.8-5-.5 0-1.2.1-1.4.2.5-3.1 3.4-6.7 6.3-8.4L9.3 6zm15.8 0c-4.3 2.4-7.3 6.6-7.3 11.7 0 4.3 2.6 7.3 6.2 7.3 3 0 5.3-2.3 5.3-5.2 0-2.9-2.1-5-4.8-5-.5 0-1.2.1-1.4.2.5-3.1 3.4-6.7 6.3-8.4L25.1 6z"/></svg>
                     <div class="flex-1">
                         <blockquote class="text-lg md:text-xl text-[#1a2b4c] font-medium leading-relaxed m-0">
                             “An innovative and highly customizable solution that helped us streamline document processing and improve workflow efficiency.”

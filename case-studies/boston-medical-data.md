@@ -4,6 +4,8 @@ title: "Boston Medical Data"
 subtitle: DocRouter for anesthesia RCM packet processing
 permalink: /case-studies/boston-medical-data/
 description: "Boston Medical Data runs DocRouter on-prem for anesthesia revenue cycle—classifying multi-page surgery packets, grouping by patient, and extracting billing-critical fields at 99.9% precision across 175,000+ documents."
+kind: Product
+solution: { title: "Medical Revenue Cycle", url: "/solutions/dme/" }
 ---
 
 *This is a **live DocRouter deployment** (on-prem).*

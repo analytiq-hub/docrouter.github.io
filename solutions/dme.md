@@ -2,6 +2,10 @@
 layout: default
 title: "Medical Revenue Cycle"
 description: "Prepare the documents a revenue-cycle team bills from. Anesthesia records and durable medical equipment are two of the lines."
+case_studies:
+  - { title: "Boston Medical Data", url: "/case-studies/boston-medical-data/", text: "Product: live on-prem DocRouter for anesthesia revenue cycle, 175,000+ packets" }
+  - { title: "Ashvin AI: DME Automation Platform", url: "/case-studies/dme/", text: "Consulting: the durable medical equipment platform that informed DocRouter" }
+  - { title: "Epic EHR Order Automation", url: "/case-studies/epic_dme_order_processing/", text: "Consulting: Epic integration for DME order processing" }
 ---
 
 <section class="enterprise-hero border-b border-slate-200/80 py-10 md:py-14">
@@ -82,6 +86,8 @@ description: "Prepare the documents a revenue-cycle team bills from. Anesthesia 
                 </div>
             </div>
         </section>
+
+        {% include solution-case-studies.html items=page.case_studies %}
 
         {% include solution-related-docs.html
             quick_start="Set up extraction for an anesthesia record or a DME order"

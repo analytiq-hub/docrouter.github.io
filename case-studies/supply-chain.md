@@ -1,8 +1,10 @@
 ---
 layout: case-study
-title: "Pilot: Supply Chain Trade Documents"
+title: "Supply Chain Trade Documents"
 subtitle: DocRouter pilot for bills of lading, commodity reports, and related trade documents
 permalink: /case-studies/supply-chain/
+kind: Pilot
+solution: { title: "Supply Chain", url: "/solutions/supply-chain/" }
 ---
 
 *This was a **pilot**, not a production customer deployment.*

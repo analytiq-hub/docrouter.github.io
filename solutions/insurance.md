@@ -2,6 +2,9 @@
 layout: default
 title: "Insurance document indexing"
 description: "Index your insurance file store so claims, underwriting, and recovery workflows can retrieve and cite the original pages."
+case_studies:
+  - { title: "Investigation Support Agent", url: "/case-studies/investigation-support-agent/", text: "Consulting: cited coverage answers and an adjuster-ready package after first notice of loss" }
+  - { title: "Insurance ACORD & Clearance Automation", url: "/case-studies/insurance_wholesaler/", text: "Pilot: ACORD forms and clearance checks for a specialty wholesaler" }
 ---
 
 <section class="enterprise-hero border-b border-slate-200/80 py-10 md:py-14">
@@ -41,6 +44,8 @@ description: "Index your insurance file store so claims, underwriting, and recov
         </figure>
         <p class="mt-6 text-sm"><a href="{% post_url 2026-11-16-indexing-the-insurance-document-store %}" class="text-blue-600 underline">Read how the shared index works</a></p>
     </section>
+
+    {% include solution-case-studies.html items=page.case_studies %}
 
     <section class="enterprise-card p-8 md:p-10 mb-12">
         <h2 class="text-2xl md:text-3xl font-bold text-[#1a2b4c] mb-3">Test one claims workflow</h2>

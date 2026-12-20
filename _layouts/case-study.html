@@ -18,14 +18,29 @@ layout: default
             {%- endif -%}
           </p>
           {%- endif -%}
+          {%- if page.kind -%}
+          <p class="enterprise-section-label mb-3">{{ page.kind }}</p>
+          {%- endif -%}
           <h1 class="text-3xl md:text-4xl font-bold text-[#1a2b4c] mb-4 p-name leading-tight" itemprop="name headline">{{ page.title | escape }}</h1>
           {%- if page.subtitle -%}
             <p class="text-lg text-slate-600 mb-0 max-w-3xl">{{ page.subtitle | escape }}</p>
           {%- endif -%}
         </header>
 
-        <div class="prose prose-slate prose-lg max-w-3xl case-study-prose e-content" itemprop="articleBody">
-          {{ content }}
+        <div class="prose prose-slate prose-lg max-w-3xl">
+          <div class="docs-compact case-study-prose e-content" itemprop="articleBody">
+            {{ content }}
+            {%- if page.solution %}
+            <h2 id="related-solution">Related solution</h2>
+            <div class="not-prose my-6 divide-y divide-slate-200 border-y border-slate-200">
+              <a href="{{ page.solution.url | relative_url }}" class="group flex items-baseline gap-3 py-3 no-underline">
+                <span class="text-sm font-medium text-[#1a2b4c] group-hover:text-blue-600 transition-colors">{{ page.solution.title }}</span>
+                <span class="text-xs text-slate-500">How DocRouter handles these documents</span>
+                <span class="ml-auto shrink-0 text-sm text-slate-400 group-hover:text-blue-600 transition-colors" aria-hidden="true">→</span>
+              </a>
+            </div>
+            {%- endif %}
+          </div>
         </div>
 
         <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>

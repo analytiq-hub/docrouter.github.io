@@ -1,8 +1,10 @@
 ---
 layout: case-study
-title: "Pilot: Insurance ACORD & Clearance Automation"
+title: "Insurance ACORD & Clearance Automation"
 subtitle: Completed DocRouter pilot with a specialty insurance wholesaler
 permalink: /case-studies/insurance_wholesaler/
+kind: Pilot
+solution: { title: "Insurance", url: "/solutions/insurance/" }
 ---
 
 *This was a **completed pilot**, not a production customer deployment.*

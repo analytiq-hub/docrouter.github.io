@@ -1,0 +1,10 @@
+{%- comment -%}
+  The case studies behind an industry solution: a card with link rows. Usage:
+    {% include solution-case-studies.html items=page.case_studies %}
+  Items: title, url, text (as in link-rows.html).
+{%- endcomment -%}
+<section class="enterprise-card p-8 md:p-10 mb-12">
+    <h2 class="text-2xl font-bold text-[#1a2b4c] mb-2">Case studies</h2>
+    <p class="text-slate-600 text-sm">Where we have done this work.</p>
+    {% include link-rows.html items=include.items %}
+</section>

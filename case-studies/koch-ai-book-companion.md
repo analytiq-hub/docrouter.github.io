@@ -1,9 +1,10 @@
 ---
 layout: case-study
-title: "Consulting: Koch AI Book Companion"
+title: "Koch AI Book Companion"
 subtitle: Multi-agent companion for Principle-Based Management education
 permalink: /case-studies/koch-ai-book-companion/
 description: "Consulting engagement: multi-agent AI book companion for Koch Industries—enterprise auth, per-user memory, and observability for public readers and employees."
+kind: Consulting
 ---
 
 *This describes a **consulting engagement**. Koch Industries engaged Tribe AI to build an intelligent Book Companion; we served as a **subcontractor**, providing hands-on technical leadership and architecture. This work is separate from the DocRouter product.*

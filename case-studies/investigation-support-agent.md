@@ -1,9 +1,11 @@
 ---
 layout: case-study
-title: "Consulting: Investigation Support Agent"
+title: "Investigation Support Agent"
 subtitle: First coverage answers and an adjuster-ready package after FNOL
 permalink: /case-studies/investigation-support-agent/
 description: "Consulting engagement: Investigation Support agent for a mid-size P&C carrier—cited coverage answers, investigation checks, and adjuster review after first notice of loss."
+kind: Consulting
+solution: { title: "Insurance", url: "/solutions/insurance/" }
 ---
 
 *This describes a **consulting engagement** for a mid-size property-and-casualty carrier. The carrier is not named. The agent was deployed in their claims environment; this page stays at the architecture level.*

@@ -1,9 +1,10 @@
 ---
 layout: case-study
-title: "Consulting: Lab Informatics Coding Copilot"
+title: "Lab Informatics Coding Copilot"
 subtitle: AI-powered VS Code copilot for Starlims LIMS development
 permalink: /case-studies/starlims-copilot/
 description: "Consulting engagement: AI coding copilot for Starlims LIMS with VS Code, Claude, and MCP—reducing form and script configuration time for XFD, SSL, and JavaScript."
+kind: Consulting
 ---
 
 *This describes a **consulting engagement**. As Tribe AI architect contractors, we built a **custom coding copilot** for Starlims. It is separate from the DocRouter product.*
