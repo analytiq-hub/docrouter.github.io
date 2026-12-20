@@ -5,6 +5,8 @@ permalink: /docs/architecture/
 description: "How DocRouter is built: frontend, API, queue workers, MongoDB, OCR and LLM services, the document pipeline, and workflow automation via Flows and external platforms."
 ---
 
+{% include edition-note.html topic="architecture" %}
+
 DocRouter is a multi-tenant document intelligence platform: ingest documents, run OCR, extract structured data with LLMs, and automate the path into downstream systems. This page describes how the pieces fit together. For deploy and cloud keys, see [On-Prem Installation]({{ '/docs/on-prem-installation/' | relative_url }}) and [Platform]({{ '/docs/platform/' | relative_url }}). For the product walkthrough, see [How It Works]({{ '/docs/how-it-works/' | relative_url }}).
 
 ## System overview

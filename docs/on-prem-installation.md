@@ -15,6 +15,8 @@ guides:
 
 <div class="docs-compact" markdown="1">
 
+{% include edition-note.html topic="install" %}
+
 Deploy DocRouter on your servers (Docker Compose or Kubernetes) while connecting to managed cloud APIs for OCR, storage, email, and LLM inference.
 
 **Running on AWS?** Install {% include aws-marketplace-chip.html product="ce" %} or {% include aws-marketplace-chip.html product="delta" %} from AWS Marketplace instead: an AWS CloudFormation stack in your own AWS account, billed through AWS. See [AWS Marketplace]({{ '/docs/aws-marketplace/' | relative_url }}).

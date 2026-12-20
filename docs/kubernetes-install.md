@@ -13,6 +13,8 @@ next_steps:
 
 <div class="docs-compact" markdown="1">
 
+{% include edition-note.html topic="install" %}
+
 Install DocRouter from the Helm chart published to GitHub Container Registry (`oci://ghcr.io/analytiq-hub/doc-router`). For a single-host Docker Compose install, see [Docker Compose Install]({{ '/docs/docker-compose-install/' | relative_url }}).
 
 ## Prerequisites

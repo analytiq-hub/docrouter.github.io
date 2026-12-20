@@ -13,6 +13,8 @@ next_steps:
 
 <div class="docs-compact" markdown="1">
 
+{% include edition-note.html topic="install" %}
+
 The fastest way to run DocRouter on a single host. For Kubernetes, see [Kubernetes Install]({{ '/docs/kubernetes-install/' | relative_url }}). For architecture and the full checklist, see [On-Prem Installation]({{ '/docs/on-prem-installation/' | relative_url }}).
 
 ## Install
