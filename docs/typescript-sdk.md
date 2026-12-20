@@ -4,6 +4,8 @@ title: "DocRouter TypeScript SDK Reference"
 description: "Use the DocRouter TypeScript SDK for type-safe document processing in Node.js or the browser. Full API coverage with built-in error handling and streaming support."
 ---
 
+{% include edition-note.html %}
+
 <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-4 md:py-12">
     <header class="md:mb-12 mb-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">

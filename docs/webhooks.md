@@ -5,6 +5,8 @@ permalink: /docs/webhooks/
 description: "Get real-time notifications when DocRouter processes documents. Configure HTTPS webhook endpoints and subscribe to completion, error, and status change events."
 ---
 
+{% include edition-note.html %}
+
 <div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-4 md:p-8 mb-6 md:mb-10 text-center">
   <h2 class="text-xl md:text-2xl font-semibold text-white mb-2">Webhooks deliver real-time notifications</h2>
   <p class="text-sm md:text-base text-blue-100">Get notified instantly when documents are processed, completed, or encounter errors.</p>

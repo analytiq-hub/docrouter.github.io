@@ -1,0 +1,10 @@
+{%- comment -%}
+  Edition note for API and SDK docs: these pages document DocRouter Community Edition (which also runs
+  DocRouter SaaS). Delta's API is similar but not identical. Usage, right after the front matter:
+    {% include edition-note.html %}
+  Remove it from a page once that page covers Delta too.
+{%- endcomment -%}
+<p class="not-prose flex gap-2 items-start rounded-lg border border-slate-200 bg-white px-4 py-3 mb-6 text-sm text-slate-600">
+  {% include icons/document.svg class="w-4 h-4 mt-0.5 shrink-0 text-slate-400" stroke=1.5 %}
+  <span>This page documents <strong class="font-semibold text-[#1a2b4c]">DocRouter Community Edition</strong>, the edition that also runs DocRouter SaaS. The DocRouter Delta API is similar, with some differences: <a href="{{ '/contact/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">contact us</a> for details.</span>
+</p>

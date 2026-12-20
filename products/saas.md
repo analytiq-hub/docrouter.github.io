@@ -1,16 +1,23 @@
 ---
 layout: default
-title: "SAAS Pricing — AI Document Processing Plans"
-permalink: /pricing/saas/
-description: "DocRouter SAAS pricing: Individual ($250/mo), Team ($1,000/mo), and Enterprise plans. Start with 100 free SPU credits — no commitment required to get started."
+title: "DocRouter SaaS — Hosted AI Document Processing"
+permalink: /products/saas/
+description: "DocRouter SaaS: hosted AI document processing at app.docrouter.ai. Individual ($250/mo), Team ($1,000/mo) and Enterprise plans; start with 100 free SPU credits."
 ---
 
 <section class="enterprise-hero border-b border-slate-200/80 py-10 md:py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p class="enterprise-section-label mb-3">Pricing</p>
-        <h1 class="text-4xl md:text-5xl font-bold text-[#1a2b4c] mb-4">SAAS plans</h1>
+        <p class="enterprise-section-label mb-3">Products</p>
+        <h1 class="text-4xl md:text-5xl font-bold text-[#1a2b4c] mb-4">DocRouter SaaS</h1>
         <p class="text-lg text-slate-600 max-w-2xl mx-auto">
-            For HIPAA-compliant workflows, use <a href="{{ '/pricing/on-prem/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">on-premises plans</a>.
+            DocRouter Community Edition, hosted by us at app.docrouter.ai. Sign up, create a tag and a prompt, and upload documents: no infrastructure to run. Every account starts with 100 free SPU credits.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a href="https://app.docrouter.ai" target="_blank" rel="noopener noreferrer" class="enterprise-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg font-medium no-underline">Launch App {% include icons/external.svg class="w-3.5 h-3.5" %}</a>
+            <a href="{{ '/docs/quick-start/' | relative_url }}" class="inline-flex items-center px-5 py-2.5 rounded-lg font-medium no-underline border border-slate-300 text-[#1a2b4c] hover:border-slate-400 bg-white">Quick Start Guide</a>
+        </div>
+        <p class="mt-5 text-sm text-slate-500">
+            Need your documents to stay in your own environment, for example for HIPAA? See <a href="{{ '/products/aws-marketplace/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">AWS Marketplace</a> or <a href="{{ '/products/on-prem/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">On-Premises</a>.
         </p>
     </div>
 </section>
@@ -18,7 +25,7 @@ description: "DocRouter SAAS pricing: Individual ($250/mo), Team ($1,000/mo), an
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
     <main>
         <div class="text-center">
-            {% include pricing-nav.html active="saas" %}
+            {% include products-nav.html active="saas" %}
         </div>
 
         <section class="mb-12">
@@ -30,7 +37,7 @@ description: "DocRouter SAAS pricing: Individual ($250/mo), Team ($1,000/mo), an
                 {% include pricing-feature.html text="Self-service" %}
                 {% endcapture %}
                 {% include pricing-plan-card.html
-                    name="Individual (SAAS)"
+                    name="Individual"
                     price="$250"
                     period="/month"
                     features=individual_features
@@ -44,7 +51,7 @@ description: "DocRouter SAAS pricing: Individual ($250/mo), Team ($1,000/mo), an
                 {% include pricing-feature.html text="Self-service with support available" %}
                 {% endcapture %}
                 {% include pricing-plan-card.html
-                    name="Team (SAAS)"
+                    name="Team"
                     price="$1,000"
                     period="/month"
                     badge="Popular"
@@ -58,7 +65,7 @@ description: "DocRouter SAAS pricing: Individual ($250/mo), Team ($1,000/mo), an
                 {% include pricing-feature.html text="Custom pricing — contact sales" %}
                 {% endcapture %}
                 {% include pricing-plan-card.html
-                    name="Enterprise (SAAS)"
+                    name="Enterprise"
                     price_label="Contact sales"
                     features=enterprise_features
                     button_label="Contact Sales" %}
@@ -84,7 +91,7 @@ description: "DocRouter SAAS pricing: Individual ($250/mo), Team ($1,000/mo), an
         <section class="enterprise-info-panel mb-10">
             <h2 class="text-lg font-semibold mb-3">About enterprise plans</h2>
             <p class="text-slate-600 text-sm mb-0">
-                Enterprise plans include configuration and dataset evaluation services. On-premises / on-VPC installations require an enterprise plan.
+                Enterprise plans include configuration and dataset evaluation services. On-premises / on-VPC installations are licensed separately: see <a href="{{ '/products/on-prem/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">DocRouter On-Premises</a>.
             </p>
         </section>
 

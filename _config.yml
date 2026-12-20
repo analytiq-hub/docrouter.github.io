@@ -83,6 +83,21 @@ header_pages:
         url: "/solutions/clinical-trials"
       - title: "Private Equity"
         url: "/solutions/private-equity"
+  - title: "Products"
+    url: "#"
+    children:
+      - title: "DocRouter SaaS"
+        url: "/products/saas"
+        description: "Hosted by us. Start in minutes"
+      - title: "DocRouter on AWS Marketplace"
+        url: "/products/aws-marketplace"
+        description: "Runs in your AWS account, billed by AWS"
+      - title: "DocRouter On-Premises"
+        url: "/products/on-prem"
+        description: "Your servers or cloud, annual license"
+      - title: "Compare options"
+        url: "/products"
+        divider: true
   - title: "Case Studies"
     url: "#"
     children:
@@ -212,10 +227,6 @@ header_pages:
   - title: "Company"
     url: "#"
     children:
-      - title: "On-Prem Pricing"
-        url: "/pricing/on-prem"
-      - title: "SAAS Pricing"
-        url: "/pricing/saas"
       - title: "Support"
         url: "/support"
       - title: "Team"
@@ -338,6 +349,16 @@ site_map:
         url: "/solutions/private-equity"
       - title: "Supply Chain"
         url: "/solutions/supply-chain"
+  - title: "Products"
+    links:
+      - title: "Compare options"
+        url: "/products"
+      - title: "DocRouter SaaS"
+        url: "/products/saas"
+      - title: "AWS Marketplace"
+        url: "/products/aws-marketplace"
+      - title: "On-Premises"
+        url: "/products/on-prem"
   - title: "Case Studies"
     links:
       - title: "Overview"
@@ -373,8 +394,6 @@ site_map:
         external: true
   - title: "Company"
     links:
-      - title: "Pricing"
-        url: "/pricing"
       - title: "Support"
         url: "/support"
       - title: "Team"

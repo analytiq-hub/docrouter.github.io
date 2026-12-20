@@ -184,3 +184,24 @@ docs pages that mix Markdown with the panels and cards above.
 - **Numbered steps.** Write the heading without its number and give the number on the next line:
   `### Launch the stack` then `{: .step data-step="1"}`. It gets the small outline circle used in the
   private offers timeline.
+
+## Products menu and pages
+
+DocRouter is sold three ways, always listed in this order: **DocRouter SaaS**, **DocRouter on AWS
+Marketplace**, **DocRouter On-Premises**. The order holds everywhere: the Products menu, the tabs
+(`_includes/products-nav.html`), the `/products/` comparison, the footer and the home page's "Deploy your way".
+
+- Pages: `products/index.md` (`/products/`, "Compare options"), `products/saas.md`,
+  `products/aws-marketplace.md`, `products/on-prem.md`. There is no `/pricing/` section any more.
+- The AWS Marketplace product page shows no prices: it describes how billing works and links to the
+  listings. Install details stay in the docs (`/docs/aws-marketplace*`).
+- Two editions: **Community Edition** (open source; the edition behind DocRouter SaaS) and **Delta**
+  (proprietary). SaaS offers Community Edition only; AWS Marketplace and On-Premises offer both. Each card
+  on `/products/` lists its editions. The API and SDK docs describe Community Edition: those pages start
+  with `{% include edition-note.html %}`, which says Delta's API is similar with some
+  differences.
+- No prices for On-Premises or AWS Marketplace: "Contact us" (On-Premises) or the listings (AWS
+  Marketplace). Only DocRouter SaaS shows prices.
+- Write "SaaS", never "SAAS".
+- Menu items can carry a `description:` (a grey line under the title) and `divider: true`; both come from
+  the site's overrides of the theme's `nav-children-desktop.html` and `nav-children-mobile.html`.

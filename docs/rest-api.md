@@ -5,6 +5,8 @@ permalink: /docs/rest-api/
 description: "Access all DocRouter features via REST API. Upload documents, manage schemas and prompts, retrieve extracted data, and build custom integrations programmatically."
 ---
 
+{% include edition-note.html %}
+
 <!-- Hero Section -->
 <div class="bg-gradient-to-br from-blue-50 via-white to-purple-50 rounded-2xl p-4 md:p-8 mb-8 md:mb-12 border border-blue-100 shadow-lg">
   <div class="max-w-4xl mx-auto text-center">

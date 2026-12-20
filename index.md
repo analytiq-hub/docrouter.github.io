@@ -412,20 +412,24 @@ image: /assets/images/og-default.png
                         <p class="enterprise-section-label text-blue-300 mb-3">Enterprise ready</p>
                         <h2 class="text-2xl md:text-3xl font-bold mb-4">Deploy your way</h2>
                         <p class="text-slate-300 leading-relaxed mb-6">
-                            SaaS or on-premises. API-first architecture with sandbox environments, role-based access, and audit-ready workflows.
+                            SaaS, AWS Marketplace or on-premises. API-first architecture with sandbox environments, role-based access, and audit-ready workflows.
                         </p>
                         <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2">
-                            <a href="https://app.docrouter.ai"
+                            <a href="{{ '/products/saas/' | relative_url }}"
                                class="inline-flex items-center whitespace-nowrap text-blue-300 hover:text-white font-medium text-sm no-underline transition-colors">
-                                SaaS login →
+                                SaaS →
                             </a>
-                            <a href="{{ '/docs/on-prem-installation/' | relative_url }}"
-                               class="inline-flex items-center whitespace-nowrap text-blue-300 hover:text-white font-medium text-sm no-underline transition-colors">
-                                On-prem deployment →
-                            </a>
-                            <a href="{{ '/docs/aws-marketplace/' | relative_url }}"
+                            <a href="{{ '/products/aws-marketplace/' | relative_url }}"
                                class="inline-flex items-center whitespace-nowrap text-blue-300 hover:text-white font-medium text-sm no-underline transition-colors">
                                 AWS Marketplace →
+                            </a>
+                            <a href="{{ '/products/on-prem/' | relative_url }}"
+                               class="inline-flex items-center whitespace-nowrap text-blue-300 hover:text-white font-medium text-sm no-underline transition-colors">
+                                On-premises →
+                            </a>
+                            <a href="{{ '/products/' | relative_url }}"
+                               class="inline-flex items-center whitespace-nowrap text-blue-300 hover:text-white font-medium text-sm no-underline transition-colors">
+                                Compare →
                             </a>
                         </div>
                     </div>
@@ -435,16 +439,16 @@ image: /assets/images/og-default.png
                             <p class="text-sm font-medium">SaaS</p>
                         </div>
                         <div class="rounded-lg bg-white/5 border border-white/10 p-4">
+                            {% include icons/cube.svg class="w-6 h-6 text-blue-400 mb-2" stroke=1.5 %}
+                            <p class="text-sm font-medium">AWS Marketplace</p>
+                        </div>
+                        <div class="rounded-lg bg-white/5 border border-white/10 p-4">
                             <svg class="w-6 h-6 text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                             <p class="text-sm font-medium">On-premises</p>
                         </div>
                         <div class="rounded-lg bg-white/5 border border-white/10 p-4">
                             <svg class="w-6 h-6 text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                             <p class="text-sm font-medium">Compliance-first</p>
-                        </div>
-                        <div class="rounded-lg bg-white/5 border border-white/10 p-4">
-                            <svg class="w-6 h-6 text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                            <p class="text-sm font-medium">Audit-ready</p>
                         </div>
                     </div>
                 </div>
@@ -518,9 +522,9 @@ image: /assets/images/og-default.png
                    class="enterprise-btn-secondary inline-flex items-center justify-center px-7 py-3.5 rounded-lg font-semibold text-base transition-colors duration-200 no-underline">
                     Launch App
                 </a>
-                <a href="{{ '/pricing/' | relative_url }}"
+                <a href="{{ '/products/' | relative_url }}"
                    class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg font-semibold text-base text-slate-600 hover:text-[#1a2b4c] transition-colors duration-200 no-underline">
-                    View pricing
+                    Products and pricing
                 </a>
             </div>
             <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row flex-wrap justify-center items-center gap-x-8 gap-y-3 text-sm">

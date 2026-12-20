@@ -67,7 +67,7 @@ description: "Hosted DocRouter (SaaS) needs no cloud or LLM configuration from y
 
 <p style="color: #4b5563; font-size: 0.875rem; margin: 0 0 1rem 0;"><strong>Organization admins</strong> choose <strong>one OCR mode</strong> per organization; the pipeline runs that engine on the document PDF and stores a normalized OCR payload for downstream extraction and search. </p>
 
-<p style="color: #4b5563; font-size: 0.875rem; margin: 0 0 1rem 0;">All the OCR models are enabled in the SAAS version of DocRouter, at <a href="https://app.docrouter.ai>" class="text-blue-600 hover:text-blue-800" target="_blank" rel="noopener noreferrer">https://app.docrouter.ai/</a>. When installed on-prem, here are the requirements to enabled each OCR model:</p>
+<p style="color: #4b5563; font-size: 0.875rem; margin: 0 0 1rem 0;">All the OCR models are enabled in DocRouter SaaS, at <a href="https://app.docrouter.ai>" class="text-blue-600 hover:text-blue-800" target="_blank" rel="noopener noreferrer">https://app.docrouter.ai/</a>. When installed on-prem, here are the requirements to enabled each OCR model:</p>
 
 <div class="overflow-x-auto my-4 md:my-6">
   <table class="min-w-full text-left border border-gray-200" style="font-size: 0.875rem; color: #374151;">

@@ -260,6 +260,11 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.enterprise-pricing-nav a { white-space: nowrap; }
+@media (max-width: 480px) {
+  .enterprise-pricing-nav a { padding: 0.5rem 0.7rem; font-size: 0.8125rem; }
+}
+
 .enterprise-pricing-nav a:hover {
   color: var(--dr-navy);
 }

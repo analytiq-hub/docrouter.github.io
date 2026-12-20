@@ -4,6 +4,8 @@ title: "DocRouter Python SDK Reference"
 description: "Use the DocRouter Python SDK to automate document processing, OCR, and LLM extraction. Install from PyPI and integrate structured data workflows into your Python apps."
 ---
 
+{% include edition-note.html %}
+
 <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-4 md:py-12">
     <header class="md:mb-12 mb-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
