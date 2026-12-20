@@ -108,32 +108,59 @@ The OCR output port only connects to the LLM node's second input — one OCR res
 
 ## Quick start
 
-After completing the <a href="{{ '/docs/quick-start/' | relative_url }}">Tag → Prompt → Upload</a> path (Steps 1–3), build your first flow:
+After completing the <a href="{{ '/docs/quick-start/' | relative_url }}">Quick Start</a> (a tag, a schema and a prompt), build a flow that runs the prompt on every page of each document uploaded with the tag. Watch it (1:40), or follow the steps below:
+
+<div class="not-prose my-6 aspect-video rounded-xl overflow-hidden border border-slate-200 bg-[#1a2b4c]">
+  <video class="w-full h-full" controls playsinline preload="metadata" poster="https://media.docrouter.ai/tutorials/flows-2026/poster-v1.jpg">
+    <source src="https://media.docrouter.ai/tutorials/flows-2026/docrouter-flows-2026-v1.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="https://media.docrouter.ai/tutorials/flows-2026/docrouter-flows-2026-v1.mp4">Download it (MP4, 4 MB)</a>.
+  </video>
+</div>
 
 ### Create a flow
 {: .step data-step="1"}
 
-Open **Flows** in the sidebar → **Create flow**.
+1. Open **Flows** in the sidebar.
+2. Click **Create flow**.
+{: .substeps data-step="1"}
 
 ### Add a trigger
 {: .step data-step="2"}
 
-Add a **Document event trigger**. Set the event to `document.uploaded` and filter by the tag you created in the Quick Start.
+1. Click **Add first step**.
+2. Search for **Document event trigger**, and double-click it to place it.
+3. Leave the event at `document.uploaded`, and under **Tag filter** pick the tag you created in the Quick Start. Close the node.
+{: .substeps data-step="2"}
 
 ### Add the processing nodes
 {: .step data-step="3"}
 
-Add **Document Split** → **Run OCR** → **Run LLM**. Connect the OCR output to the LLM node's second input.
+1. On the trigger's **+**, add **Document Split**: one item per page.
+2. On Document Split's **+**, add **Run LLM**.
+3. Click **Add node** (the **+** on the right of the canvas) and add **Run OCR**.
+4. Drag from Document Split's output to Run OCR's input.
+5. Drag from Run OCR's output to Run LLM's second input, at the bottom of the node: the OCR text for each page.
+{: .substeps data-step="3"}
+
+**Tidy up** (bottom left) arranges the graph.
 
 ### Pick the prompt
 {: .step data-step="4"}
 
-In **Run LLM**, select your prompt from the searchable list. It runs on each binary input item (one page per item after the split).
+1. Double-click **Run LLM** and choose your prompt from the list. It runs on each item from Document Split, one page per item.
+{: .substeps data-step="4"}
 
 ### Run it
 {: .step data-step="5"}
 
-Click **Execute workflow**, then click each node to inspect its inputs and outputs in the execution log.
+1. Click **Save**.
+2. Click **Activate**: the flow now runs on every document uploaded with the tag.
+3. Upload a document with the tag.
+4. Open **Executions** to follow the run.
+5. Click a node to see its input and output: **Run LLM** shows the prompt's results.
+{: .substeps data-step="5"}
+
+**Execute flow** runs a flow by hand, but a document event trigger then has no document to pass on, so test a document flow with an upload.
 
 #### What a flow looks like
 

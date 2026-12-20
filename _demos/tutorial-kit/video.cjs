@@ -146,6 +146,17 @@ function videoDirector(page, org, rec, { liveCaption = '' } = {}) {
 
   async function perform(el, action) {
     if (action === 'click') return el.click();
+    if (action === 'dblclick') return el.dblclick();
+    if (action.dragTo !== undefined) {
+      // Drag from the element (the cursor is already on it) to the target, with the cursor visible.
+      const a = await el.boundingBox();
+      const t = await action.dragTo.first().boundingBox();
+      await moveTo(a.x + a.width / 2, a.y + a.height / 2);
+      await page.mouse.down();
+      await moveTo(t.x + t.width / 2, t.y + t.height / 2);
+      await page.waitForTimeout(150);
+      return page.mouse.up();
+    }
     if (action.type !== undefined) {
       await el.click();
       await el.fill('');
@@ -255,6 +266,10 @@ async function recordTutorial({ out, title, end, setup, run, liveCaption }) {
         }
         el.innerHTML = h;
         el.querySelector('.qs-stage').style.transform = `scale(${innerWidth / 1920})`;
+        // Shrink a long title until it fits the card, like the poster builder does.
+        const h1 = el.querySelector('h1');
+        let size = 108;
+        while (h1 && h1.scrollWidth > 1640 && size > 40) h1.style.fontSize = (size -= 2) + 'px';
       }, html);
     await card(titleCard(title));
     await page.waitForTimeout(800); // fonts and background decode before the first frame

@@ -22,9 +22,10 @@ videos:
     title: "Process large documents with workflows"
     text: "Automate high-volume and multi-step processing with n8n, Power Automate, Temporal and the REST API."
     guides: [["Workflow Platforms", "/docs/workflow-platforms/"]]
-  - id: hUc96WceVQ0
+  - mp4: "https://media.docrouter.ai/tutorials/flows-2026/docrouter-flows-2026-v1.mp4"
+    poster: "https://media.docrouter.ai/tutorials/flows-2026/poster-v1.jpg"
     title: "Configure Flows"
-    text: "Build visual pipelines in DocRouter Flows: document triggers, split, OCR, LLM extraction and delivery steps."
+    text: "Build a flow that runs a prompt on every page of each upload: a document trigger, split, OCR and LLM, then follow a run."
     guides: [["DocRouter Flows", "/docs/flows/"]]
 next_steps:
   - { title: "Quick Start", url: "/docs/quick-start/", text: "The written walkthrough, with sample files" }

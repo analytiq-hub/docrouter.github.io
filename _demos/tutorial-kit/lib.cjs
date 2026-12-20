@@ -60,7 +60,34 @@ async function prepareOrg(req, name = ORG_NAME) {
   for (const p of await list('prompts')) await api(req, 'DELETE', `/v0/orgs/${id}/prompts/${p.prompt_id}`);
   for (const s of await list('schemas')) await api(req, 'DELETE', `/v0/orgs/${id}/schemas/${s.schema_id}`);
   for (const t of await list('tags')) await api(req, 'DELETE', `/v0/orgs/${id}/tags/${t.id}`);
+  const flows = (await api(req, 'GET', `/v0/orgs/${id}/flows?limit=100`)).items || [];
+  for (const f of flows) {
+    const fid = (f.flow && f.flow.flow_id) || f.flow_id || f.id;
+    await api(req, 'POST', `/v0/orgs/${id}/flows/${fid}/deactivate`).catch(() => {});
+    await api(req, 'DELETE', `/v0/orgs/${id}/flows/${fid}`);
+  }
   return id;
+}
+
+/**
+ * Create the Quick Start's configuration through the API: the tag, the schema and the prompt from the sample
+ * files. tagPrompt: false leaves the prompt without the tag (a flow runs it instead). Returns their ids.
+ */
+async function createSampleExtraction(req, org, { tagPrompt = true, model = process.env.DOCROUTER_MODEL || 'gemini/gemini-3.1-flash-lite' } = {}) {
+  const tag = await api(req, 'POST', `/v0/orgs/${org}/tags`, { name: 'insurance_application', description: 'ACORD insurance application forms' });
+  const schema = await api(req, 'POST', `/v0/orgs/${org}/schemas`, {
+    name: 'ACORD clearance search',
+    response_format: JSON.parse(fs.readFileSync(path.join(FILES, 'acord_clearance_search_schema.json'), 'utf8')),
+  });
+  const prompt = await api(req, 'POST', `/v0/orgs/${org}/prompts`, {
+    name: 'ACORD clearance search',
+    content: fs.readFileSync(path.join(FILES, 'acord_clearance_search_prompt.txt'), 'utf8'),
+    schema_id: schema.schema_id,
+    schema_version: schema.schema_version,
+    tag_ids: tagPrompt ? [tag.id] : [],
+    model,
+  });
+  return { tagId: tag.id, schemaId: schema.schema_id, promptId: prompt.prompt_id };
 }
 
 /** Upload a file through the API; returns the new document's id. */
@@ -192,6 +219,6 @@ async function waitForExtraction(page, org, { onChange, timeoutMs = 240000 } = {
 }
 
 module.exports = {
-  chromium, APP, API, SITE, FILES, requireLogin, api, signIn, prepareOrg, uploadDocument, runOcr, pasteIntoEditor,
+  chromium, APP, API, SITE, FILES, requireLogin, api, signIn, prepareOrg, createSampleExtraction, uploadDocument, runOcr, pasteIntoEditor,
   circleStyle, drawPointers, clearPointers, scrollToTop, waitForExtraction,
 };

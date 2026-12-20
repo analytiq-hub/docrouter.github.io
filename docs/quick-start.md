@@ -213,9 +213,9 @@ Build a visual pipeline that runs when documents are uploaded: split, OCR, LLM e
 
 1. Open **Flows** in the left sidebar → **Create flow**.
 2. Add a **Document event trigger**. Set the event to `document.uploaded` and filter by the tag from step 1.
-3. Add **Document Split** → **Run OCR** → **Run LLM**. Connect the OCR output to the LLM node's second input.
+3. Add **Document Split** → **Run LLM**, and **Document Split** → **Run OCR**. Connect the OCR output to the LLM node's second input.
 4. In **Run LLM**, select the prompt you created in step 3.
-5. Click **Execute workflow**, then click each node to inspect its inputs and outputs in the execution log.
+5. Click **Save**, then **Activate**, and upload a document with the tag. Open **Executions** and click each node to see its input and output.
 
 Connector triggers (Gmail, Drive), post-processing code and human-in-the-loop patterns: see [DocRouter Flows](/docs/flows/).
 
