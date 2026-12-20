@@ -3,163 +3,113 @@ layout: docs
 title: "Knowledge Bases"
 permalink: /docs/knowledge-bases/
 description: "Upload reference documents to DocRouter Knowledge Bases to improve AI extraction accuracy. Use price lists, catalogs, and glossaries to guide your prompts."
+features:
+  - icon: check
+    title: "Better accuracy:"
+    text: "the model uses your reference material when it extracts data."
+  - icon: document
+    title: "Your terminology:"
+    text: "teach it the terms your business uses."
+  - icon: database
+    title: "Reference data:"
+    text: "price lists, SKU catalogs, vendor IDs or guidelines."
+  - icon: user
+    title: "Knowledge Base Chat:"
+    text: "the same knowledge base can power a [chat](/docs/chat-agents/) where users ask questions over your documents."
+best_practices:
+  - title: "Keep it focused:"
+    text: "create separate knowledge bases for different topics, such as \"Legal Terms\" and \"Product Specs\"."
+  - title: "Clean data:"
+    text: "make sure reference documents are clear, well formatted and current."
+  - title: "Update regularly:"
+    text: "keep price lists, catalogs and reference material up to date."
+  - title: "Markdown for chat:"
+    text: "for knowledge bases behind Knowledge Base Chat, Markdown documents give better structure."
+learn_more:
+  - { title: "Prompts", url: "/docs/prompts/", text: "Link knowledge bases to extraction prompts" }
+  - { title: "Knowledge Base Chat", url: "/docs/chat-agents/", text: "Chat interfaces on top of your knowledge bases" }
+  - { title: "REST API", url: "/docs/rest-api/", text: "Create and manage knowledge bases programmatically" }
 ---
 
-<div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-4 md:p-8 mb-6 md:mb-10 text-center">
-  <h2 class="text-xl md:text-2xl font-semibold text-white mb-2">Knowledge bases provide context for better extraction</h2>
-  <p class="text-sm md:text-base text-blue-100">Upload reference documents so the AI can use them to improve accuracy and understand your specific terminology.</p>
-</div>
+<div class="docs-compact" markdown="1">
 
-## Get started in 3 steps
+Knowledge bases are collections of reference documents that give the model context: your terminology, rules and reference data. They use retrieval-augmented generation (RAG): the relevant passages are found and added to the model's context.
 
-<div class="bg-gray-50 rounded-lg p-4 md:p-6 my-4 md:my-6">
-  <div style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
-    <div style="width: 40px; height: 40px; min-width: 40px; background-color: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.125rem; margin-right: 1rem;">1</div>
-    <div style="flex: 1;">
-      <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.25rem 0;">Create a knowledge base</h3>
-      <p style="color: #4b5563; margin: 0;">Go to <strong>Knowledge Bases</strong> in the sidebar, click <strong>New Knowledge Base</strong>, and give it a name.</p>
-    </div>
-  </div>
-  <div style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
-    <div style="width: 40px; height: 40px; min-width: 40px; background-color: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.125rem; margin-right: 1rem;">2</div>
-    <div style="flex: 1;">
-      <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.25rem 0;">Upload reference documents</h3>
-      <p style="color: #4b5563; margin: 0;">Add PDFs, TXT, or Markdown files with your reference materials (price lists, catalogs, terminology guides).</p>
-    </div>
-  </div>
-  <div style="display: flex; align-items: flex-start;">
-    <div style="width: 40px; height: 40px; min-width: 40px; background-color: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.125rem; margin-right: 1rem;">3</div>
-    <div style="flex: 1;">
-      <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.25rem 0;">Test the knowledge base by chatting with it</h3>
-      <p style="color: #4b5563; margin: 0;">Open the knowledge base and use the chat interface to ask questions and verify it's working correctly.</p>
-    </div>
-  </div>
-</div>
+## Get started
 
-<p style="color: #4b5563; margin-top: 1rem;">To use your knowledge base with extraction prompts, select it in the prompt editor. The AI will automatically use it when processing documents.</p>
+### Create a knowledge base
+{: .step data-step="1"}
 
----
+**Knowledge Bases** in the sidebar → **New Knowledge Base**; give it a name.
 
-## What are Knowledge Bases?
+### Add reference documents
+{: .step data-step="2"}
 
-Knowledge bases are collections of reference documents that help the AI understand your specific terminology, rules, and context. They use RAG (Retrieval-Augmented Generation) to find relevant information and include it in the AI's context.
+PDF, TXT or Markdown files: price lists, catalogs, terminology guides.
 
-- **Better accuracy**: AI uses your reference materials to improve extraction
-- **Industry terminology**: Teach the AI specific terms used in your business
-- **Reference data**: Provide price lists, SKU catalogs, vendor IDs, or guidelines
-- **Knowledge Base Chat**: Use knowledge bases as the backend for chat so users can ask questions over your documents
+### Test it in the chat
+{: .step data-step="3"}
 
----
+Open the knowledge base and ask questions in its chat to check the answers.
 
-## Configuration Settings
+To use the knowledge base for extraction, select it in the prompt editor; the model then uses it when processing documents.
 
-When creating a knowledge base, you can configure how documents are indexed and searched. Some settings are **immutable** after creation (you'll need to create a new KB to change them), while others can be updated anytime.
+## What a knowledge base gives you
 
-### Basic Settings
+{% include icon-list-panel.html items=page.features %}
 
-- **Name** (required) — A descriptive name for your knowledge base
-- **Description** (optional) — Additional context about the knowledge base's purpose
-- **Tags** (optional) — Document tags that automatically index documents into this knowledge base
+## Settings
 
-### Indexing Configuration (Immutable)
+Some settings are fixed once the knowledge base exists (create a new one to change them); the others can change at any time.
 
-These settings determine how documents are split into chunks and embedded. **They cannot be changed after creation** — create a new knowledge base if you need different settings.
+### Basic settings
 
-<div class="grid md:grid-cols-2 gap-4 md:gap-6 my-4 md:my-6">
-  <div class="bg-white border border-gray-200 rounded-lg p-5">
-    <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.75rem 0;">Chunker Type</h3>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0 0 0.5rem 0;">How documents are split into chunks:</p>
-    <ul style="color: #4b5563; font-size: 0.875rem; margin: 0; padding-left: 1.25rem;">
-      <li><strong>recursive</strong> (default) — Smart splitting that respects document structure</li>
-      <li><strong>token</strong> — Split by token count</li>
-      <li><strong>word</strong> — Split by word boundaries</li>
-      <li><strong>sentence</strong> — Split by sentence boundaries</li>
-    </ul>
-  </div>
-  <div class="bg-white border border-gray-200 rounded-lg p-5">
-    <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.75rem 0;">Chunk Size</h3>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0 0 0.5rem 0;"><strong>Default:</strong> 512 tokens</p>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0;">Range: 50-2000 tokens. Larger chunks preserve more context but may be less precise for retrieval.</p>
-  </div>
-  <div class="bg-white border border-gray-200 rounded-lg p-5">
-    <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.75rem 0;">Chunk Overlap</h3>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0 0 0.5rem 0;"><strong>Default:</strong> 128 tokens</p>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0;">Range: 0 to (chunk_size - 1). Overlap helps preserve context across chunk boundaries.</p>
-  </div>
-  <div class="bg-white border border-gray-200 rounded-lg p-5">
-    <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.75rem 0;">Embedding Model</h3>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0 0 0.5rem 0;"><strong>Default:</strong> text-embedding-3-small</p>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0;">The model used to create vector embeddings. Available models depend on your configured LLM providers.</p>
-  </div>
-</div>
+| Setting | Required | Description |
+|---|---|---|
+| Name | Yes | A descriptive name |
+| Description | No | What the knowledge base is for |
+| Tags | No | Documents with these tags are indexed into the knowledge base automatically |
+{: .minimal-table}
 
-### Search Configuration (Mutable)
+### Indexing (fixed after creation)
 
-These settings control how search results are returned and can be updated anytime.
+How documents are split into chunks and embedded.
 
-- **Coalesce Neighbors** (default: 0, range: 0-5) — Number of neighboring chunks to include with each search result for additional context. Set to 0 to return only matched chunks.
+| Setting | Default | Description |
+|---|---|---|
+| Chunker type | `recursive` | How documents are split: `recursive` (respects the document structure), `token`, `word` or `sentence` |
+| Chunk size | 512 tokens | 50 to 2,000 tokens. Larger chunks keep more context but retrieve less precisely. |
+| Chunk overlap | 128 tokens | 0 to chunk size − 1. Overlap keeps context across chunk boundaries. |
+| Embedding model | `text-embedding-3-small` | The model that creates the vector embeddings; the choices depend on your LLM providers |
+{: .minimal-table .param-table}
 
-### Reconciliation Settings (Mutable)
+### Search and reconciliation (can change)
 
-Reconciliation automatically fixes drift between document tags and knowledge base indexes, detecting:
-- **Missing documents** — Documents with matching tags that aren't indexed
-- **Stale documents** — Indexed documents that no longer have matching tags
-- **Orphaned vectors** — Vector embeddings without corresponding documents
+| Setting | Default | Description |
+|---|---|---|
+| Coalesce neighbors | 1 | 0 to 5 neighboring chunks returned with each match, for more context; 0 returns only the matched chunks |
+| Reconcile enabled | Off | Periodic reconciliation (below) |
+| Reconcile interval | None | How often reconciliation runs, at least 60 seconds |
+{: .minimal-table .param-table}
 
-- **Reconcile Enabled** (default: false) — Enable automatic periodic reconciliation
-- **Reconcile Interval** (minimum: 60 seconds) — How often reconciliation runs when enabled
+Reconciliation fixes drift between document tags and the index: documents with matching tags that aren't indexed, indexed documents that lost their tags, and vectors without a document. You can also run it by hand from the knowledge base's page.
 
-You can also manually trigger reconciliation at any time from the knowledge base details page.
+## Managing knowledge bases
 
----
+| Task | How |
+|---|---|
+| Create | **Knowledge Bases** → **New Knowledge Base**; set the indexing settings and tags |
+| Add documents | Tag them: documents with matching tags are indexed automatically |
+| Use with prompts | Select the knowledge base in the prompt editor |
+| Fix drift | Turn on reconciliation, or run it by hand |
+{: .minimal-table}
 
-## Managing Knowledge Bases
+## Best practices
 
-<div class="grid md:grid-cols-2 gap-4 md:gap-6 my-4 md:my-6">
-  <div class="bg-white border border-gray-200 rounded-lg p-5">
-    <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.75rem 0;">Creating Knowledge Bases</h3>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0 0 0.5rem 0;">Go to <strong>Knowledge Bases</strong> in the sidebar, click <strong>New Knowledge Base</strong>, configure indexing settings, and assign tags.</p>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0;"><strong>Note:</strong> Indexing settings (chunker type, chunk size, embedding model) cannot be changed after creation.</p>
-  </div>
-  <div class="bg-white border border-gray-200 rounded-lg p-5">
-    <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.75rem 0;">Automatic Indexing</h3>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0;">Documents with matching tags are automatically indexed into the knowledge base. No manual upload needed — just tag your documents.</p>
-  </div>
-  <div class="bg-white border border-gray-200 rounded-lg p-5">
-    <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.75rem 0;">Using with Prompts</h3>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0;">In the prompt editor, select a knowledge base from the dropdown. The AI will automatically use it when processing documents.</p>
-  </div>
-  <div class="bg-white border border-gray-200 rounded-lg p-5">
-    <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.75rem 0;">Reconciliation</h3>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0;">Enable periodic reconciliation to automatically fix drift between document tags and indexes, or trigger it manually.</p>
-  </div>
-</div>
+{% include checklist-panel.html items=page.best_practices %}
 
----
+## Learn more
 
-## Best Practices
+{% include link-rows.html items=page.learn_more %}
 
-<div class="my-4 md:my-6">
-  <p style="margin: 0 0 0.75rem 0;"><span style="color: #22c55e; margin-right: 0.5rem;">✓</span> <strong>Keep It Focused</strong> — Create separate knowledge bases for different topics (e.g., "Legal Terms" vs "Product Specs").</p>
-  <p style="margin: 0 0 0.75rem 0;"><span style="color: #22c55e; margin-right: 0.5rem;">✓</span> <strong>Clean Data</strong> — Ensure reference documents are clear, well-formatted, and up-to-date for best results.</p>
-  <p style="margin: 0 0 0.75rem 0;"><span style="color: #22c55e; margin-right: 0.5rem;">✓</span> <strong>Update Regularly</strong> — Keep price lists, catalogs, and reference materials current to maintain accuracy.</p>
-  <p style="margin: 0 0 0.75rem 0;"><span style="color: #22c55e; margin-right: 0.5rem;">✓</span> <strong>Use Markdown for Knowledge Base Chat</strong> — When building knowledge bases for chat, use documents in Markdown format for better structure and readability.</p>
-  <p style="margin: 0;"><span style="color: #22c55e; margin-right: 0.5rem;">✓</span> <strong>Use for Chat</strong> — Knowledge bases can power Knowledge Base Chat, allowing users to ask natural-language questions over your documents.</p>
-</div>
-
----
-
-## Learn More
-
-- <a href="/docs/prompts">Prompts</a> — Link knowledge bases to your extraction prompts
-- <a href="/docs/chat-agents">Knowledge Base Chat</a> — Build chat interfaces on top of your knowledge bases
-- <a href="/docs/rest-api">REST API</a> — Create and manage knowledge bases programmatically
-
----
-
-<div class="bg-blue-600 rounded-lg p-4 md:p-8 mt-8 md:mt-10 text-center">
-  <h2 class="text-xl md:text-2xl font-semibold text-white mb-4">Ready to create your first knowledge base?</h2>
-  <a href="https://app.docrouter.ai" class="inline-block bg-white text-blue-600 hover:bg-blue-50 px-4 py-3 md:px-8 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors duration-200 no-underline">
-    Open Dashboard
-  </a>
 </div>
