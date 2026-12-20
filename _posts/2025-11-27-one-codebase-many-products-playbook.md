@@ -3,7 +3,7 @@ layout: post
 title: "The 'One Codebase, Many Products' Playbook"
 date: 2025-11-27
 categories: [ai, webdev, programming]
-image: /assets/images/blog/one-codebase-many-products.svg
+image: /assets/images/blog/one-codebase-many-products.jpg
 description: "The 'One Codebase, Many Products' playbook: reuse authentication, billing, and LLM infrastructure across multiple AI products for faster velocity."
 ---
 
