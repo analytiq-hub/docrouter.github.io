@@ -3,54 +3,44 @@ layout: docs
 title: "Integrations"
 permalink: /docs/integrations/
 description: "Connect DocRouter to n8n, Microsoft Power Automate, Temporal, Python/TypeScript SDKs, and AI coding tools like Claude Code, Cursor, and GitHub Copilot via MCP."
+workflow:
+  - { title: "DocRouter Flows", url: "/docs/flows/", text: "Built-in visual automation inside DocRouter" }
+  - { title: "Workflows", url: "/docs/workflows/", text: "Flows and the external workflow platforms, compared" }
+  - { title: "n8n", url: "/docs/n8n/", text: "Community nodes for visual workflows" }
+  - { title: "Power Automate", url: "/docs/power-automate/", text: "The DocRouter custom connector for Microsoft cloud flows" }
+  - { title: "Temporal", url: "/docs/temporal/", text: "Durable, coded workflows" }
+assistants:
+  - { title: "MCP Server", url: "/docs/mcp/", text: "The DocRouter Model Context Protocol server" }
+  - { title: "Claude Code", url: "/docs/claude-code/", text: "DocRouter from your terminal" }
+  - { title: "Cursor", url: "/docs/cursor/", text: "DocRouter in the Cursor editor" }
+  - { title: "GitHub Copilot", url: "/docs/github-copilot/", text: "Copilot Chat and the Copilot coding agent" }
+developer:
+  - { title: "REST API", url: "/docs/rest-api/", text: "Every DocRouter feature over HTTP" }
+  - { title: "Webhooks", url: "/docs/webhooks/", text: "Notifications when documents are processed" }
+  - { title: "Python SDK", url: "/docs/python-sdk/", text: "Client library for Python" }
+  - { title: "TypeScript SDK", url: "/docs/typescript-sdk/", text: "Client library for Node.js and the browser" }
 ---
 
-<div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-4 md:p-8 mb-6 md:mb-10 text-center">
-  <h2 class="text-xl md:text-2xl font-semibold text-white mb-2">Connect DocRouter to your tools</h2>
-  <p class="text-sm md:text-base text-blue-100">Integrate with workflow platforms, AI assistants, and build custom connections using our APIs and SDKs.</p>
-</div>
+<div class="docs-compact" markdown="1">
 
-## Integration Categories
+Connect DocRouter to workflow platforms and AI assistants, or build your own integration with the APIs and SDKs.
 
-<div class="grid md:grid-cols-3 gap-4 md:gap-6 my-4 md:my-6">
-  <div class="bg-white border border-gray-200 rounded-lg p-4 md:p-5">
-    <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.5rem 0;">🔄 Workflow Tools</h3>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0 0 0.75rem 0;">Automate document processing with built-in Flows or external platforms — n8n, Power Automate, Temporal, and more.</p>
-    <ul style="margin: 0; padding-left: 1.25rem; color: #4b5563; font-size: 0.875rem;">
-      <li><a href="/docs/flows" class="text-blue-600 hover:text-blue-800">DocRouter Flows</a></li>
-      <li><a href="/docs/workflows" class="text-blue-600 hover:text-blue-800">External workflows</a></li>
-      <li><a href="/docs/n8n" class="text-blue-600 hover:text-blue-800">n8n</a></li>
-      <li><a href="/docs/power-automate" class="text-blue-600 hover:text-blue-800">Power Automate</a></li>
-      <li><a href="/docs/temporal" class="text-blue-600 hover:text-blue-800">Temporal</a></li>
-    </ul>
-  </div>
-  <div class="bg-white border border-gray-200 rounded-lg p-4 md:p-5">
-    <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.5rem 0;">🤖 AI Assistants</h3>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0 0 0.75rem 0;">Use DocRouter data directly from Claude Code, Cursor, and GitHub Copilot.</p>
-    <ul style="margin: 0; padding-left: 1.25rem; color: #4b5563; font-size: 0.875rem;">
-      <li><a href="/docs/mcp" class="text-blue-600 hover:text-blue-800">MCP Server</a></li>
-      <li><a href="/docs/claude-code" class="text-blue-600 hover:text-blue-800">Claude Code</a></li>
-      <li><a href="/docs/cursor" class="text-blue-600 hover:text-blue-800">Cursor</a></li>
-      <li><a href="/docs/github-copilot" class="text-blue-600 hover:text-blue-800">GitHub Copilot</a></li>
-    </ul>
-  </div>
-  <div class="bg-white border border-gray-200 rounded-lg p-4 md:p-5">
-    <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.5rem 0;">💻 Developer Tools</h3>
-    <p style="color: #4b5563; font-size: 0.875rem; margin: 0 0 0.75rem 0;">Build custom integrations with REST APIs and SDKs.</p>
-    <ul style="margin: 0; padding-left: 1.25rem; color: #4b5563; font-size: 0.875rem;">
-      <li><a href="/docs/rest-api" class="text-blue-600 hover:text-blue-800">REST API</a></li>
-      <li><a href="/docs/webhooks" class="text-blue-600 hover:text-blue-800">Webhooks</a></li>
-      <li><a href="/docs/python-sdk" class="text-blue-600 hover:text-blue-800">Python SDK</a></li>
-      <li><a href="/docs/typescript-sdk" class="text-blue-600 hover:text-blue-800">TypeScript SDK</a></li>
-    </ul>
-  </div>
-</div>
+## Workflow tools
 
----
+Automate document processing with the built-in Flows, or with an external platform.
 
-<div class="bg-blue-600 rounded-lg p-4 md:p-8 mt-8 md:mt-10 text-center">
-  <h2 class="text-xl md:text-2xl font-semibold text-white mb-4">Ready to integrate?</h2>
-  <a href="https://app.docrouter.ai" class="inline-block bg-white text-blue-600 hover:bg-blue-50 px-4 py-3 md:px-8 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors duration-200 no-underline">
-    Get API Credentials
-  </a>
+{% include link-rows.html items=page.workflow %}
+
+## AI assistants
+
+Use DocRouter data directly from Claude Code, Cursor and GitHub Copilot, through the MCP server.
+
+{% include link-rows.html items=page.assistants %}
+
+## Developer tools
+
+Build custom integrations with the REST API, webhooks and SDKs.
+
+{% include link-rows.html items=page.developer %}
+
 </div>

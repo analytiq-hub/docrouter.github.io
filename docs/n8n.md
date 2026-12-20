@@ -3,7 +3,15 @@ layout: docs
 title: "DocRouter n8n Integration — Automate Workflows"
 permalink: /docs/n8n/
 description: "Connect DocRouter to n8n with community nodes. Automate document workflows visually — integrate with Gmail, ERP, CRM, and databases using n8n-nodes-docrouter."
+related:
+  - { title: "DocRouter Flows", url: "/docs/flows/", text: "Built-in visual automation inside DocRouter" }
+  - { title: "Power Automate", url: "/docs/power-automate/", text: "Custom connector for Microsoft Power Automate" }
+  - { title: "Webhooks", url: "/docs/webhooks/", text: "Event types, payloads, authentication" }
+  - { title: "Workflows", url: "/docs/workflows/", text: "Overview of workflow options" }
+  - { title: "Integrations", url: "/docs/integrations/", text: "All integration options" }
 ---
+
+<div class="docs-compact" markdown="1">
 
 n8n is a visual workflow tool. Use it to connect DocRouter to other apps and services (ERP, CRM, email, databases).
 
@@ -19,20 +27,14 @@ If you use **Microsoft Power Automate** instead, see the [Power Automate integra
 
 For install steps, examples (e.g. Gmail → DocRouter, webhook triggers), and usage, see [How We Built the DocRouter n8n Nodes With Cursor]({{ site.baseurl }}{% post_url 2026-01-31-how-we-built-docrouter-n8n-nodes-with-cursor %}).
 
-<p class="my-4">
-  <a href="{{ site.baseurl }}{% post_url 2026-01-31-how-we-built-docrouter-n8n-nodes-with-cursor %}">
-    <img src="{{ '/assets/images/n8n_gmail_to_docrouter.png' | relative_url }}" alt="Gmail to DocRouter workflow in n8n" style="max-width: 50%; display: block; margin: 0 auto;" />
-  </a>
-</p>
+<a href="{{ site.baseurl }}{% post_url 2026-01-31-how-we-built-docrouter-n8n-nodes-with-cursor %}" class="not-prose block max-w-md my-6"><img src="{{ '/assets/images/n8n_gmail_to_docrouter.png' | relative_url }}" alt="Gmail to DocRouter workflow in n8n" class="w-full rounded-lg border border-slate-200"></a>
 
 ## Webhooks + n8n
 
 Use a **DocRouter Webhook** trigger node in n8n, or create a generic Webhook node and paste its URL into **DocRouter → Organization Settings → Webhooks**. Select events such as `llm.completed` to receive extracted data. Use other n8n nodes to send that JSON to your ERP, CRM, or database.
 
-## See also
+## Related
 
-- [DocRouter Flows]({{ '/docs/flows/' | relative_url }}) — Built-in visual automation inside DocRouter
-- [Power Automate]({{ '/docs/power-automate/' | relative_url }}) — Custom connector for Microsoft Power Automate
-- [Webhooks]({{ '/docs/webhooks/' | relative_url }}) — Event types, payloads, authentication
-- [Workflows]({{ '/docs/workflows/' | relative_url }}) — Overview of workflow options
-- [Integrations]({{ '/docs/integrations/' | relative_url }}) — All integration options
+{% include link-rows.html items=page.related %}
+
+</div>

@@ -3,54 +3,47 @@ layout: docs
 title: "Claude Code Integration"
 permalink: /docs/claude-code/
 description: "Manage DocRouter documents, schemas, and prompts directly from your terminal with the Claude Code MCP integration. Install in minutes using the Model Context Protocol."
+features:
+  - icon: server
+    title: "From the terminal:"
+    text: "work with DocRouter without leaving it."
+  - icon: sparkles
+    title: "AI-powered automation:"
+    text: "have Claude script complex document processing tasks."
+  - icon: document
+    title: "Context-aware:"
+    text: "Claude can use your document data to help write code or documentation."
+best_practices:
+  - title: "Secure credentials:"
+    text: "store the API token safely and never commit it to version control."
+  - title: "Environment variables:"
+    text: "pass credentials through environment variables."
+  - title: "Test first:"
+    text: "start with simple requests, such as listing documents, before complex operations."
+learn_more:
+  - { title: "MCP Server", url: "/docs/mcp/", text: "The DocRouter MCP server and its tools" }
+  - { title: "Cursor", url: "/docs/cursor/", text: "The same integration for Cursor" }
+  - { title: "GitHub Copilot", url: "/docs/github-copilot/", text: "The same integration for GitHub Copilot" }
+  - { title: "REST API", url: "/docs/rest-api/", text: "The API reference" }
 ---
 
-<div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-4 md:p-8 mb-6 md:mb-10 text-center">
-  <h2 class="text-xl md:text-2xl font-semibold text-white mb-2">Connect DocRouter to Claude Code</h2>
-  <p class="text-sm md:text-base text-blue-100">Use the Model Context Protocol (MCP) to manage documents, schemas, and prompts directly from your terminal.</p>
-</div>
+<div class="docs-compact" markdown="1">
 
-## Get started in 3 steps
+Claude Code works with your DocRouter organization through the DocRouter [MCP server](/docs/mcp/): manage documents, schemas and prompts from your terminal-based AI assistant.
 
-<div class="bg-gray-50 rounded-lg p-4 md:p-6 my-4 md:my-6">
-  <div style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
-    <div style="width: 40px; height: 40px; min-width: 40px; background-color: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.125rem; margin-right: 1rem;">1</div>
-    <div style="flex: 1;">
-      <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.25rem 0;">Install the MCP server</h3>
-      <p style="color: #4b5563; margin: 0;">Run <code class="bg-gray-100 px-1 rounded">npm install -g @docrouter/mcp</code> to install the DocRouter MCP server.</p>
-    </div>
-  </div>
-  <div style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
-    <div style="width: 40px; height: 40px; min-width: 40px; background-color: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.125rem; margin-right: 1rem;">2</div>
-    <div style="flex: 1;">
-      <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.25rem 0;">Configure Claude Code</h3>
-      <p style="color: #4b5563; margin: 0;">Add the DocRouter MCP server to your Claude Code configuration with your DocRouter <strong>organization API token</strong>. The organization ID is resolved automatically from this token.</p>
-    </div>
-  </div>
-  <div style="display: flex; align-items: flex-start;">
-    <div style="width: 40px; height: 40px; min-width: 40px; background-color: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.125rem; margin-right: 1rem;">3</div>
-    <div style="flex: 1;">
-      <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin: 0 0 0.25rem 0;">Start using DocRouter</h3>
-      <p style="color: #4b5563; margin: 0;">Ask Claude Code to list documents, create schemas, run prompts, and more.</p>
-    </div>
-  </div>
-</div>
+## Get started
 
----
+### Install the MCP server
+{: .step data-step="1"}
 
-## What is Claude Code Integration?
+```bash
+npm install -g @docrouter/mcp
+```
 
-Claude Code can interact directly with your DocRouter.AI organization using our MCP server. This allows you to manage documents, schemas, and prompts directly from your terminal-based AI assistant.
+### Configure Claude Code
+{: .step data-step="2"}
 
-- **Terminal-based access**: Manage DocRouter without leaving your terminal
-- **AI-powered automation**: Use Claude to script complex document processing tasks
-- **Context-aware**: Claude can use document data to help you write code or documentation
-
----
-
-## Configuration
-
-Add the DocRouter MCP server to your Claude Code configuration:
+Add the server to your Claude Code configuration, with your DocRouter **organization API token**. The organization ID is resolved from the token automatically.
 
 ```json
 {
@@ -66,43 +59,26 @@ Add the DocRouter MCP server to your Claude Code configuration:
 }
 ```
 
-You'll need your **organization API token** from the DocRouter dashboard. The organization ID is automatically resolved from the token and does not need to be configured.
+### Use DocRouter from Claude Code
+{: .step data-step="3"}
 
----
+Ask, for example:
 
-## Example Usage
+- "List the last 5 documents uploaded to DocRouter."
+- "Create a new schema for invoice extraction."
+- "Run the 'Extract Data' prompt on document doc_123."
+- "What is the status of my latest upload?"
 
-Once configured, you can ask Claude Code to perform tasks like:
+## What it gives you
 
-- *"List the last 5 documents uploaded to DocRouter."*
-- *"Create a new schema for invoice extraction."*
-- *"Run the 'Extract Data' prompt on document doc_123."*
-- *"What is the status of my latest upload?"*
+{% include icon-list-panel.html items=page.features %}
 
----
+## Best practices
 
-## Best Practices
+{% include checklist-panel.html items=page.best_practices %}
 
-<div class="my-4 md:my-6">
-  <p style="margin: 0 0 0.75rem 0;"><span style="color: #22c55e; margin-right: 0.5rem;">✓</span> <strong>Secure Credentials</strong> — Store your API token securely and never commit it to version control.</p>
-  <p style="margin: 0 0 0.75rem 0;"><span style="color: #22c55e; margin-right: 0.5rem;">✓</span> <strong>Use Environment Variables</strong> — Configure credentials via environment variables for better security.</p>
-  <p style="margin: 0;"><span style="color: #22c55e; margin-right: 0.5rem;">✓</span> <strong>Test First</strong> — Start with simple queries like listing documents before running complex operations.</p>
-</div>
+## Learn more
 
----
+{% include link-rows.html items=page.learn_more %}
 
-## Learn More
-
-- <a href="/docs/mcp">MCP Server</a> — Learn about the Model Context Protocol
-- <a href="/docs/rest-api">REST API</a> — Complete API reference
-- <a href="/docs/cursor">Cursor Integration</a> — Similar integration for Cursor editor
-- <a href="/docs/github-copilot">GitHub Copilot Integration</a> — Similar integration for GitHub Copilot
-
----
-
-<div class="bg-blue-600 rounded-lg p-4 md:p-8 mt-8 md:mt-10 text-center">
-  <h2 class="text-xl md:text-2xl font-semibold text-white mb-4">Ready to connect Claude Code?</h2>
-  <a href="https://app.docrouter.ai" class="inline-block bg-white text-blue-600 hover:bg-blue-50 px-4 py-3 md:px-8 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors duration-200 no-underline">
-    Get API Credentials
-  </a>
 </div>
