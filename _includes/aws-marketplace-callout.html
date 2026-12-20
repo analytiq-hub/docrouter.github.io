@@ -1,0 +1,17 @@
+{%- comment -%}
+  AWS Marketplace callout: a light blue box that points readers of a self-hosting page to the AWS
+  Marketplace products. A bold lead-in, a sentence (Markdown), the "AWS Marketplace →" link, and the two
+  product chips on their own line. The icon is hidden on phones so the chips fit. Rules: CLAUDE.md,
+  "AWS Marketplace card and chip".
+
+  Usage:
+    {% include aws-marketplace-callout.html title="Running on AWS?" text="Install DocRouter from AWS Marketplace instead: ..." %}
+  Params: title (bold lead-in), text (Markdown), link=false to drop the "AWS Marketplace →" link.
+{%- endcomment -%}
+<div class="not-prose flex gap-3 items-start rounded-lg border border-blue-100 bg-[#f0f7ff] px-4 py-3 my-6">
+  {% include icons/cube.svg class="hidden sm:block w-5 h-5 mt-0.5 shrink-0 text-blue-600" stroke=1.5 %}
+  <div class="min-w-0">
+    <p class="text-sm text-slate-600 m-0"><strong class="font-semibold text-[#1a2b4c]">{{ include.title }}</strong> {{ include.text | markdownify | remove: "<p>" | remove: "</p>" | replace: "<a ", '<a class="text-blue-600 hover:text-blue-800 no-underline font-medium" ' | strip }}{% unless include.link == false %} <a href="{{ '/docs/aws-marketplace/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium whitespace-nowrap">AWS Marketplace →</a>{% endunless %}</p>
+    <p class="mt-2 mb-0 flex flex-wrap gap-2">{% include aws-marketplace-chip.html product="ce" %}{% include aws-marketplace-chip.html product="delta" %}</p>
+  </div>
+</div>

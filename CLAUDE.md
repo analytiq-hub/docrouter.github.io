@@ -160,6 +160,7 @@ change a URL or a badge there, once.
 |---|---|---|
 | `aws-marketplace-card.html product="ce"` (or `"delta"`) | The listing header redrawn in the site's style: square logo tile, name, "Sold by DocRouter.AI", the listing's badges, "View in AWS Marketplace" | Top of the AWS Marketplace overview (two side by side in a `grid sm:grid-cols-2 gap-4`) and of each install guide |
 | `aws-marketplace-chip.html product="ce"` | A pill: product mark, short name, a mini "Deployed on AWS" badge, external icon | Inside sentences and small spaces: notes, pricing header, Support |
+| `aws-marketplace-callout.html title="…" text="…"` | A light blue box: bold lead-in, a sentence, "AWS Marketplace →", and both chips on their own line | Pointing readers of a self-hosting page to AWS Marketplace (On-Prem Installation, AWS Configuration) |
 
 - The badges copy AWS's listing labels and colors ("Deployed on AWS" `#ce567c`, "Free Trial" `#2ea597`,
   2px border, 6px corners, 12px text). Keep them in step with what the live listing shows.
