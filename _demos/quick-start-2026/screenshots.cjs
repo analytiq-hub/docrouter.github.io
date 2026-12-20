@@ -14,7 +14,7 @@
 const path = require('path');
 const fs = require('fs');
 const { execFileSync } = require('child_process');
-const lib = require('./lib.cjs');
+const lib = require('../tutorial-kit/lib.cjs');
 const { quickStart } = require('./steps.cjs');
 
 const OUT = process.env.OUT_DIR || path.join(lib.SITE, 'assets/images/quick-start');

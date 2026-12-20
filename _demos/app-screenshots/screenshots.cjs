@@ -15,7 +15,7 @@
 const path = require('path');
 const fs = require('fs');
 const { execFileSync } = require('child_process');
-const lib = require('../quick-start-2026/lib.cjs');
+const lib = require('../tutorial-kit/lib.cjs');
 
 const OUT = process.env.OUT_DIR || path.join(lib.SITE, 'assets/images');
 const ORG_NAME = process.env.DOCROUTER_ORG_NAME || 'Quick Start';

@@ -9,7 +9,7 @@
 | `extraction-results.webp` | Home page and How It Works (`_includes/user-experience-widget.html`) | The document next to its extraction results, no circles, the shape of `docrouter/flow.png` beside it |
 
 WebP at 2x. The first two carry circles labelled like their page's lettered sub-steps (`.substeps`), drawn
-with `../quick-start-2026/lib.cjs`; keep the labels in the script and the lists on the pages in step.
+with `../tutorial-kit/lib.cjs`; keep the labels in the script and the lists on the pages in step.
 
 ## Running it
 

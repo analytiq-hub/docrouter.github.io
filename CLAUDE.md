@@ -217,7 +217,8 @@ docs pages that mix Markdown with the panels and cards above.
 
 ## Videos
 
-Demos and tutorials are recorded by scripts in `_demos/<collection>/` (unpublished; each has a README) and
+Demos and tutorials are recorded by scripts in `_demos/<collection>/` (unpublished; each has a README; the
+tutorials share the recorder, helpers and cards in `_demos/tutorial-kit/`) and
 served from `https://media.docrouter.ai/<type>/<collection>/` (S3 bucket `analytiq-media-890742589311` in the
 code account, AWS profile `analytiq-code-admin`): `demos/` for product demos, `tutorials/` for how-tos.
 

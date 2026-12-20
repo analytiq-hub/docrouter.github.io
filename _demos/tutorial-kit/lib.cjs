@@ -1,5 +1,5 @@
-// Shared by the Quick Start screenshot and video scripts: configuration, the API, signing in, resetting the
-// demo organization, pasting into editors and drawing the pointer circles. See README.md.
+// Shared by the tutorial and screenshot scripts in _demos/: configuration, the API, signing in, resetting a
+// demo organization, uploading documents, pasting into editors and drawing the pointer circles. See README.md.
 
 const path = require('path');
 const fs = require('fs');
@@ -41,26 +41,50 @@ async function signIn(page) {
   if (me && !me.has_seen_tour) await api(req, 'PUT', `/v0/account/users/${me.id}`, { has_seen_tour: true });
 }
 
-/** Find (or create) the demo organization and delete everything in it. Returns its id. */
-async function prepareOrg(req) {
+/** Find (or create) a demo organization and delete everything in it. Returns its id. */
+async function prepareOrg(req, name = ORG_NAME) {
   const { organizations } = await api(req, 'GET', '/v0/account/organizations?limit=100');
-  let org = organizations.find((o) => o.name === ORG_NAME);
+  let org = organizations.find((o) => o.name === name);
   if (!org) {
-    console.log(`Create the "${ORG_NAME}" organization`);
+    console.log(`Create the "${name}" organization`);
     org = await api(req, 'POST', '/v0/account/organizations', {
-      name: ORG_NAME,
+      name,
       type: 'team',
       ocr_config: { mode: process.env.DOCROUTER_OCR_MODE || 'pymupdf' },
     });
   }
   const id = org.id;
-  console.log(`Empty "${ORG_NAME}" (${id})`);
+  console.log(`Empty "${name}" (${id})`);
   const list = async (kind) => (await api(req, 'GET', `/v0/orgs/${id}/${kind}?limit=100`))[kind] || [];
   for (const d of await list('documents')) await api(req, 'DELETE', `/v0/orgs/${id}/documents/${d.id}`);
   for (const p of await list('prompts')) await api(req, 'DELETE', `/v0/orgs/${id}/prompts/${p.prompt_id}`);
   for (const s of await list('schemas')) await api(req, 'DELETE', `/v0/orgs/${id}/schemas/${s.schema_id}`);
   for (const t of await list('tags')) await api(req, 'DELETE', `/v0/orgs/${id}/tags/${t.id}`);
   return id;
+}
+
+/** Upload a file through the API; returns the new document's id. */
+async function uploadDocument(req, org, file, tagIds = []) {
+  const res = await api(req, 'POST', `/v0/orgs/${org}/documents`, {
+    documents: [{ name: path.basename(file), content: fs.readFileSync(file).toString('base64'), tag_ids: tagIds }],
+  });
+  const doc = (res.documents || [])[0];
+  if (!doc) throw new Error('Upload returned no document');
+  return doc.document_id || doc.id;
+}
+
+/** Run OCR on a document (and nothing after it) and wait until it is done. */
+async function runOcr(req, org, documentId, timeoutMs = 180000) {
+  await api(req, 'POST', `/v0/orgs/${org}/ocr/run/${documentId}?ocr_only=true`);
+  const until = Date.now() + timeoutMs;
+  while (Date.now() < until) {
+    const d = await api(req, 'GET', `/v0/orgs/${org}/documents/${documentId}`);
+    const state = d.state || (d.document && d.document.state);
+    if (/ocr_completed|llm_/.test(state || '')) return state;
+    if (/failed/.test(state || '')) throw new Error('OCR failed: ' + state);
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  throw new Error('OCR did not finish');
 }
 
 /** Paste text into the first Monaco editor on the page, as a user would (setValue skips the app's handlers). */
@@ -168,6 +192,6 @@ async function waitForExtraction(page, org, { onChange, timeoutMs = 240000 } = {
 }
 
 module.exports = {
-  chromium, APP, API, SITE, FILES, requireLogin, api, signIn, prepareOrg, pasteIntoEditor,
+  chromium, APP, API, SITE, FILES, requireLogin, api, signIn, prepareOrg, uploadDocument, runOcr, pasteIntoEditor,
   circleStyle, drawPointers, clearPointers, scrollToTop, waitForExtraction,
 };

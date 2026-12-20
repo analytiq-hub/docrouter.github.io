@@ -31,6 +31,15 @@ The **Configuration Agent** sets up extraction for you. Describe what you need, 
 
 It is an agent, not a chatbot: it doesn't just answer, it changes your configuration and tests it, the way a coding agent such as Claude Code or Cursor edits and tests code.
 
+Watch it set up extraction for a form (0:56):
+
+<div class="not-prose my-6 aspect-video rounded-xl overflow-hidden border border-slate-200 bg-[#1a2b4c]">
+  <video class="w-full h-full" controls playsinline preload="metadata" poster="https://media.docrouter.ai/tutorials/configuration-agent-2026/poster-v1.jpg">
+    <source src="https://media.docrouter.ai/tutorials/configuration-agent-2026/docrouter-configuration-agent-2026-v1.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="https://media.docrouter.ai/tutorials/configuration-agent-2026/docrouter-configuration-agent-2026-v1.mp4">Download it (MP4, 3 MB)</a>.
+  </video>
+</div>
+
 ## How it works
 
 {% include diagrams/configuration-agent-loop.html %}

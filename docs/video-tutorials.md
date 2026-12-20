@@ -13,7 +13,8 @@ videos:
     title: "Configure document processing"
     text: "Set up tags, prompts and schemas, so each document type gets the right extraction instructions and structured output."
     guides: [["Tags", "/docs/tags/"], ["Prompts", "/docs/prompts/"], ["Schemas", "/docs/schemas/"]]
-  - id: 3E0FZNYQhGo
+  - mp4: "https://media.docrouter.ai/tutorials/configuration-agent-2026/docrouter-configuration-agent-2026-v1.mp4"
+    poster: "https://media.docrouter.ai/tutorials/configuration-agent-2026/poster-v1.jpg"
     title: "Use the Configuration Agent"
     text: "Describe what to extract; the agent writes the schema, prompt and tags, runs the extraction and revises it, with your approval."
     guides: [["Configuration Agent", "/docs/configuration-agent/"]]

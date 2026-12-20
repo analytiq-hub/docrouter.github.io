@@ -21,7 +21,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { FILES, waitForExtraction } = require('./lib.cjs');
+const { FILES, waitForExtraction } = require('../tutorial-kit/lib.cjs');
 
 const TAG = 'insurance_application';
 const TAG_DESCRIPTION = 'ACORD insurance application forms';

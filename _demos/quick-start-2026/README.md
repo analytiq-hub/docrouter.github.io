@@ -9,9 +9,9 @@ named like its media collection; the app it films is DocRouter Community Edition
 |---|---|
 | `steps.cjs` | The Quick Start, step by step: every action, with its sub-step label (1a, 1b…) and caption. The one place to update when the UI changes. |
 | `screenshots.cjs` | Performs the steps quickly and captures the five screenshots of [Quick Start](../../docs/quick-start.md). |
-| `record-video.cjs` | Performs the same steps as a tutorial video. |
-| `cards.cjs` | Title and end cards in the series design (the posters' navy "docrouter" background, from `_brand/`). |
-| `lib.cjs` | Shared: sign-in, resetting the demo organization, the API, pasting into editors, drawing the circles. |
+| `record-video.cjs` | Records the same steps as a tutorial video, with the shared recorder. |
+
+The helpers, the cards and the recorder are shared with the other tutorials, in `../tutorial-kit/`.
 
 Both scripts sign in, empty the **Quick Start** organization (they create it if it's missing), then follow
 the guide in the UI with the sample files from `assets/files/`: create the tag `insurance_application`, the
@@ -27,11 +27,11 @@ each capture it draws the step's circles, labelled like the guide's lettered sub
 
 ## Video: record-video.cjs
 
-Writes `out/quick-start.mp4` (or `VIDEO_OUT`): 1920x1080, H.264, no sound. A visible cursor moves to each
-control, text is typed, the sub-step's circle shows next to the control and a caption in the app's header says
-what to do; the wait for the extraction plays 8 times faster (the document list reloads when the state
-changes), and title and end cards in the series design frame it. The app window is 1280x720 at 1.5x, captured
-with Chrome's screencast (Playwright's own recorder blurs text) and encoded with ffmpeg.
+Writes `out/quick-start.mp4` (or `VIDEO_OUT`) with the shared recorder (`../tutorial-kit/video.cjs`):
+1920x1080, H.264, no sound. A visible cursor moves to each control, text is typed, the sub-step's circle shows
+next to the control and a caption in the app's header says what to do; the wait for the extraction plays 8
+times faster (the document list reloads when the state changes), and title and end cards in the series design
+frame it.
 
 The poster comes from the series builder:
 
