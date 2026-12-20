@@ -62,9 +62,10 @@ When documents with matching tags are uploaded, the prompt runs and extracts the
 
 | Task | How |
 |---|---|
-| Create a prompt | **Prompts** in the sidebar → **Create Prompt**; write the instructions and link tags and a schema |
+| Create a prompt | **Prompts** in the sidebar → **New prompt**; write the instructions and link tags and a schema |
 | Choose a model | Pick a model per prompt, or keep the deployment's default model; weigh speed, cost and complexity |
-| Re-run after a change | Filter the document list by tag, then **Actions → Run LLM** |
+| Re-run on one document | On the document's **Extraction** tab, **Run again** in the result's **⋯** menu |
+| Re-run on many documents | See [Bulk runs](#bulk-runs) |
 {: .minimal-table}
 
 ## Best practices
@@ -91,7 +92,20 @@ As you process more documents, you'll meet edge cases that need specific instruc
 3. **Update the prompt:** add specific IF/THEN instructions, for example:
    - "If the document is a credit memo instead of an invoice, extract the total as a negative number."
    - "When multiple addresses are present, use the 'Remit To' address for the vendor location."
-4. **Re-run in bulk:** use **Actions** in the document list to run the updated prompt on existing documents and confirm the fix.
+4. **Re-run in bulk:** run the updated prompt on the existing documents to confirm the fix (see [Bulk runs](#bulk-runs)).
+
+## Bulk runs
+
+After you change a prompt or its schema, run it again on the documents you already have:
+
+1. Open **Documents** and filter the list, for example by the prompt's tag.
+2. Click **Actions**, then **Run LLM**.
+3. Choose the tag whose prompts to run, and which documents to process: those without a result for the current version of the prompt (the default), only those with no result at all, or all of them.
+4. Start the run and follow its progress in the panel.
+
+New uploads need none of this: a document uploaded with a tag is processed by that tag's prompts automatically.
+
+In DocRouter Delta, bulk runs are jobs: select documents, choose **Run prompt**, and follow the run, with its results and failures, on the **Jobs** page.
 
 ## Learn more
 

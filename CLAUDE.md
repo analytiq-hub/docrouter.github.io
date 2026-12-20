@@ -204,7 +204,13 @@ docs pages that mix Markdown with the panels and cards above.
 - **Instructions next to a screenshot:** `<div class="docs-split" markdown="1">` with two
   `<div markdown="1">` children, the text first and the image second. The image gets `{: .docs-shot}` (thin
   border, no shadow); a caption under it is `<p class="docs-caption">`. Two columns from tablet width up,
-  stacked on phones. First used on Quick Start.
+  stacked on phones. For a small image (the Flows canvas on Quick Start); full app screenshots go full width.
+- **App screenshots with pointers:** a numbered step's actions as a lettered list,
+  `{: .substeps data-step="1"}` after it (circles 1a, 1b, …), then the screenshot full width with
+  `{: .docs-shot}`. The screenshot carries the same circles, next to the controls, drawn by a script in
+  `scripts/screenshots/` (Playwright against a running app, a demo user and organization, WebP at 2x, the
+  app window 1100px wide so it shows at 768px). Never draw arrows or labels on images by hand. Keep a
+  script's pointers and the page's lists in step. First used on Quick Start (`quick-start.cjs`).
 - **Link rows:** `{% include link-rows.html items=page.learn_more %}` for "Learn more", "Related",
   integrations and downloads. Each item has `title`, `url` and an optional `text`. External URLs get the
   domain and the external icon; `label: "PDF"` replaces the arrow; `download: true` adds the download

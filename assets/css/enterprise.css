@@ -404,6 +404,40 @@
   justify-content: center;
 }
 
+/* Lettered sub-steps under a numbered step: an ordered list followed by "{: .substeps data-step="1"}" gets
+   circles labelled 1a, 1b, 1c... The circles in screenshots made by scripts/screenshots/ look the same
+   (same size as the step circles, a slightly darker outline and navy label so they read on screenshots). */
+.prose ol.substeps { list-style: none; padding-left: 0 !important; counter-reset: substep; }
+.prose ol.substeps > li { counter-increment: substep; position: relative; padding-left: 2.25rem !important; }
+.prose ol.substeps > li::marker { content: none; }
+.prose ol.substeps > li::before {
+  content: var(--step, "") counter(substep, lower-alpha);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  border: 1px solid #94a3b8;
+  background: #ffffff;
+  color: var(--dr-navy);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.prose ol.substeps[data-step="1"] { --step: "1"; }
+.prose ol.substeps[data-step="2"] { --step: "2"; }
+.prose ol.substeps[data-step="3"] { --step: "3"; }
+.prose ol.substeps[data-step="4"] { --step: "4"; }
+.prose ol.substeps[data-step="5"] { --step: "5"; }
+.prose ol.substeps[data-step="6"] { --step: "6"; }
+.prose ol.substeps[data-step="7"] { --step: "7"; }
+.prose ol.substeps[data-step="8"] { --step: "8"; }
+.prose ol.substeps[data-step="9"] { --step: "9"; }
+
 /* Compact docs type: wrap a docs page's Markdown in <div class="docs-compact" markdown="1">…</div> so its
    body text is 15px and headings scale with it (the docs layout is prose-lg, 18px). Tables and the 14px
    (text-sm) text of panels, cards and rows inside it are raised to 15px too, so everything lines up;

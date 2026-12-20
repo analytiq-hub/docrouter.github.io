@@ -2,27 +2,27 @@
 layout: docs
 title: "Quick Start — Get Extracting in Minutes"
 permalink: /docs/quick-start/
-description: "Get started with DocRouter in minutes. Create a tag, write a prompt, upload a document, and see AI extraction results — from first upload to full API automation."
+description: "Get started with DocRouter in minutes. Create a tag, a schema and a prompt, upload a document, and see AI extraction results — from first upload to full API automation."
 samples:
   - title: "Sample document"
     text: "A homeowners insurance application form"
     url: "/assets/files/Acord80_Homeowners_App.pdf"
     label: "PDF"
     download: true
-  - title: "Sample prompt"
-    text: "Extracts the fields of the insurance form"
-    url: "/assets/files/acord_clearance_search_prompt.txt"
-    label: "TXT"
-    download: true
   - title: "Sample schema"
     text: "The structured output for the prompt"
     url: "/assets/files/acord_clearance_search_schema.json"
     label: "JSON"
     download: true
+  - title: "Sample prompt"
+    text: "Extracts the applicant's name and address from the form"
+    url: "/assets/files/acord_clearance_search_prompt.txt"
+    label: "TXT"
+    download: true
 learn_more:
   - { title: "Tags", url: "/docs/tags/", text: "The routing that connects uploads to prompts" }
-  - { title: "Prompts", url: "/docs/prompts/", text: "Extraction instructions for your documents" }
   - { title: "Schemas", url: "/docs/schemas/", text: "Structured JSON output for extractions" }
+  - { title: "Prompts", url: "/docs/prompts/", text: "Extraction instructions, and bulk runs" }
   - { title: "Configuration Agent", url: "/docs/configuration-agent/", text: "An agent that writes schemas, prompts and tags, and tests them" }
   - { title: "Knowledge Bases", url: "/docs/knowledge-bases/", text: "Reference context, and Knowledge Base Chat" }
   - { title: "DocRouter Flows", url: "/docs/flows/", text: "Visual pipelines: split, OCR, LLM, connectors, delivery" }
@@ -30,163 +30,113 @@ learn_more:
 
 <div class="docs-compact" markdown="1">
 
-This guide takes you from your first document to full automation, in [DocRouter SaaS](https://app.docrouter.ai){: target="_blank" rel="noopener noreferrer"} or any DocRouter Community Edition install. Tags come first: a prompt runs on a document only when they share a tag, so setting up the tag and prompt before you upload gives you results right away.
+This guide takes you from your first document to full automation, in [DocRouter SaaS](https://app.docrouter.ai){: target="_blank" rel="noopener noreferrer"} or any DocRouter Community Edition install. Tags come first: a prompt runs on a document only when they share a tag, so setting up the tag, the schema and the prompt before you upload gives you results right away.
 
-1. [Create a tag and a prompt](#create-a-tag-and-a-prompt)
-2. [Upload your first document](#upload-your-first-document)
-3. [See the extraction results](#see-the-extraction-results)
-4. [Improve the prompt](#improve-the-prompt)
-5. [Process documents in bulk](#process-documents-in-bulk)
-6. [Automate with the API](#automate-with-the-api)
-7. [Automate with DocRouter Flows](#automate-with-docrouter-flows)
+1. [Create a tag](#create-a-tag)
+2. [Create a schema](#create-a-schema)
+3. [Create a prompt](#create-a-prompt)
+4. [Upload a document](#upload-a-document)
+5. [See the extraction results](#see-the-extraction-results)
+6. [Improve the prompt](#improve-the-prompt)
+7. [Process documents in bulk](#process-documents-in-bulk)
+8. [Automate with the API](#automate-with-the-api)
+9. [Automate with DocRouter Flows](#automate-with-docrouter-flows)
 
 ## What you'll need
+
+An account in DocRouter SaaS or your own install, and these three files:
 
 {% include link-rows.html items=page.samples %}
 
 ## Steps
 
-### Create a tag and a prompt
+The circles in the screenshots match the lettered sub-steps.
+
+### Create a tag
 {: .step data-step="1"}
 
-Set up the tag and the prompt first, so documents are processed as soon as they are uploaded.
-
-<div class="docs-split" markdown="1">
-<div markdown="1">
-
-#### Create a tag
+The tag connects uploads to prompts: a prompt runs on every document that has one of its tags.
 
 1. Go to **Tags** in the left sidebar.
-2. Click **Create Tag**.
-3. Enter a descriptive name, for example `invoice`.
-4. Click **Save tag**.
+2. Click **New tag**.
+3. Enter a name, for example `insurance_application`. A color and a description are optional.
+4. Click **Save**.
+{: .substeps data-step="1"}
 
-</div>
-<div markdown="1">
+![The New tag dialog on the Tags page](/assets/images/quick-start/create-tag.webp){: .docs-shot}
 
-![Create Tag dialog](/assets/images/create_tag.png){: .docs-shot}
-
-</div>
-</div>
-
-<div class="docs-split" markdown="1">
-<div markdown="1">
-
-#### Create a prompt
-
-1. Go to **Prompts** in the left sidebar.
-2. Click **Create Prompt**.
-3. Enter a name and the instructions for the AI.
-4. Assign the tag you just created. Without it, the prompt never runs.
-5. Click **Save prompt**.
-
-</div>
-<div markdown="1">
-
-![Create Prompt screen](/assets/images/create_prompt.png){: .docs-shot}
-
-</div>
-</div>
-
-### Upload your first document
+### Create a schema
 {: .step data-step="2"}
 
-<div class="docs-split" markdown="1">
-<div markdown="1">
+The schema defines the structure of the extracted data.
 
-1. Click **Upload Document**.
-2. Select your file.
-3. In the **Tags** dropdown, select the tag you created in step 1.
-4. Click **Continue**.
+1. Go to **Schemas** in the left sidebar.
+2. Click **New schema**.
+3. Enter a name, for example `ACORD clearance search`.
+4. Open the **JSON Schema** tab.
+5. Paste the contents of the sample schema, replacing what's there.
+6. Click **Save Schema**.
+{: .substeps data-step="2"}
 
-</div>
-<div markdown="1">
+![The Create schema page with the sample schema pasted in](/assets/images/quick-start/create-schema.webp){: .docs-shot}
 
-![Upload Documents screen](/assets/images/upload_file.png){: .docs-shot}
+You can also build a schema field by field in the **Fields Editor**, or have AI write it: see [Schemas](/docs/schemas/).
 
-</div>
-</div>
-
-### See the extraction results
+### Create a prompt
 {: .step data-step="3"}
 
-<div class="docs-split" markdown="1">
-<div markdown="1">
+The prompt holds the extraction instructions, and links the schema, the model and the tag.
 
-1. Wait for the status `llm_completed`.
-2. Click the document name.
-3. Open the **Extractions** tab to see the structured data.
+1. Go to **Prompts** in the left sidebar.
+2. Click **New prompt**.
+3. Enter a name, for example `ACORD clearance search`.
+4. Paste the contents of the sample prompt into the editor.
+5. Choose a **Model**. A small, fast model such as Gemini Flash Lite works well for forms like this one.
+6. Choose the **Schema** you created in step 2.
+7. Under **Tags**, tick the tag you created in step 1. Without it, the prompt never runs.
+8. Click **Save Prompt**.
+{: .substeps data-step="3"}
 
-</div>
-<div markdown="1">
+![The Create prompt page with the name, instructions, model, schema and tag filled in](/assets/images/quick-start/create-prompt.webp){: .docs-shot}
 
-![Extractions results view](/assets/images/extractions2.png){: .docs-shot}
-
-</div>
-</div>
-
-### Improve the prompt
+### Upload a document
 {: .step data-step="4"}
 
-Specific instructions give more accurate results. For example:
+1. Go to **Documents** in the left sidebar.
+2. Click **Upload documents**.
+3. Select the sample PDF and click **Continue**; it's listed under **Selected files**.
+4. Under **Tags**, tick the tag you created in step 1.
+5. Click **Continue**, then **Upload**.
+{: .substeps data-step="4"}
 
-```text
-Extract the following information from this invoice:
-- Invoice number
-- Invoice date (format: YYYY-MM-DD)
-- Vendor/supplier name
-- Total amount
-- All line items with descriptions, quantities, unit prices, and totals
+![The Tags & Metadata step of the upload, with the tag ticked](/assets/images/quick-start/upload-tags.webp){: .docs-shot}
 
-Format the response as JSON matching the provided schema.
-Be precise with numbers and dates.
-```
+You can also drop a file on the **Dashboard**; documents uploaded that way have no tags, so add the tag afterwards.
 
-Then iterate: test with sample documents, review the extracted data, refine the [schema](/docs/schemas/) and the prompt, and repeat until the accuracy meets your requirements.
-
-### Process documents in bulk
+### See the extraction results
 {: .step data-step="5"}
 
-<div class="docs-split" markdown="1">
-<div markdown="1">
+1. In **Documents**, wait for the state `llm completed` (a few seconds to a minute), then click the document's name.
+2. On the **Extraction** tab, next to the document, expand the prompt's result to see the extracted fields.
+{: .substeps data-step="5"}
 
-#### Upload pre-tagged documents
+![The document next to the extraction results](/assets/images/quick-start/extraction.webp){: .docs-shot}
 
-1. Set the tag at upload time.
-2. The prompts with that tag run automatically on every file.
+### Improve the prompt
+{: .step data-step="6"}
 
-</div>
-<div markdown="1">
+Review the extracted data against the document. Where a field is wrong or missing, make the prompt more specific (formats, which of several values to take, what to ignore) or adjust the schema's field descriptions, save, and choose **Run again** in the result's **⋯** menu. Repeat with a few more sample documents until the accuracy meets your needs.
 
-![Bulk upload with tags assigned](/assets/images/upload_files_bulk.png){: .docs-shot}
+The [Configuration Agent](/docs/configuration-agent/), in the **Chat** tab of a document, can do this for you: it revises the schema and the prompt, runs the extraction and checks the result, with your approval for each change.
 
-<p class="docs-caption">Upload many files at once and tag them, so the prompts run automatically.</p>
+### Process documents in bulk
+{: .step data-step="7"}
 
-</div>
-</div>
-
-<div class="docs-split" markdown="1">
-<div markdown="1">
-
-#### Re-run an updated prompt
-
-1. Open the **Documents** list and filter by the prompt's tag.
-2. Click **Actions** → **Run LLM**.
-3. Select the updated prompt and confirm, to run it on all the filtered documents.
-4. Monitor the progress, and re-run as you change the prompt or schema.
-
-</div>
-<div markdown="1">
-
-![Bulk actions to run a prompt on many documents](/assets/images/bulk_actions.png){: .docs-shot}
-
-<p class="docs-caption">Bulk actions apply an updated prompt to many documents at once.</p>
-
-</div>
-</div>
+- **Upload pre-tagged documents:** select many files at once and tick the tag at upload; the prompts with that tag run on every file.
+- **Re-run an updated prompt:** filter or select the documents in **Documents**, then run the prompt on them. By default only the documents without a result for the current version of the prompt are processed. See [Bulk runs](/docs/prompts/#bulk-runs).
 
 ### Automate with the API
-{: .step data-step="6"}
+{: .step data-step="8"}
 
 Connect DocRouter to your systems with the REST API. The key operations:
 
@@ -198,9 +148,9 @@ curl -X POST https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/documents \
   -H "Content-Type: application/json" \
   -d '{
     "documents": [{
-      "name": "fi.pdf",
+      "name": "application.pdf",
       "content": "BASE64_ENCODED_CONTENT",
-      "tag_ids": ["invoice_tag_id"],
+      "tag_ids": ["YOUR_TAG_ID"],
       "metadata": {"source": "api_upload"}
     }]
   }'
@@ -245,7 +195,7 @@ A document moves through these states:
 Details: [REST API](/docs/rest-api/) and [Python SDK](/docs/python-sdk/).
 
 ### Automate with DocRouter Flows
-{: .step data-step="7"}
+{: .step data-step="9"}
 
 Build a visual pipeline that runs when documents are uploaded: split, OCR, LLM extraction, and optional downstream steps.
 
@@ -255,7 +205,7 @@ Build a visual pipeline that runs when documents are uploaded: split, OCR, LLM e
 1. Open **Flows** in the left sidebar → **Create flow**.
 2. Add a **Document event trigger**. Set the event to `document.uploaded` and filter by the tag from step 1.
 3. Add **Document Split** → **Run OCR** → **Run LLM**. Connect the OCR output to the LLM node's second input.
-4. In **Run LLM**, select the prompt you created in step 1.
+4. In **Run LLM**, select the prompt you created in step 3.
 5. Click **Execute workflow**, then click each node to inspect its inputs and outputs in the execution log.
 
 Connector triggers (Gmail, Drive), post-processing code and human-in-the-loop patterns: see [DocRouter Flows](/docs/flows/).

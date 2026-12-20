@@ -410,6 +410,17 @@ site_map:
 # Build settings
 theme: analytiq-pages-theme
 
+# Not published. Setting exclude replaces Jekyll's own list, so its defaults are repeated here.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - Makefile
+  - scripts/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/
+
 # Collections
 collections:
   posts:
