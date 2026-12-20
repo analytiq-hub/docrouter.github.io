@@ -54,14 +54,11 @@ solves:
                     <img src="{{ '/assets/images/nvidia_inception.png' | relative_url }}" alt="NVIDIA Inception" class="h-10 w-auto object-contain opacity-90" />
                 </div>
             </div>
-            <figure class="relative m-0">
-                <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
-                    <img src="{{ '/assets/images/extraction-results.webp' | relative_url }}"
-                         alt="A homeowner application in DocRouter, next to the applicant's name and address extracted from it"
-                         width="2560" height="1384" class="w-full h-auto block">
+            <div class="relative">
+                <div class="rounded-xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-900/5">
+                    {% include user-experience-widget.html %}
                 </div>
-                <figcaption class="mt-3 text-xs text-slate-500 text-center">A document next to the data DocRouter extracted from it</figcaption>
-            </figure>
+            </div>
         </div>
     </div>
 </section>
