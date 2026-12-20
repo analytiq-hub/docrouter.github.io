@@ -208,7 +208,17 @@ docs pages that mix Markdown with the panels and cards above.
   integrations and downloads. Each item has `title`, `url` and an optional `text`. External URLs get the
   domain and the external icon; `label: "PDF"` replaces the arrow; `download: true` adds the download
   attribute.
-- **Pages in this style:** the four AWS Marketplace pages, Quick Start, How It Works and Platform. No
+- **Diagrams:** draw them in HTML, not as images: `_includes/diagrams/` (first: the two on How It Works).
+  White card, thin slate borders, navy titles, blue-600 outline icons, slate arrows
+  (`diagrams/arrow.html`, right on desktop and down on phones), the tinted surface for DocRouter itself,
+  dashed borders for optional or side steps. No emoji or extra colors. Text stays sharp and the layout
+  stacks on phones. Alternate the weight of blocks down the page, without dark panels: a tinted block (the
+  light blue `#f0f7ff`, as in `how-it-works-overview.html`, where every box is white with dark text and
+  DocRouter differs only slightly: a faint blue background and border and the company logo) next to a
+  white one (as in `docrouter-workflow.html`: left to right, quiet slate-50 tiles for the sources and
+  destinations, top-aligned, and the tinted DocRouter band with its stages on a connecting line). Flows
+  read left to right on desktop. Each diagram has its own `##` heading. Not two tinted blocks in a row.
+- **Pages in this style:** the four AWS Marketplace pages, Quick Start, How It Works (including its diagrams) and Platform. No
   emoji, shadows, gradients or extra accent colors; outline icons from `_includes/icons/`.
 
 ## Products menu and pages

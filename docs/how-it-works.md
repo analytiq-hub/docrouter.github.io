@@ -49,14 +49,13 @@ Get the structured data through the API, a webhook, a flow, or an integration wi
 
 ## The pipeline
 
-<div class="not-prose my-6 rounded-xl border border-slate-200 bg-white p-4 md:p-6">
-  <img src="{{ '/assets/images/docrouter/flow.svg' | relative_url }}" alt="DocRouter workflow: documents in, structured data out" class="w-full max-w-2xl mx-auto">
-</div>
+{% include diagrams/how-it-works-overview.html %}
 
-<div class="not-prose my-6 rounded-xl border border-slate-200 bg-white p-4 md:p-6">
-  <img src="{{ '/assets/images/docrouter/docrouter-workflow.svg' | relative_url }}" alt="Detailed DocRouter workflow" class="w-full">
-  <p class="mt-4 text-xs text-slate-500 text-center">Documents flow through automated processing, with human review for quality control.</p>
-</div>
+## From sources to your systems
+
+{% include diagrams/docrouter-workflow.html %}
+
+<p class="not-prose -mt-3 mb-6 text-xs text-slate-500">Documents flow through automated processing, with human review for quality control.</p>
 
 ## In the app
 

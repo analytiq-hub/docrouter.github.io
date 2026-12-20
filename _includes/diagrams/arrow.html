@@ -1,0 +1,20 @@
+{%- comment -%}
+  A flow arrow for the HTML diagrams: points right from md up, down on phones (dir="right"), or up
+  everywhere (dir="up"). Optional small uppercase label. Params: label, dir ("up", "down" or default right/down), tone ("dark" on a navy panel, "accent" in blue), class (wrapper).
+{%- endcomment -%}
+{%- if include.tone == "dark" -%}{%- assign arrow_color = "text-blue-300/70" -%}{%- assign label_color = "text-blue-200" -%}{%- elsif include.tone == "accent" -%}{%- assign arrow_color = "text-blue-400" -%}{%- assign label_color = "text-blue-600" -%}{%- else -%}{%- assign arrow_color = "text-slate-300" -%}{%- assign label_color = "text-slate-400" -%}{%- endif -%}
+{%- if include.dir == "down" -%}
+<div class="flex justify-center {{ arrow_color }} {{ include.class }}">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 4.5v15m0 0 6-6m-6 6-6-6"/></svg>
+</div>
+{%- elsif include.dir == "up" -%}
+<div class="flex flex-col items-center gap-0.5 {{ arrow_color }} {{ include.class }}">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 19.5v-15m0 0-6 6m6-6 6 6"/></svg>
+  {%- if include.label %}<span class="text-[10px] font-semibold uppercase tracking-wider {{ label_color }}">{{ include.label }}</span>{% endif %}
+</div>
+{%- else -%}
+<div class="flex md:flex-col items-center justify-center gap-1.5 md:gap-0.5 {{ arrow_color }} {{ include.class }}">
+  <svg class="w-5 h-5 rotate-90 md:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4.5 12h15m0 0-6-6m6 6-6 6"/></svg>
+  {%- if include.label %}<span class="text-[10px] font-semibold uppercase tracking-wider {{ label_color }}">{{ include.label }}</span>{% endif %}
+</div>
+{%- endif -%}

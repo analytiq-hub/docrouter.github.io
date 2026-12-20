@@ -1,0 +1,66 @@
+{%- comment -%}
+  How It Works, detailed workflow diagram, left to right: document sources → DocRouter (five stages on
+  a vertical connecting line) → destination systems. The white block after the tinted overview: sources
+  and destinations are quiet slate-50 tiles, the DocRouter band is the tinted focus, labelled with the
+  company logo. Columns are top-aligned. From md up three columns; on phones they stack, the arrows
+  pointing down. Used on docs/how-it-works.md.
+{%- endcomment -%}
+{%- capture src_rows -%}envelope|Email|Attachments;printer|Fax|Scanned documents;building|ERP systems|Legacy systems;upload|Direct upload|Web app and API{%- endcapture -%}
+{%- capture dst_rows -%}building|ERP systems|SAP, Oracle and others;database|Databases|SQL, MongoDB;table|Spreadsheets|Excel, Google Sheets;link|APIs|REST, webhooks{%- endcapture -%}
+{%- capture stage_rows -%}Upload and OCR|Read with OCR, tagged and stored;Configuration|CHIPS;LLM extraction|Tags pick prompts, LLMs fill schemas;Human review|People validate and correct the data;Integration|Structured data flows to your systems{%- endcapture -%}
+<figure class="not-prose my-6 rounded-xl border border-slate-200 bg-white p-5 md:p-6">
+  <div class="grid gap-3 md:gap-0 md:grid-cols-[0.92fr_2rem_1.55fr_2rem_0.92fr] md:items-start">
+
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Document sources</p>
+      <ul class="grid grid-cols-2 md:grid-cols-1 gap-2">
+        {%- assign rows = src_rows | split: ";" -%}
+        {%- for row in rows %}{% assign r = row | split: "|" %}{% assign ic = r[0] %}
+        <li class="flex items-start gap-2.5 rounded-lg bg-slate-50 px-3 py-2.5">
+          {% include icons/{{ ic }}.svg class="w-5 h-5 mt-0.5 shrink-0 text-slate-500" stroke=1.5 %}
+          <span class="min-w-0"><span class="block text-[13px] font-medium text-[#1a2b4c] leading-5">{{ r[1] }}</span><span class="block text-[11px] leading-4 text-slate-600">{{ r[2] }}</span></span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+
+    {% include diagrams/arrow.html tone="accent" class="md:pt-[7.5rem]" %}
+
+    <div class="rounded-xl border border-blue-200 bg-[#f0f7ff] overflow-hidden">
+      <p class="flex items-center gap-2 border-b border-blue-100 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#1a2b4c]"><img src="{{ site.logo_2x | relative_url }}" alt="" class="h-4 w-auto">DocRouter</p>
+      <ol class="relative flex flex-col gap-4 p-4">
+        <li aria-hidden="true" class="absolute left-[1.8rem] top-7 bottom-7 w-px bg-blue-200"></li>
+        {%- assign stages = stage_rows | split: ";" -%}
+        {%- for row in stages %}{% assign r = row | split: "|" %}
+        <li class="relative flex gap-3">
+          <span class="w-7 h-7 shrink-0 rounded-full border border-blue-300 bg-white text-blue-600 text-xs font-semibold flex items-center justify-center ring-4 ring-[#f0f7ff]">{{ forloop.index }}</span>
+          <span class="min-w-0 pt-0.5">
+            <span class="block text-[13px] font-semibold text-[#1a2b4c] leading-5">{{ r[0] }}</span>
+            {%- if r[1] == "CHIPS" %}
+            <span class="mt-1 flex flex-wrap gap-1"><span class="rounded-full border border-blue-200 bg-white px-2 py-0.5 text-[11px] font-medium text-[#1a2b4c]">Prompts</span><span class="rounded-full border border-blue-200 bg-white px-2 py-0.5 text-[11px] font-medium text-[#1a2b4c]">Schemas</span><span class="rounded-full border border-blue-200 bg-white px-2 py-0.5 text-[11px] font-medium text-[#1a2b4c]">Tags</span></span>
+            {%- else %}
+            <span class="block text-[11px] leading-4 text-slate-600 mt-0.5">{{ r[1] }}</span>
+            {%- endif %}
+          </span>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+
+    {% include diagrams/arrow.html tone="accent" class="md:pt-[7.5rem]" %}
+
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Destination systems</p>
+      <ul class="grid grid-cols-2 md:grid-cols-1 gap-2">
+        {%- assign rows = dst_rows | split: ";" -%}
+        {%- for row in rows %}{% assign r = row | split: "|" %}{% assign ic = r[0] %}
+        <li class="flex items-start gap-2.5 rounded-lg bg-slate-50 px-3 py-2.5">
+          {% include icons/{{ ic }}.svg class="w-5 h-5 mt-0.5 shrink-0 text-slate-500" stroke=1.5 %}
+          <span class="min-w-0"><span class="block text-[13px] font-medium text-[#1a2b4c] leading-5">{{ r[1] }}</span><span class="block text-[11px] leading-4 text-slate-600">{{ r[2] }}</span></span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+
+  </div>
+</figure>
