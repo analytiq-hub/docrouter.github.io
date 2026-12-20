@@ -405,7 +405,7 @@
 }
 
 /* Lettered sub-steps under a numbered step: an ordered list followed by "{: .substeps data-step="1"}" gets
-   circles labelled 1a, 1b, 1c... The circles in screenshots made by scripts/screenshots/ look the same
+   circles labelled 1a, 1b, 1c... The circles in screenshots made by _demos/quick-start-2026/ look the same
    (same size as the step circles, a slightly darker outline and navy label so they read on screenshots). */
 .prose ol.substeps { list-style: none; padding-left: 0 !important; counter-reset: substep; }
 .prose ol.substeps > li { counter-increment: substep; position: relative; padding-left: 2.25rem !important; }

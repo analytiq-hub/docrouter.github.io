@@ -4,9 +4,10 @@ title: "Video Tutorials"
 permalink: /docs/video-tutorials/
 description: "Watch five short videos to configure DocRouter: upload documents, set up tags and prompts, use the Configuration Agent, and automate with workflows and Flows."
 videos:
-  - id: fYbOUW0i2IY
-    title: "Upload and process documents"
-    text: "Create a tag and a prompt, upload a document with the tag, and review the extraction results."
+  - mp4: "https://media.docrouter.ai/tutorials/quick-start-2026/docrouter-quick-start-2026-v1.mp4"
+    poster: "https://media.docrouter.ai/tutorials/quick-start-2026/poster-v1.jpg"
+    title: "Quick Start: your first extraction"
+    text: "Create a tag, a schema and a prompt, upload a document with the tag, and see the extracted data."
     guides: [["Quick Start", "/docs/quick-start/"]]
   - id: 2d1Jc1O40rg
     title: "Configure document processing"
@@ -50,9 +51,15 @@ Learn DocRouter in five short videos. Watch them in order, or jump to the topic 
 
 {{ v.text }}
 
+{% if v.mp4 %}
+<div class="not-prose aspect-video rounded-lg overflow-hidden border border-slate-200 bg-[#1a2b4c] my-4">
+  <video class="w-full h-full" controls playsinline preload="metadata" poster="{{ v.poster }}"><source src="{{ v.mp4 }}" type="video/mp4"></video>
+</div>
+{% else %}
 <div class="not-prose aspect-video rounded-lg overflow-hidden border border-slate-200 bg-white my-4">
   <iframe class="w-full h-full" src="https://www.youtube.com/embed/{{ v.id }}" title="DocRouter: {{ v.title }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
+{% endif %}
 
 <p class="not-prose -mt-1 mb-10 text-xs text-slate-500">{% if v.guides.size > 1 %}Related guides:{% else %}Related guide:{% endif %} {% for g in v.guides %}<a href="{{ g[1] | relative_url }}" class="font-medium text-blue-600 hover:text-blue-800 no-underline">{{ g[0] }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
 {% endfor %}

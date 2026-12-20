@@ -32,6 +32,15 @@ learn_more:
 
 This guide takes you from your first document to full automation, in [DocRouter SaaS](https://app.docrouter.ai){: target="_blank" rel="noopener noreferrer"} or any DocRouter Community Edition install. Tags come first: a prompt runs on a document only when they share a tag, so setting up the tag, the schema and the prompt before you upload gives you results right away.
 
+Watch it (1:45), or follow the steps below:
+
+<div class="not-prose my-6 aspect-video rounded-xl overflow-hidden border border-slate-200 bg-[#1a2b4c]">
+  <video class="w-full h-full" controls playsinline preload="metadata" poster="https://media.docrouter.ai/tutorials/quick-start-2026/poster-v1.jpg">
+    <source src="https://media.docrouter.ai/tutorials/quick-start-2026/docrouter-quick-start-2026-v1.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="https://media.docrouter.ai/tutorials/quick-start-2026/docrouter-quick-start-2026-v1.mp4">Download it (MP4, 4 MB)</a>.
+  </video>
+</div>
+
 1. [Create a tag](#create-a-tag)
 2. [Create a schema](#create-a-schema)
 3. [Create a prompt](#create-a-prompt)

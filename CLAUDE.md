@@ -208,9 +208,25 @@ docs pages that mix Markdown with the panels and cards above.
 - **App screenshots with pointers:** a numbered step's actions as a lettered list,
   `{: .substeps data-step="1"}` after it (circles 1a, 1b, …), then the screenshot full width with
   `{: .docs-shot}`. The screenshot carries the same circles, next to the controls, drawn by a script in
-  `scripts/screenshots/` (Playwright against a running app, a demo user and organization, WebP at 2x, the
-  app window 1100px wide so it shows at 768px). Never draw arrows or labels on images by hand. Keep a
-  script's pointers and the page's lists in step. First used on Quick Start (`quick-start.cjs`).
+  `_demos/<name>/` (Playwright against a running app, a demo user and organization, WebP at 2x, the app
+  window 1100px wide so it shows at 768px). Never draw arrows or labels on images by hand. Keep a script's
+  pointers and the page's lists in step. First used on Quick Start (`_demos/quick-start-2026/`): the steps
+  are in `steps.cjs`, shared by the screenshots (`screenshots.cjs`) and the tutorial video
+  (`record-video.cjs`).
+
+## Videos
+
+Demos and tutorials are recorded by scripts in `_demos/<collection>/` (unpublished; each has a README) and
+served from `https://media.docrouter.ai/<type>/<collection>/` (S3 bucket `analytiq-media-890742589311` in the
+code account, AWS profile `analytiq-code-admin`): `demos/` for product demos, `tutorials/` for how-tos.
+
+- Title and end cards and the poster use the series design: the navy background with the "docrouter"
+  pattern (`_brand/demo-poster/background.png`), the white logo, an orange label, Inter. Posters come from
+  `_brand/demo-poster/build-demo-poster.py`.
+- Upload with `--cache-control "public, max-age=31536000, immutable"` and never overwrite a file: a new cut
+  is `-v2`, and the pages that embed it change.
+- Embed with a plain `<video controls playsinline preload="metadata" poster="…">`, not YouTube. Don't commit
+  the MP4s (each demo's `out/` is git-ignored).
 - **Link rows:** `{% include link-rows.html items=page.learn_more %}` for "Learn more", "Related",
   integrations and downloads. Each item has `title`, `url` and an optional `text`. External URLs get the
   domain and the external icon; `label: "PDF"` replaces the arrow; `download: true` adds the download
