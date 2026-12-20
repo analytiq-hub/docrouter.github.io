@@ -29,14 +29,14 @@ If you cloned the [doc-router](https://github.com/analytiq-hub/doc-router) repos
 ## Create secrets (before Helm)
 {: .step data-step="1"}
 
-Credentials live in a Kubernetes Secret named `doc-router-secrets`, not in Helm values. Create or update it **before** `helm upgrade --install` — a pre-install migration Job reads only this Secret. Minimum keys: `NEXTAUTH_SECRET`, `MONGODB_URI`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_S3_BUCKET_NAME`. Add LLM keys (`OPENAI_API_KEY`, etc.) in the Secret or configure them later in the UI ([LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }})).
+Credentials live in a Kubernetes Secret named `doc-router-secrets`, not in Helm values. Create or update it **before** `helm upgrade --install` — a pre-install migration Job reads only this Secret. Minimum keys: `APP_SECRET`, `MONGODB_URI`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_S3_BUCKET_NAME`. Add LLM keys (`OPENAI_API_KEY`, etc.) in the Secret or configure them later in the UI ([LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }})).
 
 ```bash
 kubectl create namespace doc-router --dry-run=client -o yaml | kubectl apply -f -
 
 kubectl create secret generic doc-router-secrets \
   --namespace doc-router \
-  --from-literal=NEXTAUTH_SECRET='change-me' \
+  --from-literal=APP_SECRET='change-me' \
   --from-literal=MONGODB_URI='mongodb+srv://user:pass@cluster.example.net/' \
   --from-literal=ADMIN_EMAIL='admin@example.com' \
   --from-literal=ADMIN_PASSWORD='change-me' \
@@ -49,15 +49,16 @@ kubectl create secret generic doc-router-secrets \
 ## Install the chart
 {: .step data-step="2"}
 
-Replace `app.example.com` with your hostname (DNS must point at the ingress LoadBalancer). Pin `--version` to the chart version in [Chart.yaml](https://github.com/analytiq-hub/doc-router/blob/main/deploy/charts/doc-router/Chart.yaml) (currently `0.3.7`). With empty image tags, the chart pulls `ghcr.io/analytiq-hub/doc-router-frontend` and `doc-router-backend` at the chart `appVersion` (e.g. `v27.0.1`).
+Replace `app.example.com` with your hostname (DNS must point at the ingress LoadBalancer). Pin `--version` to the chart version in [Chart.yaml](https://github.com/analytiq-hub/doc-router/blob/main/deploy/charts/doc-router/Chart.yaml) (currently `0.3.9`). With empty image tags, the chart pulls `ghcr.io/analytiq-hub/doc-router-frontend` and `doc-router-backend` at the chart `appVersion` (e.g. `v51.0.5`).
 
 ```bash
 helm upgrade --install doc-router oci://ghcr.io/analytiq-hub/doc-router \
-  --version 0.3.7 \
+  --version 0.3.9 \
   --namespace doc-router \
   --set ingress.host=app.example.com \
   --set ingress.className=nginx \
-  --set config.nextauthUrl=https://app.example.com \
+  --set config.publicUrl=https://app.example.com \
+  --set config.publicApiUrl=https://app.example.com/fastapi \
   --set config.appBucketName=your-bucket \
   --set config.region=us-east-1 \
   --set config.environment=prod \

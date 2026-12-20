@@ -40,8 +40,9 @@ DocRouter is a multi-service application that runs on your servers but calls out
 
 | Component            | Where it runs                  | Notes                                              |
 | -------------------- | ------------------------------ | -------------------------------------------------- |
-| Frontend (Next.js)   | Docker Compose / K8s           | Port 3000                                          |
-| Backend (FastAPI)    | Docker Compose / K8s           | Port 8000                                          |
+| Frontend (Vite SPA)  | Docker Compose / K8s           | Static app, served behind nginx                    |
+| Backend (FastAPI)    | Docker Compose / K8s           | Port 8000, under `/fastapi`                        |
+| nginx                | Docker Compose / K8s ingress   | Port 3000 (Compose): TLS, `/fastapi` → backend     |
 | Workers              | Docker Compose / K8s           | OCR, LLMs, and flows (queue-based processing)      |
 | MongoDB              | Embedded, Atlas, or DocumentDB | App state, encrypted credentials, login passwords  |
 | AWS                  | Customer AWS account           | S3, Textract, SES (optional), Bedrock (optional)   |
@@ -56,7 +57,7 @@ Credentials are stored encrypted in MongoDB (`cloud_config` for deployment-wide 
 
 - Provision server or containers ([Docker Compose]({{ '/docs/docker-compose-install/' | relative_url }}) or [Kubernetes]({{ '/docs/kubernetes-install/' | relative_url }}))
 - Install MongoDB and set `MONGODB_URI`
-- Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`
+- Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `APP_SECRET`, `PUBLIC_URL`
 - Deploy frontend, backend, worker, and reverse proxy (nginx)
 - Confirm migrations ran and admin can log in
 

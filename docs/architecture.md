@@ -11,7 +11,7 @@ DocRouter is a multi-tenant document intelligence platform: ingest documents, ru
 
 | Layer | Role |
 | ----- | ---- |
-| **Frontend (Next.js)** | Document library, prompts/schemas/tags, PDF review, Flows canvas, admin settings |
+| **Frontend (Vite + React)** | Document library, prompts/schemas/tags, PDF review, Flows canvas, admin settings |
 | **Backend (FastAPI)** | REST API: documents, OCR, LLM results, prompts, schemas, tags, flows, webhooks, account config |
 | **Workers** | Async consumers for OCR, LLM extraction, knowledge-base indexing, webhooks, and flow runs |
 | **MongoDB** | App state, versioned prompts/schemas, encrypted credentials, flow definitions and executions, work queues |
@@ -42,7 +42,7 @@ On-prem, the same services run under Docker Compose or Kubernetes and call manag
 4. Optionally, multi-step workflows are triggered
 4. Clients poll status, subscribe via webhooks, or rely on workflow nodes to send result to target system
 
-Worker pool sizes are configurable per queue (`ocr`, `llm`, `kb_index`, `webhook`, `flow_run`).
+Worker pool sizes are configurable per queue (`ocr`, `llm`, `case_llm`, `kb_index`, `webhook`, `flow_run`).
 
 ## Document pipeline
 
