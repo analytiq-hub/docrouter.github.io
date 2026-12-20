@@ -1,274 +1,79 @@
 ---
-layout: default
+layout: docs
 title: "How DocRouter Works — AI Document Pipeline"
 permalink: /docs/how-it-works/
 description: "See how DocRouter turns unstructured documents into structured data: upload via API, email, or UI — AI extracts and validates the data automatically."
+details:
+  - icon: document
+    title: "Processing:"
+    text: "handwritten and printed text, tables and forms, signatures, multiple languages, and image quality enhancement."
+  - icon: archive
+    title: "Formats:"
+    text: "PDF documents, JPEG and PNG images, scanned documents, emails and faxes, and more."
+integrations:
+  - { title: "DocRouter Flows", url: "/docs/flows/", text: "Built-in visual automation: OCR and LLM nodes, Gmail and Drive connectors, execution logs" }
+  - { title: "REST API", url: "/docs/rest-api/", text: "Upload documents and retrieve structured data over HTTP" }
+  - { title: "Webhooks", url: "/docs/webhooks/", text: "Notifications to your server when processing completes or fails" }
+  - { title: "Python SDK", url: "/docs/python-sdk/", text: "Client library for Python" }
+  - { title: "TypeScript SDK", url: "/docs/typescript-sdk/", text: "Type-safe client library for Node.js and the browser" }
+  - { title: "MCP Server", url: "/docs/mcp/", text: "Model Context Protocol, for AI assistants such as Claude Code and Cursor" }
+  - { title: "n8n", url: "/docs/n8n/", text: "The DocRouter n8n connector, for hundreds of apps without code" }
+  - { title: "Power Automate", url: "/docs/power-automate/", text: "Microsoft cloud flows with the DocRouter custom connector" }
+  - { title: "Temporal", url: "/docs/temporal/", text: "Durable execution for mission-critical document workflows" }
+learn_more:
+  - { title: "Quick Start", url: "/docs/quick-start/", text: "Step by step: tag, prompt, upload" }
+  - { title: "Tags", url: "/docs/tags/", text: "The routing that connects uploads to prompts" }
+  - { title: "Prompts", url: "/docs/prompts/", text: "The instructions that drive extraction" }
+  - { title: "Schemas", url: "/docs/schemas/", text: "Structured output for extraction results" }
+  - { title: "Workflows", url: "/docs/workflows/", text: "Flows and the external workflow platforms, compared" }
 ---
 
-<div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-4 md:py-12">
-    <!-- Hero Section -->
-    <header class="text-center md:mb-12 mb-8">
-        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            How DocRouter Works
-        </h1>
-        <p class="text-xl md:text-2xl text-gray-600 mb-8">
-            Simple, powerful document processing that integrates seamlessly into your workflow
-        </p>
-    </header>
+<div class="docs-compact" markdown="1">
 
-    <main>
+DocRouter turns documents into structured data in three steps, with people reviewing the results before they reach your systems.
 
-           <!-- Process Overview -->
-        <section class="bg-white rounded-lg shadow-lg p-4 md:p-8 mb-8 md:mb-12">
-            <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-6 text-center">The DocRouter Process</h2>
-            <div class="grid md:grid-cols-3 gap-4 md:gap-8">
-                <!-- Step 1 -->
-                <div class="text-center">
-                    <div class="bg-blue-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                        <span class="text-3xl">📄</span>
-                    </div>
-                    <h3 class="text-lg md:text-xl font-medium text-gray-900 mb-3">1. Upload Documents</h3>
-                    <p class="text-gray-600">Send documents via email, API, or web interface. We support PDFs, images, and scanned documents.</p>
-                </div>
+### Upload documents
+{: .step data-step="1"}
 
-                <!-- Step 2 -->
-                <div class="text-center">
-                    <div class="bg-purple-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                        <span class="text-3xl">🤖</span>
-                    </div>
-                    <h3 class="text-lg md:text-xl font-medium text-gray-900 mb-3">2. AI Processing</h3>
-                    <p class="text-gray-600">Our AI extracts data, validates information, and structures it according to your specifications.</p>
-                </div>
+Send documents through the web app, the API, email or a connector. DocRouter accepts PDFs, images and scanned documents.
 
-                <!-- Step 3 -->
-                <div class="text-center">
-                    <div class="bg-green-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                        <span class="text-3xl">📊</span>
-                    </div>
-                    <h3 class="text-lg md:text-xl font-medium text-gray-900 mb-3">3. Get Results</h3>
-                    <p class="text-gray-600">Receive structured data via API, webhook, or direct integration with your existing systems.</p>
-                </div>
-            </div>
-        </section>
+### Extract and validate
+{: .step data-step="2"}
 
-    
-        <!-- How It Works Image -->
-        <section class="bg-white rounded-lg shadow-lg p-4 md:p-8 mb-8 md:mb-12">
-            <div class="flex justify-center">
-                <img src="{{ '/assets/images/docrouter/flow.svg' | relative_url }}" alt="DocRouter Workflow" class="w-full max-w-2xl">
-            </div>
-        </section>
-        
-        <!-- DocRouter Workflow Sections -->
-        <section class="bg-white rounded-lg shadow-lg p-4 md:p-8 mb-8 md:mb-12">
-            <div class="flex justify-center">
-                <img src="{{ '/assets/images/docrouter/docrouter-workflow.svg' | relative_url }}" alt="Detailed Workflow" class="w-full max-w-4xl">
-            </div>
-            <div class="mt-6 text-center text-sm text-gray-600">
-                <p>Documents flow through automated processing with human oversight for quality control</p>
-            </div>
-        </section>
-        
-        <!-- User Experience Section -->
-        <section class="bg-white rounded-lg shadow-lg p-4 md:p-8 mb-8 md:mb-12">
-            <h2 class="text-xl md:text-2xl font-semibold text-gray-900 mb-4">User Experience</h2>
-            {% include user-experience-widget.html gap="md:gap-6" %}
-        </section>
+A document's [tags](/docs/tags/) choose the [prompts](/docs/prompts/) that run on it. OCR reads the pages, and a large language model extracts the data and structures it to your [schema](/docs/schemas/). Reviewers check and correct the fields next to the document.
 
-        <section class="bg-blue-50 rounded-lg p-4 md:p-8 mb-8 md:mb-12">
-            <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-6 text-center">Integration Methods</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- DocRouter Flows -->
-                <div class="bg-white rounded-lg p-5 shadow-sm border-2 border-blue-200">
-                    <h3 class="font-bold text-gray-900 mb-2">DocRouter Flows</h3>
-                    <p class="text-sm text-gray-600 mb-3">Built-in visual automation — canvas, OCR/LLM nodes, Gmail and Drive connectors, execution logs.</p>
-                    <a href="{{ '/docs/flows/' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline">View Flows docs →</a>
-                </div>
+### Deliver the results
+{: .step data-step="3"}
 
-                <!-- REST API -->
-                <div class="bg-white rounded-lg p-5 shadow-sm">
-                    <h3 class="font-bold text-gray-900 mb-2">REST API</h3>
-                    <p class="text-sm text-gray-600 mb-3">Complete programmatic control for uploading documents and retrieving structured data via standard HTTP requests.</p>
-                    <a href="{{ '/docs/rest-api/' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline">View API Docs →</a>
-                </div>
+Get the structured data through the API, a webhook, a flow, or an integration with your existing systems.
 
-                <!-- Webhooks -->
-                <div class="bg-white rounded-lg p-5 shadow-sm">
-                    <h3 class="font-bold text-gray-900 mb-2">Webhooks</h3>
-                    <p class="text-sm text-gray-600 mb-3">Real-time push notifications sent to your server immediately when document processing is completed or fails.</p>
-                    <a href="{{ '/docs/webhooks/' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline">View Webhooks →</a>
-                </div>
+## The pipeline
 
-                <!-- Python & TypeScript SDKs -->
-                <div class="bg-white rounded-lg p-5 shadow-sm">
-                    <h3 class="font-bold text-gray-900 mb-2">Python & TS SDKs</h3>
-                    <p class="text-sm text-gray-600 mb-3">Type-safe client libraries for faster development in Python and JavaScript/TypeScript environments.</p>
-                    <div class="flex gap-3">
-                        <a href="{{ '/docs/python-sdk/' | relative_url }}" class="text-xs font-medium text-blue-600 hover:text-blue-800 no-underline">Python</a>
-                        <a href="{{ '/docs/typescript-sdk/' | relative_url }}" class="text-xs font-medium text-blue-600 hover:text-blue-800 no-underline">TypeScript</a>
-                    </div>
-                </div>
+<div class="not-prose my-6 rounded-xl border border-slate-200 bg-white p-4 md:p-6">
+  <img src="{{ '/assets/images/docrouter/flow.svg' | relative_url }}" alt="DocRouter workflow: documents in, structured data out" class="w-full max-w-2xl mx-auto">
+</div>
 
-                <!-- MCP -->
-                <div class="bg-white rounded-lg p-5 shadow-sm">
-                    <h3 class="font-bold text-gray-900 mb-2">MCP</h3>
-                    <p class="text-sm text-gray-600 mb-3">Model Context Protocol server for direct integration with AI assistants like Claude Code and Cursor.</p>
-                    <a href="{{ '/docs/mcp/' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline">View MCP Docs →</a>
-                </div>
+<div class="not-prose my-6 rounded-xl border border-slate-200 bg-white p-4 md:p-6">
+  <img src="{{ '/assets/images/docrouter/docrouter-workflow.svg' | relative_url }}" alt="Detailed DocRouter workflow" class="w-full">
+  <p class="mt-4 text-xs text-slate-500 text-center">Documents flow through automated processing, with human review for quality control.</p>
+</div>
 
-                <!-- DocRouter Workflows -->
-                <div class="bg-white rounded-lg p-5 shadow-sm">
-                    <h3 class="font-bold text-gray-900 mb-2">DocRouter Workflows</h3>
-                    <p class="text-sm text-gray-600 mb-3">Automate document pipelines with built-in Flows.</p>
-                    <a href="{{ '/docs/workflows/' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline">View Workflows docs →</a>
-                </div>
+## In the app
 
-                <!-- n8n -->
-                <div class="bg-white rounded-lg p-5 shadow-sm">
-                    <h3 class="font-bold text-gray-900 mb-2">n8n</h3>
-                    <p class="text-sm text-gray-600 mb-3">Custom DocRouter n8n connector. Connect DocRouter to hundreds of apps without writing code.</p>
-                    <a href="{{ '/docs/workflows/#n8n' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline">View n8n Setup →</a>
-                </div>
+<div class="not-prose my-6">
+{% include user-experience-widget.html gap="md:gap-4" %}
+</div>
 
-                <!-- Power Automate -->
-                <div class="bg-white rounded-lg p-5 shadow-sm">
-                    <h3 class="font-bold text-gray-900 mb-2">Power Automate</h3>
-                    <p class="text-sm text-gray-600 mb-3">Microsoft cloud flows with the DocRouter custom connector.</p>
-                    <a href="{{ '/docs/power-automate/' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline">View Power Automate docs →</a>
-                </div>
+## Integrations
 
-                <!-- Temporal -->
-                <div class="bg-white rounded-lg p-5 shadow-sm">
-                    <h3 class="font-bold text-gray-900 mb-2">Temporal</h3>
-                    <p class="text-sm text-gray-600 mb-3">Durable execution for mission-critical document workflows that require high reliability and state management.</p>
-                    <a href="{{ '/docs/workflows/#temporal' | relative_url }}" class="text-sm font-medium text-blue-600 hover:text-blue-800 no-underline">View Temporal Docs →</a>
-                </div>
-            </div>
-        </section>
+{% include link-rows.html items=page.integrations %}
 
-        <!-- Technical Details -->
-        <section class="bg-white rounded-lg shadow-lg p-4 md:p-8 mb-8 md:mb-12">
-            <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-6 text-center">Technical Details</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <!-- Processing Capabilities -->
-                <div>
-                    <h3 class="text-lg md:text-xl font-semibold text-gray-900 mb-4">Processing Capabilities</h3>
-                    <ul class="text-gray-600 space-y-2">
-                        <li>Handwritten text recognition</li>
-                        <li>Printed text extraction</li>
-                        <li>Table and form parsing</li>
-                        <li>Signature detection</li>
-                        <li>Multi-language support</li>
-                        <li>Image quality enhancement</li>
-                    </ul>
-                </div>
+## Technical details
 
-                <!-- Supported Formats -->
-                <div>
-                    <h3 class="text-lg md:text-xl font-semibold text-gray-900 mb-4">Supported Formats</h3>
-                    <ul class="text-gray-600 space-y-2">
-                        <li>PDF documents</li>
-                        <li>JPEG, PNG images</li>
-                        <li>Scanned documents</li>
-                        <li>Emails and Faxes</li>
-                        <li>...and many more!</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+{% include icon-list-panel.html items=page.details %}
 
-        <!-- Security & Compliance 
-        <section class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg shadow-lg p-8 mb-12">
-            <div class="text-center">
-                <h2 class="text-3xl font-semibold text-white mb-6">Security & Compliance</h2>
-                <p class="text-xl text-blue-100 mb-8">
-                    Enterprise-grade security built into every step of the process
-                </p>
-                <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-                    <div class="bg-white bg-opacity-10 rounded-lg p-6">
-                        <h3 class="text-lg font-medium text-white mb-3">Data Security</h3>
-                        <ul class="text-blue-100 space-y-1 text-sm">
-                            <li>End-to-end encryption</li>
-                            <li>SOC 2 compliant</li>
-                            <li>Data retention policies</li>
-                            <li>Secure data transmission</li>
-                        </ul>
-                    </div>
-                    <div class="bg-white bg-opacity-10 rounded-lg p-6">
-                        <h3 class="text-lg font-medium text-white mb-3">Privacy</h3>
-                        <ul class="text-blue-100 space-y-1 text-sm">
-                            <li>GDPR compliant</li>
-                            <li>No data mining</li>
-                            <li>Client data isolation</li>
-                            <li>Audit trails</li>
-                        </ul>
-                    </div>
-                    <div class="bg-white bg-opacity-10 rounded-lg p-6">
-                        <h3 class="text-lg font-medium text-white mb-3">Reliability</h3>
-                        <ul class="text-blue-100 space-y-1 text-sm">
-                            <li>99.9% uptime SLA</li>
-                            <li>Redundant infrastructure</li>
-                            <li>Automated backups</li>
-                            <li>24/7 monitoring</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-        -->
+## Learn more
 
-        <section class="bg-white rounded-lg shadow-lg p-4 md:p-8 mb-8 md:mb-12">
-            <h2 class="text-2xl font-semibold text-gray-900 mb-4">Learn More</h2>
-            <p class="text-gray-600 mb-4">
-                Once you understand the high-level flow, these docs cover each building block in more detail:
-            </p>
-            <ul class="list-disc list-inside text-gray-600 space-y-2">     
-                <li>
-                    <a href="{{ '/docs/quick-start/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Quick Start</a>
-                    — Step-by-step Tag → Prompt → Upload workflow.
-                </li>
-                <li>
-                    <a href="{{ '/docs/tags/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Tags</a>
-                    — Required routing layer that connects uploads to prompts.
-                </li>
-                <li>
-                    <a href="{{ '/docs/prompts/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Prompts</a>
-                    — Instructions that drive AI extraction.
-                </li>
-                <li>
-                    <a href="{{ '/docs/schemas/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Schemas</a>
-                    — Structured output for your extraction results.
-                </li>
-                <li>
-                    <a href="{{ '/docs/flows/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Flows</a>
-                    — Visual pipelines for split, OCR, LLM, and downstream delivery.
-                </li>
-            </ul>
-        </section>
+{% include link-rows.html items=page.learn_more %}
 
-        <section class="bg-blue-600 rounded-lg shadow-lg p-4 md:p-8 mb-8 md:mb-12">
-            <div class="text-center">
-                <h2 class="text-2xl md:text-3xl font-semibold text-white mb-6">Get Started Today</h2>
-                <p class="text-lg text-blue-100 mb-8">
-                    Ready to automate your document processing? Choose the path that works best for your team.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                    <a href="https://app.docrouter.ai"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="inline-block bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-200 no-underline">
-                        Try It Free
-                    </a>
-                    <a href="{{ '/docs/quick-start/' | relative_url }}"
-                       class="inline-block border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-200 no-underline">
-                        Use the Quick Start
-                    </a>
-                    <a href="javascript:void(0)" onclick="openCalendly()"
-                       class="inline-block border-2 border-blue-200 text-blue-100 hover:bg-blue-700 px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-200 no-underline">
-                        Schedule a Meeting
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
 </div>

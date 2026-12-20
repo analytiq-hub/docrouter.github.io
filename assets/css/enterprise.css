@@ -433,3 +433,20 @@
   color: #334155; background: #f1f5f9; border-radius: 0.25rem; padding: 0.05rem 0.2rem;
 }
 .prose .docs-compact :where(code):not(:where(.not-prose, .not-prose *))::before, .prose .docs-compact :where(code):not(:where(.not-prose, .not-prose *))::after { content: none; }
+
+/* Compact docs: #### headings (a sub-step inside a numbered step). */
+.prose .docs-compact :where(h4):not(:where(.not-prose, .not-prose *)) {
+  font-size: 0.9375rem; line-height: 1.5; font-weight: 600; color: var(--dr-navy);
+  margin-top: 1.25rem; margin-bottom: 0.25rem;
+}
+
+/* Instructions next to a screenshot: <div class="docs-split" markdown="1"> with two <div markdown="1">
+   children (text, then image). Two columns from md up, stacked on phones. Screenshots get
+   {: .docs-shot} (thin border, no shadow); a caption under one is a <p class="docs-caption">.
+   Rules: CLAUDE.md, "Docs tables and steps". */
+.prose .docs-split { display: grid; gap: 1.5rem; align-items: start; margin: 1rem 0 1.75rem; }
+@media (min-width: 768px) { .prose .docs-split { grid-template-columns: 1fr 1fr; } }
+.prose .docs-split > * > :first-child { margin-top: 0; }
+.prose .docs-split > * > :last-child { margin-bottom: 0; }
+.prose img.docs-shot { display: block; width: 100%; height: auto; margin: 0; border: 1px solid #e2e8f0; border-radius: 0.5rem; }
+.prose .docs-caption { font-size: 0.75rem; line-height: 1.4; color: #64748b; margin: 0.5rem 0 0; }

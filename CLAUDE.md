@@ -199,6 +199,17 @@ docs pages that mix Markdown with the panels and cards above.
 - **Numbered steps.** Write the heading without its number and give the number on the next line:
   `### Launch the stack` then `{: .step data-step="1"}`. It gets the small outline circle used in the
   private offers timeline.
+- **Sub-steps:** a `####` heading inside a numbered step (15px, navy).
+- **Instructions next to a screenshot:** `<div class="docs-split" markdown="1">` with two
+  `<div markdown="1">` children, the text first and the image second. The image gets `{: .docs-shot}` (thin
+  border, no shadow); a caption under it is `<p class="docs-caption">`. Two columns from tablet width up,
+  stacked on phones. First used on Quick Start.
+- **Link rows:** `{% include link-rows.html items=page.learn_more %}` for "Learn more", "Related",
+  integrations and downloads. Each item has `title`, `url` and an optional `text`. External URLs get the
+  domain and the external icon; `label: "PDF"` replaces the arrow; `download: true` adds the download
+  attribute.
+- **Pages in this style:** the four AWS Marketplace pages, Quick Start, How It Works and Platform. No
+  emoji, shadows, gradients or extra accent colors; outline icons from `_includes/icons/`.
 
 ## Products menu and pages
 
