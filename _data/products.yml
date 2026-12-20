@@ -1,0 +1,14 @@
+# The three ways DocRouter is sold, in their fixed order (CLAUDE.md, "Products menu and pages").
+# Used by _includes/products-other.html. The Products menu in _config.yml repeats these descriptions.
+- key: saas
+  name: "DocRouter SaaS"
+  url: "/products/saas/"
+  description: "Hosted by us. Start in minutes"
+- key: aws-marketplace
+  name: "DocRouter on AWS Marketplace"
+  url: "/products/aws-marketplace/"
+  description: "Runs in your AWS account, billed by AWS"
+- key: on-prem
+  name: "DocRouter On-Premises"
+  url: "/products/on-prem/"
+  description: "Your servers or cloud, annual license"

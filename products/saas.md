@@ -7,7 +7,7 @@ description: "DocRouter SaaS: hosted AI document processing at app.docrouter.ai.
 
 <section class="enterprise-hero border-b border-slate-200/80 py-10 md:py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p class="enterprise-section-label mb-3">Products</p>
+        <p class="enterprise-section-label mb-3"><a href="{{ '/products/' | relative_url }}" class="text-inherit no-underline hover:text-blue-800">Products</a> <span class="text-slate-300">/</span> <span class="text-slate-500">SaaS</span></p>
         <h1 class="text-4xl md:text-5xl font-bold text-[#1a2b4c] mb-4">DocRouter SaaS</h1>
         <p class="text-lg text-slate-600 max-w-2xl mx-auto">
             DocRouter Community Edition, hosted by us at app.docrouter.ai. Sign up, create a tag and a prompt, and upload documents: no infrastructure to run. Every account starts with 100 free SPU credits.
@@ -24,10 +24,6 @@ description: "DocRouter SaaS: hosted AI document processing at app.docrouter.ai.
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
     <main>
-        <div class="text-center">
-            {% include products-nav.html active="saas" %}
-        </div>
-
         <section class="mb-12">
             <div class="grid md:grid-cols-3 gap-6">
                 {% capture individual_features %}
@@ -120,6 +116,8 @@ description: "DocRouter SaaS: hosted AI document processing at app.docrouter.ai.
                 <li>Best when you require configuration and dataset evaluation services</li>
             </ul>
         </section>
+
+        {% include products-other.html current="saas" %}
 
         {% include enterprise-cta.html
             title="Not sure which plan is right for you?"

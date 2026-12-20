@@ -25,7 +25,7 @@ buying:
 
 <section class="enterprise-hero border-b border-slate-200/80 py-10 md:py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p class="enterprise-section-label mb-3">Products</p>
+        <p class="enterprise-section-label mb-3"><a href="{{ '/products/' | relative_url }}" class="text-inherit no-underline hover:text-blue-800">Products</a> <span class="text-slate-300">/</span> <span class="text-slate-500">on AWS Marketplace</span></p>
         <h1 class="text-4xl md:text-5xl font-bold text-[#1a2b4c] mb-4">DocRouter on AWS Marketplace</h1>
         <p class="text-lg text-slate-600 max-w-2xl mx-auto">
             Launch DocRouter in your own AWS account with one CloudFormation stack. The software fee appears on your AWS bill, and can count toward your AWS spend commitments.
@@ -39,10 +39,6 @@ buying:
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
     <main>
-        <div class="text-center">
-            {% include products-nav.html active="aws-marketplace" %}
-        </div>
-
         <div class="max-w-4xl mx-auto">
             <div class="grid sm:grid-cols-2 gap-4 mb-4">
                 {% include aws-marketplace-card.html product="ce" %}
@@ -74,6 +70,8 @@ buying:
               </a>
             </div>
         </div>
+
+        {% include products-other.html current="aws-marketplace" %}
 
         {% include enterprise-cta.html
             title="Questions about AWS Marketplace?"

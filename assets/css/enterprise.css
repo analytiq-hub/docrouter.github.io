@@ -240,41 +240,6 @@
   margin: 0;
 }
 
-.enterprise-pricing-nav {
-  display: inline-flex;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  background: #f1f5f9;
-  border-radius: 0.75rem;
-  border: 1px solid #e2e8f0;
-}
-
-.enterprise-pricing-nav a {
-  display: inline-block;
-  padding: 0.5rem 1.25rem;
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  color: #64748b;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.enterprise-pricing-nav a { white-space: nowrap; }
-@media (max-width: 480px) {
-  .enterprise-pricing-nav a { padding: 0.5rem 0.7rem; font-size: 0.8125rem; }
-}
-
-.enterprise-pricing-nav a:hover {
-  color: var(--dr-navy);
-}
-
-.enterprise-pricing-nav a.is-active {
-  background: #ffffff;
-  color: var(--dr-navy);
-  box-shadow: 0 1px 3px rgba(26, 43, 76, 0.08);
-}
-
 .enterprise-pricing-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;

@@ -188,8 +188,11 @@ docs pages that mix Markdown with the panels and cards above.
 ## Products menu and pages
 
 DocRouter is sold three ways, always listed in this order: **DocRouter SaaS**, **DocRouter on AWS
-Marketplace**, **DocRouter On-Premises**. The order holds everywhere: the Products menu, the tabs
-(`_includes/products-nav.html`), the `/products/` comparison, the footer and the home page's "Deploy your way".
+Marketplace**, **DocRouter On-Premises**. The order holds everywhere: the Products menu, the `/products/` comparison, the
+"Other ways to run DocRouter" rows (`_includes/products-other.html`, data in `_data/products.yml`) at the
+end of each product page, the footer and the home page's "Deploy your way". Product pages have no tabs:
+the Products menu, the "Products /" label above each heading (links to `/products/`) and those rows are
+the navigation.
 
 - Pages: `products/index.md` (`/products/`, "Compare options"), `products/saas.md`,
   `products/aws-marketplace.md`, `products/on-prem.md`. There is no `/pricing/` section any more.
