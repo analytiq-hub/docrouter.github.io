@@ -2,7 +2,7 @@
 layout: docs
 title: "Video Tutorials"
 permalink: /docs/video-tutorials/
-description: "Watch four short videos to configure DocRouter: your first extraction with a tag, a schema and a prompt, the Configuration Agent, workflow platforms, and Flows."
+description: "Watch four short videos to configure DocRouter: your first extraction with a tag, a schema and a prompt, the Configuration Agent, Flows, and large documents."
 videos:
   - mp4: "https://media.docrouter.ai/tutorials/quick-start-2026/docrouter-quick-start-2026-v1.mp4"
     poster: "https://media.docrouter.ai/tutorials/quick-start-2026/poster-v1.jpg"
@@ -14,15 +14,18 @@ videos:
     title: "Use the Configuration Agent"
     text: "Describe what to extract; the agent writes the schema, prompt and tags, runs the extraction and revises it, with your approval."
     guides: [["Configuration Agent", "/docs/configuration-agent/"]]
-  - id: TgImp5atXYY
-    title: "Process large documents with workflows"
-    text: "Automate high-volume and multi-step processing with n8n, Power Automate, Temporal and the REST API."
-    guides: [["Workflow Platforms", "/docs/workflow-platforms/"]]
   - mp4: "https://media.docrouter.ai/tutorials/flows-2026/docrouter-flows-2026-v1.mp4"
     poster: "https://media.docrouter.ai/tutorials/flows-2026/poster-v1.jpg"
     title: "Configure Flows"
     text: "Build a flow that runs a prompt on every page of each upload: a document trigger, split, OCR and LLM, then follow a run."
     guides: [["DocRouter Flows", "/docs/flows/"]]
+  - mp4: "https://media.docrouter.ai/tutorials/large-documents-2026/docrouter-large-documents-2026-v1.mp4"
+    poster: "https://media.docrouter.ai/tutorials/large-documents-2026/poster-v1.jpg"
+    title: "Process large documents with Flows"
+    text: "A 13-page packet with several patients: a flow splits it into pages, reads and classifies each one, and groups the pages by patient."
+    guides: [["DocRouter Flows", "/docs/flows/#recipe-large-documents"]]
+earlier:
+  - { title: "Earlier video playlist", url: "https://www.youtube.com/playlist?list=PLVVmBBkImic8", text: "On YouTube, recorded on an earlier version of the DocRouter Community Edition UI" }
 next_steps:
   - { title: "Quick Start", url: "/docs/quick-start/", text: "The written walkthrough, with sample files" }
   - { title: "How It Works", url: "/docs/how-it-works/", text: "The pipeline at a glance" }
@@ -57,5 +60,11 @@ Learn DocRouter in four short videos. Watch them in order, or jump to the topic 
 ## Next steps
 
 {% include link-rows.html items=page.next_steps %}
+
+## Earlier videos
+
+The first series of tutorials is still on YouTube. It shows an earlier version of the DocRouter Community Edition UI, so some screens and button names differ from the app today.
+
+{% include link-rows.html items=page.earlier %}
 
 </div>

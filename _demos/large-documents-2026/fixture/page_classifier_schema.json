@@ -1,0 +1,45 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "name": "document_extraction",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "document_classification": {
+          "type": "string",
+          "description": "Classification of the page. One of: surgery_schedule, surgery_preop, anesthesia_record, patient_demographics, patient_insurance_card, patient_id_card, unknown"
+        },
+        "patient_first_name": {
+          "type": "string",
+          "description": "Patient's first/given name. Empty string if not found or if multiple patients are on the page."
+        },
+        "patient_last_name": {
+          "type": "string",
+          "description": "Patient's last/family name. Empty string if not found or if multiple patients are on the page."
+        },
+        "patient_middle_initial": {
+          "type": "string",
+          "description": "Patient's middle initial (single letter). Empty string if not found."
+        },
+        "patient_date_of_birth": {
+          "type": "string",
+          "description": "Patient's date of birth in YYYY-MM-DD format. Empty string if not found."
+        },
+        "patient_medical_record_number": {
+          "type": "string",
+          "description": "Patient's medical record number (MRN) or hospital ID. Empty string if not found or if multiple patients are on the page."
+        }
+      },
+      "required": [
+        "document_classification",
+        "patient_first_name",
+        "patient_last_name",
+        "patient_middle_initial",
+        "patient_date_of_birth",
+        "patient_medical_record_number"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  }
+}

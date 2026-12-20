@@ -234,6 +234,19 @@ def run(items, context):
 The **HTTP Request** node references these fields with expressions — e.g. `={% raw %}{{ $json.invoice_number }}{% endraw %}` in the POST body.
 
 
+## Recipe: Large documents
+
+A document too long for one prompt (a packet of hundreds of pages, several records in one file) is processed page by page: **Document Split** makes one item per page, **Run OCR** and **Run LLM** read and classify each page, and a **Code (Python)** node puts the pages back together by record. Here, a 13-page surgery schedule packet (synthetic data) is grouped by patient, with a PDF for each (1:42):
+
+<div class="not-prose my-6 aspect-video rounded-xl overflow-hidden border border-slate-200 bg-[#1a2b4c]">
+  <video class="w-full h-full" controls playsinline preload="metadata" poster="https://media.docrouter.ai/tutorials/large-documents-2026/poster-v1.jpg">
+    <source src="https://media.docrouter.ai/tutorials/large-documents-2026/docrouter-large-documents-2026-v1.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="https://media.docrouter.ai/tutorials/large-documents-2026/docrouter-large-documents-2026-v1.mp4">Download it (MP4, 4 MB)</a>.
+  </video>
+</div>
+
+The result is saved on the document (**Report result to document** on the trigger) and shown on its **Flows** tab.
+
 ## Recipe: Human-in-the-loop
 
 For cases where LLM confidence is low or regulations require human sign-off, combine **Branch**, **Code (Python)**, and **HTTP Request** nodes:

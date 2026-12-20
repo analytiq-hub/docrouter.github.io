@@ -1,0 +1,14 @@
+{
+  "prompt_name": "Medical Document Page Classification",
+  "schema_name": "Medical Document Page Classification",
+  "model": "gemini/gemini-3.1-flash-lite",
+  "include": {
+    "ocr_text": true,
+    "metadata_keys": [],
+    "pdf": true
+  },
+  "tag": {
+    "name": "Surgery Pre-Op Schedule",
+    "color": "#bd362e"
+  }
+}

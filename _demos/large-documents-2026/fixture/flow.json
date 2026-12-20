@@ -1,0 +1,146 @@
+{
+  "name": "Surgery schedule",
+  "nodes": [
+    {
+      "id": "964a1ab2-78e8-4999-bae1-c3c65829cff0",
+      "name": "Document event trigger",
+      "type": "docrouter.trigger",
+      "position": [
+        432,
+        240
+      ],
+      "parameters": {
+        "event_type": "document.uploaded",
+        "tag_ids": [
+          "{{TAG_ID}}"
+        ],
+        "prompt_id": "",
+        "report_result": true
+      },
+      "disabled": false,
+      "on_error": "stop",
+      "notes": null
+    },
+    {
+      "id": "5b16110c-0164-4499-9c40-7bbbdf286cec",
+      "name": "Run OCR",
+      "type": "docrouter.ocr",
+      "position": [
+        744,
+        360
+      ],
+      "parameters": {
+        "ocr_provider": "pymupdf",
+        "textract_feature_types": []
+      },
+      "disabled": false,
+      "on_error": "stop",
+      "notes": null,
+      "batch_size": 10
+    },
+    {
+      "id": "a2a94979-fd2c-4721-915b-46e1ef1b3d14",
+      "name": "Run LLM",
+      "type": "docrouter.llm_run",
+      "position": [
+        744,
+        192
+      ],
+      "parameters": {
+        "prompt_id": "{{PROMPT_ID}}"
+      },
+      "disabled": false,
+      "on_error": "stop",
+      "notes": null,
+      "batch_size": 10
+    },
+    {
+      "id": "5a9cd57d-6b46-4b6f-9b81-7d6134590479",
+      "name": "Code (Python)",
+      "type": "flows.code",
+      "position": [
+        936,
+        192
+      ],
+      "parameters": {
+        "python_code": "def run(items, context):\n    import base64\n    import io\n    from pypdf import PdfReader, PdfWriter\n\n    SCHEDULE = {\"surgery_schedule\"}\n\n    def item_json(item):\n        j = item.get(\"json\")\n        return j if isinstance(j, dict) else {}\n\n    def pdf_binary_meta(item):\n        for name, ref in (item.get(\"binary\") or {}).items():\n            if not isinstance(ref, dict):\n                continue\n            if ref.get(\"mime_type\") == \"application/pdf\" and ref.get(\"storage_id\"):\n                return name, ref\n        return None, None\n\n    def merge_patient_pdf(page_indices):\n        writer = PdfWriter()\n        for page_idx in page_indices:\n            if page_idx < 0 or page_idx >= len(items):\n                continue\n            _name, ref = pdf_binary_meta(items[page_idx])\n            if not ref:\n                continue\n            raw = base64.b64decode(read_binary(ref[\"storage_id\"]))\n            writer.append(PdfReader(io.BytesIO(raw)))\n        if len(writer.pages) == 0:\n            return None\n        buf = io.BytesIO()\n        writer.write(buf)\n        return buf.getvalue()\n\n    def norm_name(s):\n        return str(s or \"\").strip().lower()\n\n    def norm_mrn(s):\n        return str(s or \"\").strip()\n\n    def norm_dob(s):\n        s = str(s or \"\").strip()\n        if len(s) >= 10 and s[4] == \"-\" and s[7] == \"-\":\n            return s[:10]\n        return s\n\n    def get_cls(row):\n        r = row.get(\"llm_result\") or {}\n        return r.get(\"document_classification\") or r.get(\"document_type\") or \"unknown\"\n\n    def get_fields(row, page_idx):\n        r = row.get(\"llm_result\") or {}\n        return {\n            \"page_idx\": page_idx,\n            \"document_classification\": get_cls(row),\n            \"patient_first_name\": r.get(\"patient_first_name\") or \"\",\n            \"patient_last_name\": r.get(\"patient_last_name\") or \"\",\n            \"patient_middle_initial\": r.get(\"patient_middle_initial\") or \"\",\n            \"patient_date_of_birth\": r.get(\"patient_date_of_birth\") or \"\",\n            \"patient_medical_record_number\": r.get(\"patient_medical_record_number\") or \"\",\n            \"llm_result\": dict(r),\n            \"prompt_id\": row.get(\"prompt_id\"),\n        }\n\n    pages = [get_fields(item_json(item), i) for i, item in enumerate(items)]\n\n    surgery_schedule_idx = []\n    groups = {}\n    mrn_to_key = {}\n    name_to_keys = {}\n    unknown_idx = []\n\n    def ensure_group(key, seed):\n        if key not in groups:\n            groups[key] = {\n                \"patient_key\": key,\n                \"mrn\": seed.get(\"mrn\") or \"\",\n                \"first_name\": seed.get(\"first_name\") or \"\",\n                \"last_name\": seed.get(\"last_name\") or \"\",\n                \"middle_initial\": seed.get(\"middle_initial\") or \"\",\n                \"dob\": seed.get(\"dob\") or \"\",\n                \"page_idx\": [],\n            }\n        return groups[key]\n\n    def add_to_group(key, page):\n        g = ensure_group(key, {\n            \"mrn\": page[\"patient_medical_record_number\"],\n            \"first_name\": page[\"patient_first_name\"],\n            \"last_name\": page[\"patient_last_name\"],\n            \"middle_initial\": page[\"patient_middle_initial\"],\n            \"dob\": page[\"patient_date_of_birth\"],\n        })\n        g[\"page_idx\"].append(page[\"page_idx\"])\n        if page[\"patient_medical_record_number\"] and not g[\"mrn\"]:\n            g[\"mrn\"] = page[\"patient_medical_record_number\"]\n        if page[\"patient_first_name\"] and not g[\"first_name\"]:\n            g[\"first_name\"] = page[\"patient_first_name\"]\n        if page[\"patient_last_name\"] and not g[\"last_name\"]:\n            g[\"last_name\"] = page[\"patient_last_name\"]\n        if page[\"patient_middle_initial\"] and not g[\"middle_initial\"]:\n            g[\"middle_initial\"] = page[\"patient_middle_initial\"]\n        if page[\"patient_date_of_birth\"] and not g[\"dob\"]:\n            g[\"dob\"] = page[\"patient_date_of_birth\"]\n\n    def register_key(key, first, last, mrn):\n        fn, ln = norm_name(first), norm_name(last)\n        if fn or ln:\n            name_to_keys.setdefault((fn, ln), [])\n            if key not in name_to_keys[(fn, ln)]:\n                name_to_keys[(fn, ln)].append(key)\n        if mrn:\n            mrn_to_key[mrn] = key\n\n    def make_key(first, last, dob, mrn):\n        if mrn:\n            return \"mrn:\" + mrn\n        parts = []\n        fn, ln = norm_name(first), norm_name(last)\n        if fn:\n            parts.append(fn)\n        if ln:\n            parts.append(ln)\n        d = norm_dob(dob)\n        if d:\n            parts.append(d.replace(\"-\", \"_\"))\n        if parts:\n            return \"name:\" + \"_\".join(parts)\n        return None\n\n    def pick_best_key(keys):\n        if not keys:\n            return None\n        if len(keys) == 1:\n            return keys[0]\n        mrn_keys = [k for k in keys if k.startswith(\"mrn:\")]\n        if len(mrn_keys) == 1:\n            return mrn_keys[0]\n        return None\n\n    def find_group(first, last, mrn, page_idx=None):\n        mrn = norm_mrn(mrn)\n        if mrn and mrn in mrn_to_key:\n            return mrn_to_key[mrn]\n\n        fn, ln = norm_name(first), norm_name(last)\n        key = pick_best_key(name_to_keys.get((fn, ln)) or [])\n        if key:\n            return key\n\n        if ln:\n            last_matches = []\n            for (f, l), ks in name_to_keys.items():\n                if l == ln:\n                    last_matches.extend(ks)\n            key = pick_best_key(sorted(set(last_matches)))\n            if key:\n                return key\n\n        if page_idx is not None:\n            best = None\n            best_dist = 9999\n            for k, g in groups.items():\n                if not g[\"page_idx\"]:\n                    continue\n                dist = min(abs(page_idx - p) for p in g[\"page_idx\"])\n                if dist < best_dist:\n                    best_dist = dist\n                    best = k\n            if best is not None and best_dist <= 1:\n                return best\n\n        return None\n\n    def is_anchor_page(page):\n        mrn = norm_mrn(page[\"patient_medical_record_number\"])\n        fn = norm_name(page[\"patient_first_name\"])\n        ln = norm_name(page[\"patient_last_name\"])\n        dob = norm_dob(page[\"patient_date_of_birth\"])\n        if mrn:\n            return True\n        if (fn or ln) and dob:\n            return True\n        return False\n\n    def sandwiched_group(page_idx):\n        hits = []\n        for key, g in groups.items():\n            pgs = set(g[\"page_idx\"])\n            if (page_idx - 1) in pgs and (page_idx + 1) in pgs:\n                hits.append(key)\n        if len(hits) == 1:\n            return hits[0]\n        return None\n\n    pending = []\n    for page in pages:\n        cls = page[\"document_classification\"]\n        if cls in SCHEDULE:\n            surgery_schedule_idx.append(page[\"page_idx\"])\n            continue\n\n        if not is_anchor_page(page):\n            pending.append(page)\n            continue\n\n        mrn = norm_mrn(page[\"patient_medical_record_number\"])\n        key = make_key(\n            page[\"patient_first_name\"],\n            page[\"patient_last_name\"],\n            page[\"patient_date_of_birth\"],\n            mrn,\n        )\n        add_to_group(key, page)\n        register_key(key, page[\"patient_first_name\"], page[\"patient_last_name\"], mrn)\n\n    still_pending = []\n    for page in pending:\n        key = find_group(\n            page[\"patient_first_name\"],\n            page[\"patient_last_name\"],\n            page[\"patient_medical_record_number\"],\n            page_idx=page[\"page_idx\"],\n        )\n        if key:\n            add_to_group(key, page)\n        else:\n            still_pending.append(page)\n\n    for page in still_pending:\n        key = make_key(\n            page[\"patient_first_name\"],\n            page[\"patient_last_name\"],\n            page[\"patient_date_of_birth\"],\n            norm_mrn(page[\"patient_medical_record_number\"]),\n        )\n        if key:\n            add_to_group(key, page)\n            register_key(\n                key,\n                page[\"patient_first_name\"],\n                page[\"patient_last_name\"],\n                page[\"patient_medical_record_number\"],\n            )\n        else:\n            unknown_idx.append(page[\"page_idx\"])\n\n    still_unknown = []\n    for page_idx in unknown_idx:\n        key = sandwiched_group(page_idx)\n        if key:\n            add_to_group(key, pages[page_idx])\n        else:\n            still_unknown.append(page_idx)\n    unknown_idx = still_unknown\n\n    patients = []\n    for g in groups.values():\n        g[\"page_idx\"] = sorted(g[\"page_idx\"])\n        patients.append(g)\n    patients.sort(key=lambda g: g[\"page_idx\"][0] if g[\"page_idx\"] else 9999)\n\n    surgery_schedule_idx = sorted(surgery_schedule_idx)\n    unknown_idx = sorted(unknown_idx)\n\n    page_records = []\n    for page in pages:\n        page_records.append({\n            \"page_idx\": page[\"page_idx\"],\n            \"document_classification\": page[\"document_classification\"],\n            \"llm_result\": page[\"llm_result\"],\n            \"prompt_id\": page.get(\"prompt_id\"),\n        })\n\n    human_review = 1 if len(unknown_idx) > 0 else 0\n\n    # Item 0: run summary (json only)\n    out = [{\n        \"json\": {\n            \"surgery_schedule\": {\"page_idx\": surgery_schedule_idx},\n            \"patients\": patients,\n            \"unknown_pages\": {\"page_idx\": unknown_idx},\n            \"pages\": page_records,\n            \"page_count\": len(pages),\n            \"human_review\": human_review,\n        },\n    }]\n\n    # Items 1..N: one merged PDF per patient\n    for i, g in enumerate(patients, start=1):\n        page_indices = g[\"page_idx\"]\n        merged_bytes = merge_patient_pdf(page_indices)\n        if not merged_bytes:\n            out.append({\n                \"json\": {\n                    \"patient_index\": i,\n                    \"patient_key\": g[\"patient_key\"],\n                    \"mrn\": g[\"mrn\"],\n                    \"first_name\": g[\"first_name\"],\n                    \"last_name\": g[\"last_name\"],\n                    \"middle_initial\": g[\"middle_initial\"],\n                    \"dob\": g[\"dob\"],\n                    \"page_idx\": page_indices,\n                    \"pdf_error\": \"no_pdf_pages_merged\",\n                },\n                \"paired_item\": page_indices,\n            })\n            continue\n\n        mrn = g[\"mrn\"] or f\"patient{i}\"\n        file_name = f\"{mrn}_merged.pdf\"\n        storage_id = store_binary(\n            \"application/pdf\",\n            file_name,\n            base64.b64encode(merged_bytes).decode(\"ascii\"),\n        )\n        pdf_prop, _sample_ref = pdf_binary_meta(items[page_indices[0]]) or (\"pdf\", None)\n\n        out.append({\n            \"json\": {\n                \"patient_index\": i,\n                \"patient_key\": g[\"patient_key\"],\n                \"mrn\": g[\"mrn\"],\n                \"first_name\": g[\"first_name\"],\n                \"last_name\": g[\"last_name\"],\n                \"middle_initial\": g[\"middle_initial\"],\n                \"dob\": g[\"dob\"],\n                \"page_idx\": page_indices,\n                \"merged_page_count\": len(page_indices),\n            },\n            \"binary\": {\n                pdf_prop or \"pdf\": {\n                    \"storage_id\": storage_id,\n                    \"mime_type\": \"application/pdf\",\n                    \"file_name\": file_name,\n                },\n            },\n            \"paired_item\": page_indices,\n        })\n\n    return out\n",
+        "timeout_seconds": 30,
+        "mode": "all_items"
+      },
+      "disabled": false,
+      "on_error": "stop",
+      "notes": null
+    },
+    {
+      "id": "c671e432-65c0-4394-bf14-f692df8b3d48",
+      "name": "Document Split",
+      "type": "docrouter.document_split",
+      "position": [
+        576,
+        240
+      ],
+      "parameters": {
+        "start": 0,
+        "stop": 0,
+        "step": 1
+      },
+      "disabled": false,
+      "on_error": "stop",
+      "notes": null
+    }
+  ],
+  "connections": {
+    "5b16110c-0164-4499-9c40-7bbbdf286cec": {
+      "main": [
+        [
+          {
+            "dest_node_id": "a2a94979-fd2c-4721-915b-46e1ef1b3d14",
+            "connection_type": "docrouter.ocr",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "a2a94979-fd2c-4721-915b-46e1ef1b3d14": {
+      "main": [
+        [
+          {
+            "dest_node_id": "5a9cd57d-6b46-4b6f-9b81-7d6134590479",
+            "connection_type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "964a1ab2-78e8-4999-bae1-c3c65829cff0": {
+      "main": [
+        [
+          {
+            "dest_node_id": "c671e432-65c0-4394-bf14-f692df8b3d48",
+            "connection_type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "c671e432-65c0-4394-bf14-f692df8b3d48": {
+      "main": [
+        [
+          {
+            "dest_node_id": "5b16110c-0164-4499-9c40-7bbbdf286cec",
+            "connection_type": "main",
+            "index": 0
+          },
+          {
+            "dest_node_id": "a2a94979-fd2c-4721-915b-46e1ef1b3d14",
+            "connection_type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "America/New_York"
+  }
+}
