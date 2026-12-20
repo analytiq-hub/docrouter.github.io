@@ -18,6 +18,17 @@ permalink: /talks/
         <!-- Talks Container -->
         <div class="space-y-6" id="talks-container">
             {% include talk-card.html 
+                title="Indexing Insurance Docs for Agents"
+                speaker="Andrei Radulescu-Banu"
+                date="Dec 08, 2026"
+                event="Datos Insights Insurance AI Showcase"
+                event_url="https://datos-insights.com/events/conferences/insai26/"
+                image="/assets/images/talk-datos-insai26.jpg"
+                links="https://datos-insights.com/events/conferences/insai26/;Event Details|https://www.linkedin.com/feed/update/urn:li:activity:7534596917314379777/;LinkedIn Post"
+                abstract="A practical problem most carriers and MGAs hit when moving from AI pilots to production: every claims or underwriting workflow rebuilds its own OCR and extraction pipeline. Instead, index the insurance document store once, in place, and let every agent use it: agents retrieve the exact pages they need, with the original page attached for review. Presented at #INSAI26 in Hartford, CT."
+            %}
+
+            {% include talk-card.html 
                 title="DocRouter Flows: Visual Workflow Automation for Intelligent Document Processing"
                 speaker="Andrei Radulescu-Banu"
                 date="Jul 30, 2026"
