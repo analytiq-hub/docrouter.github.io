@@ -2,52 +2,33 @@
 layout: docs
 title: "AWS Configuration"
 permalink: /docs/aws-configuration/
-description: "Configure AWS for DocRouter on-prem: account setup, IAM user/role pattern, Terraform, S3, Textract, SES, and Bedrock."
+description: "Configure AWS for DocRouter on-prem: account setup, IAM user/role pattern, S3, Textract, SES, and Bedrock."
 ---
+
+<div class="docs-compact" markdown="1">
 
 Provision and connect AWS so DocRouter can use S3, Textract, optional SES, and optional Bedrock. Install the app first via [Docker Compose]({{ '/docs/docker-compose-install/' | relative_url }}) or [Kubernetes]({{ '/docs/kubernetes-install/' | relative_url }}). Overview: [On-Prem Installation]({{ '/docs/on-prem-installation/' | relative_url }}).
 
 Installing from [AWS Marketplace]({{ '/docs/aws-marketplace/' | relative_url }})? The CloudFormation stacks create the S3 bucket and a least-privilege IAM role for you. From this page you only need [Bedrock model access](#bedrock-model-access) and [SES setup](#ses-setup-optional).
 
-## Step 1 — Create an AWS account
+## Create an AWS account
+{: .step data-step="1"}
 
 1. Go to [https://aws.amazon.com](https://aws.amazon.com) and create an account (or use an existing organizational account).
 2. Enable MFA on the root user; do **not** use root credentials for DocRouter.
-3. Create an IAM admin user (or use AWS IAM Identity Center) for console and Terraform work.
+3. Create an IAM admin user (or use AWS IAM Identity Center) for console work.
 4. Choose a primary region. DocRouter defaults to **us-east-1** for AWS clients (S3, Textract, SES, Bedrock). Keep S3, Textract, and SES in the same region when possible.
 5. (Recommended) Enable AWS CloudTrail in the account for audit and troubleshooting.
 
-## Step 2 — Provision AWS resources
+## Provision AWS resources
+{: .step data-step="2"}
 
-You can provision infrastructure manually (console) or with the reference Terraform in the [analytiq-terraform](https://github.com/analytiq-hub/analytiq-terraform) sandbox ([applications/docrouter](https://github.com/analytiq-hub/analytiq-terraform/tree/main/applications/docrouter)), which wraps [modules/docrouter](https://github.com/analytiq-hub/analytiq-terraform/tree/main/modules/docrouter).
+Create an S3 bucket for DocRouter's documents, and an IAM user and role as described in the next step: in the AWS console, or with your own infrastructure-as-code tool. The names must follow the naming convention below, because DocRouter derives the role from the user name.
 
-### Option A — Terraform (recommended)
+## IAM roles, users, and permissions
+{: .step data-step="3"}
 
-Clone the sandbox and apply from the DocRouter application module:
-
-```bash
-git clone https://github.com/analytiq-hub/analytiq-terraform.git
-cd analytiq-terraform/applications/docrouter
-terraform init
-terraform apply -var='prefix=docrouter' -var='bucket_name=your-company-docrouter-data'
-```
-
-Capture outputs:
-
-| Output           | Use in DocRouter                      |
-| ---------------- | ------------------------------------- |
-| `app_access_key` | `AWS_ACCESS_KEY_ID`                   |
-| `app_secret_key` | `AWS_SECRET_ACCESS_KEY`               |
-| `bucket_name`    | `AWS_S3_BUCKET_NAME`                  |
-| `app_role_arn`   | Verify role exists (see naming below) |
-
-### Option B — Manual console setup
-
-Follow the IAM layout below so it matches what the application expects.
-
-## Step 3 — IAM roles, users, and permissions
-
-The reference Terraform module [modules/docrouter](https://github.com/analytiq-hub/analytiq-terraform/tree/main/modules/docrouter) in [analytiq-terraform](https://github.com/analytiq-hub/analytiq-terraform) creates a **user + role** pattern. DocRouter authenticates with the IAM **user** access keys, then **assumes an IAM role** for S3 and Textract. Bedrock is invoked with the **user** credentials directly (not the assumed role).
+DocRouter uses a **user + role** pattern. It authenticates with the IAM **user** access keys, then **assumes an IAM role** for S3 and Textract. Bedrock is invoked with the **user** credentials directly (not the assumed role).
 
 ### Naming convention (required)
 
@@ -56,16 +37,17 @@ The backend derives the role ARN from the IAM user name:
 - IAM user: `{prefix}-app-user` (e.g. `docrouter-app-user`)
 - IAM role: `{prefix}-app-role` (e.g. `docrouter-app-role`)
 
-If the user name does not follow `{prefix}-{suffix}-user`, role assumption fails and Textract/S3 will not work. Use the Terraform module or mirror its names exactly.
+If the user name does not follow `{prefix}-{suffix}-user`, role assumption fails and Textract/S3 will not work.
 
-### Resources created by Terraform
+### Resources to create
 
 | Resource   | Name pattern           | Purpose                                     |
 | ---------- | ---------------------- | ------------------------------------------- |
 | IAM user   | `{prefix}-app-user`    | Long-lived access keys in `.env` / admin UI |
 | IAM role   | `{prefix}-app-role`    | Assumed for S3 and Textract                 |
-| S3 bucket  | `bucket_name` variable | Document storage and Textract staging       |
+| S3 bucket  | Your choice            | Document storage and Textract staging       |
 | Access key | (attached to user)     | Programmatic access                         |
+{: .minimal-table}
 
 ### Permissions on the IAM role (`{prefix}-app-role`)
 
@@ -74,8 +56,9 @@ If the user name does not follow `{prefix}-{suffix}-user`, role assumption fails
 | Managed policy `AmazonTextractFullAccess`   | Amazon Textract | OCR on uploaded PDFs and images                                                     |
 | Managed policy `AmazonSESFullAccess`        | Amazon SES      | Invitation, verification, and notification email                                    |
 | Inline policy `{prefix}-app-role-s3-access` | Amazon S3       | `GetObject`, `PutObject`, `ListBucket`, `DeleteObject` on the DocRouter bucket only |
+{: .minimal-table}
 
-S3 bucket settings from Terraform:
+Recommended S3 bucket settings:
 
 - Server-side encryption: AES-256
 - Bucket policy grants the app role `s3:*` on bucket objects
@@ -86,8 +69,9 @@ S3 bucket settings from Terraform:
 | ------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------- |
 | Inline `assume-{prefix}-app-role`     | `sts:AssumeRole` on `{prefix}-app-role`                           | Allows the app to assume the role for S3/Textract         |
 | Inline `{prefix}-bedrock-user-policy` | `bedrock:InvokeModel` on foundation models and inference profiles | Bedrock auth uses user keys, not assumed-role credentials |
+{: .minimal-table}
 
-Bedrock policy (from Terraform):
+Bedrock policy on the user:
 
 ```json
 {
@@ -145,7 +129,8 @@ For least-privilege manual setup, attach equivalent permissions to the **role**:
 
 On the **user**, add `sts:AssumeRole` for the role ARN and `bedrock:InvokeModel` if you use Bedrock.
 
-## Step 4 — AWS services used by DocRouter
+## AWS services used by DocRouter
+{: .step data-step="4"}
 
 | Service             | Required?                            | Used for                                                                    |
 | ------------------- | ------------------------------------ | --------------------------------------------------------------------------- |
@@ -154,6 +139,7 @@ On the **user**, add `sts:AssumeRole` for the role ARN and `bedrock:InvokeModel`
 | **Amazon SES**      | Optional                             | Outbound email when `SES_FROM_EMAIL` is set; sender must be verified in SES |
 | **Amazon Bedrock**  | Optional                             | Claude and embedding models via `bedrock` LLM provider                      |
 | **AWS STS**         | Yes (with role pattern)              | `AssumeRole` from user to role                                              |
+{: .minimal-table}
 
 DocRouter does **not** require AWS Lambda, ECS, or EKS for on-prem installs; only the APIs above.
 
@@ -174,7 +160,8 @@ Then enable the **Bedrock** provider in DocRouter (see [LLM Configuration]({{ '/
 2. If the account is in the SES sandbox, verify recipient addresses or request production access.
 3. Set `SES_FROM_EMAIL` in `.env` to the verified sender.
 
-## Step 5 — Configure AWS in DocRouter
+## Configure AWS in DocRouter
+{: .step data-step="5"}
 
 ### Via `.env` (first boot)
 
@@ -202,11 +189,4 @@ Check backend logs after restart:
 - Success: AWS clients initialize and Textract runs on document upload
 - Failure: `AWS credentials are not correct` or `AWS role assumption failed` — usually wrong keys, missing `AssumeRole`, or user/role naming mismatch
 
-## Related Terraform sandbox
-
-The canonical IAM and S3 layout lives in the [analytiq-terraform](https://github.com/analytiq-hub/analytiq-terraform) GitHub sandbox:
-
-- [applications/docrouter/main.tf](https://github.com/analytiq-hub/analytiq-terraform/blob/main/applications/docrouter/main.tf) — application entrypoint
-- [modules/docrouter/main.tf](https://github.com/analytiq-hub/analytiq-terraform/blob/main/modules/docrouter/main.tf) — IAM user, role, policies, S3 bucket
-
-When in doubt, clone the sandbox, run `terraform apply` from `applications/docrouter`, and use the outputs in DocRouter `.env`.
+</div>

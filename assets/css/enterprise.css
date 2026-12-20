@@ -386,9 +386,9 @@
 }
 
 /* Numbered steps in docs: "### Launch the stack {: .step data-step="1"}" gets a small outline circle,
-   as in the private offers timeline. */
-.prose h3.step { display: flex; align-items: center; gap: 0.75rem; }
-.prose h3.step::before {
+   as in the private offers timeline. Works on ## too, for guides whose steps are top-level sections. */
+.prose h2.step, .prose h3.step { display: flex; align-items: center; gap: 0.75rem; }
+.prose h2.step::before, .prose h3.step::before {
   content: attr(data-step);
   flex-shrink: 0;
   width: 1.5rem;

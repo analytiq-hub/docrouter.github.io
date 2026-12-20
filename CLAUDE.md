@@ -218,7 +218,7 @@ docs pages that mix Markdown with the panels and cards above.
   white one (as in `docrouter-workflow.html`: left to right, quiet slate-50 tiles for the sources and
   destinations, top-aligned, and the tinted DocRouter band with its stages on a connecting line). Flows
   read left to right on desktop. Each diagram has its own `##` heading. Not two tinted blocks in a row.
-- **Pages in this style:** the four AWS Marketplace pages, Quick Start, How It Works (including its diagrams) and Platform. No
+- **Pages in this style:** the four AWS Marketplace pages, Quick Start, How It Works (including its diagrams), Platform, On-Prem Installation, Docker Compose Install, Kubernetes Install, and the LLM, AWS, GCP and Azure configuration guides. A guide whose steps are `##` sections can number them too (`{: .step data-step="1"}` works on `##` and `###`). No
   emoji, shadows, gradients or extra accent colors; outline icons from `_includes/icons/`.
 
 ## Products menu and pages

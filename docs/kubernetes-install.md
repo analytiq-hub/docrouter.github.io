@@ -3,7 +3,15 @@ layout: docs
 title: "Kubernetes Install"
 permalink: /docs/kubernetes-install/
 description: "Install DocRouter on Kubernetes with the Helm chart from GitHub Container Registry. Secrets, ingress, TLS, and post-install steps."
+next_steps:
+  - { title: "AWS Configuration", url: "/docs/aws-configuration/", text: "IAM, S3, Textract, SES, Bedrock" }
+  - { title: "LLM Configuration", url: "/docs/llm-configuration/", text: "Provider keys and models" }
+  - { title: "GCP Configuration", url: "/docs/gcp-configuration/", text: "Vertex AI Gemini" }
+  - { title: "Azure Configuration", url: "/docs/azure-configuration/", text: "Microsoft Foundry" }
+  - { title: "On-Prem Installation", url: "/docs/on-prem-installation/", text: "Architecture and checklist" }
 ---
+
+<div class="docs-compact" markdown="1">
 
 Install DocRouter from the Helm chart published to GitHub Container Registry (`oci://ghcr.io/analytiq-hub/doc-router`). For a single-host Docker Compose install, see [Docker Compose Install]({{ '/docs/docker-compose-install/' | relative_url }}).
 
@@ -18,7 +26,8 @@ Install DocRouter from the Helm chart published to GitHub Container Registry (`o
 
 If you cloned the [doc-router](https://github.com/analytiq-hub/doc-router) repository, prefer `./deploy/scripts/k8s-deploy.sh <overlay>` with a `.env.<overlay>` file (see [deploy/README.md](https://github.com/analytiq-hub/doc-router/blob/main/deploy/README.md)). That script creates the namespace and secret, runs the same Helm upgrade, and restarts pods after secret changes. The steps below are the equivalent manual install.
 
-## 1. Create secrets (before Helm)
+## Create secrets (before Helm)
+{: .step data-step="1"}
 
 Credentials live in a Kubernetes Secret named `doc-router-secrets`, not in Helm values. Create or update it **before** `helm upgrade --install` — a pre-install migration Job reads only this Secret. Minimum keys: `NEXTAUTH_SECRET`, `MONGODB_URI`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_S3_BUCKET_NAME`. Add LLM keys (`OPENAI_API_KEY`, etc.) in the Secret or configure them later in the UI ([LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }})).
 
@@ -37,7 +46,8 @@ kubectl create secret generic doc-router-secrets \
   --dry-run=client -o yaml | kubectl apply -f -
 ```
 
-## 2. Install the chart
+## Install the chart
+{: .step data-step="2"}
 
 Replace `app.example.com` with your hostname (DNS must point at the ingress LoadBalancer). Pin `--version` to the chart version in [Chart.yaml](https://github.com/analytiq-hub/doc-router/blob/main/deploy/charts/doc-router/Chart.yaml) (currently `0.3.7`). With empty image tags, the chart pulls `ghcr.io/analytiq-hub/doc-router-frontend` and `doc-router-backend` at the chart `appVersion` (e.g. `v27.0.1`).
 
@@ -65,8 +75,6 @@ More detail: [Deploying Doc Router on Kubernetes]({{ site.baseurl }}{% post_url 
 
 ## Next steps
 
-- [AWS Configuration]({{ '/docs/aws-configuration/' | relative_url }}) — IAM, S3, Textract, SES, Bedrock
-- [LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }}) — provider keys and models
-- [GCP Configuration]({{ '/docs/gcp-configuration/' | relative_url }}) — Vertex AI Gemini
-- [Azure Configuration]({{ '/docs/azure-configuration/' | relative_url }}) — Microsoft Foundry
-- [On-Prem Installation]({{ '/docs/on-prem-installation/' | relative_url }}) — architecture and checklist
+{% include link-rows.html items=page.next_steps %}
+
+</div>

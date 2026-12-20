@@ -5,6 +5,8 @@ permalink: /docs/llm-configuration/
 description: "Configure DocRouter LLM providers via LiteLLM. API keys for OpenAI, Anthropic, Gemini, Bedrock, Vertex AI, Azure, and recommended models for document extraction."
 ---
 
+<div class="docs-compact" markdown="1">
+
 DocRouter routes all LLM calls through [LiteLLM](https://github.com/BerriAI/litellm). Providers are defined in code (`packages/python/analytiq_data/llm/providers.py`), seeded into MongoDB on startup, and configured per deployment. See the [Platform]({{ '/docs/platform/' | relative_url }}) page for a summary of supported clouds and providers.
 
 After install ([Docker Compose]({{ '/docs/docker-compose-install/' | relative_url }}) or [Kubernetes]({{ '/docs/kubernetes-install/' | relative_url }})), add provider keys here. Cloud-specific setup: [AWS]({{ '/docs/aws-configuration/' | relative_url }}), [GCP]({{ '/docs/gcp-configuration/' | relative_url }}), [Azure]({{ '/docs/azure-configuration/' | relative_url }}).
@@ -24,6 +26,7 @@ After install ([Docker Compose]({{ '/docs/docker-compose-install/' | relative_ur
 | Microsoft Foundry      | Service principal        | `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_API_BASE` | No              |
 | AWS Bedrock            | AWS user keys            | (same as AWS)                                                                 | No              |
 | Google Vertex AI       | GCP service account JSON | GCP setup UI                                                                  | No              |
+{: .minimal-table}
 
 ## How to add API keys
 
@@ -64,6 +67,7 @@ For speed and cost on production document workflows:
 | Document processing      | `gemini/gemini-3-flash-preview` | Vertex AI or Gemini API  |
 | Document Agent           | `claude-opus-4-6`               | AWS Bedrock or Anthropic |
 | Chat With Knowledge Base | openai-5.2                      | OpenAI                   |
+{: .minimal-table}
 
 See [knowledge_base/prompts.md](https://github.com/analytiq-hub/doc-router/blob/main/knowledge_base/prompts.md) in the doc-router repository for model-selection guidance used by built-in agents.
 
@@ -75,3 +79,6 @@ See [knowledge_base/prompts.md](https://github.com/analytiq-hub/doc-router/blob/
 | AWS (for Bedrock)     | `cloud_config` `type: "aws"`      | Account → Development → AWS setup   |
 | GCP (for Vertex AI)   | `cloud_config` `type: "gcp"`      | Account → Development → GCP setup   |
 | Azure Foundry SP      | `cloud_config` `type: "azure"`    | Account → Development → Azure setup |
+{: .minimal-table}
+
+</div>
