@@ -1,6 +1,9 @@
-# DocRouter products on AWS Marketplace. Used by _includes/aws-marketplace-card.html and
+# DocRouter products in AWS Marketplace. Used by _includes/aws-marketplace-card.html and
 # _includes/aws-marketplace-chip.html (rules: CLAUDE.md, "AWS Marketplace card and chip").
 # badges: the labels the listing shows under its title; keep them in step with the live listing.
+# seller_url: DocRouter.AI's seller profile, which lists both products (the "Available in AWS Marketplace"
+# logo links there when a page is about both products).
+seller_url: "https://aws.amazon.com/marketplace/seller-profile?id=seller-mnej257i7t7lo"
 ce:
   name: "DocRouter Community Edition"
   short_name: "Community Edition"

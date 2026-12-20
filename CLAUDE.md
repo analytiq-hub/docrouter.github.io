@@ -158,13 +158,28 @@ change a URL or a badge there, once.
 
 | Include | Looks like | Use for |
 |---|---|---|
-| `aws-marketplace-card.html product="ce"` (or `"delta"`) | The listing header redrawn in the site's style: square logo tile, name, "Sold by DocRouter.AI", the listing's badges, "View on AWS Marketplace" | Top of the AWS Marketplace overview (two side by side in a `grid sm:grid-cols-2 gap-4`) and of each install guide |
+| `aws-marketplace-card.html product="ce"` (or `"delta"`) | The listing header redrawn in the site's style: square logo tile, name, "Sold by DocRouter.AI", the listing's badges, "View in AWS Marketplace" | Top of the AWS Marketplace overview (two side by side in a `grid sm:grid-cols-2 gap-4`) and of each install guide |
 | `aws-marketplace-chip.html product="ce"` | A pill: product mark, short name, a mini "Deployed on AWS" badge, external icon | Inside sentences and small spaces: notes, pricing header, Support |
 
 - The badges copy AWS's listing labels and colors ("Deployed on AWS" `#ce567c`, "Free Trial" `#2ea597`,
   2px border, 6px corners, 12px text). Keep them in step with what the live listing shows.
-- Don't recreate AWS's own logos or the orange purchase button. If the official "Available in AWS
-  Marketplace" badge is added (from AWS Partner Central, under AWS's trademark license), use it unaltered.
+- Don't recreate AWS's own logos or the orange purchase button.
+- The official "Available in AWS Marketplace" logo is `aws-marketplace-logo.html` (dark by default,
+  `variant="white"` on dark backgrounds; the unaltered SVGs are in `assets/images/aws-marketplace/badge/`).
+  AWS's rules: at most **one AWS logo per page**, smaller and less prominent than the DocRouter logo (32px
+  tall or less), never recolored, cropped or redrawn. It appears in three places: the header of
+  `/products/aws-marketplace/`, the AWS Marketplace tile on the home page, and the product card of each
+  install guide (`aws-marketplace-card.html ... logo=true`). On the product page it sits between the
+  subtitle and the buttons and links to the seller profile (`seller_url` in `_data/aws_marketplace.yml`,
+  which lists both products); on the home page the tile links to the seller profile too; in the guides it links to that guide's listing. Don't add it where the page already has one,
+  to the footer, or to pages that show both cards.
+- AWS's wording: software is "in AWS Marketplace" (not "on", not "the AWS Marketplace") and runs "on AWS".
+  Give an AWS service its full name on first use on a page, then the short name: Amazon Elastic Compute
+  Cloud (Amazon EC2), Amazon Simple Storage Service (Amazon S3), Amazon Relational Database Service
+  (Amazon RDS), Amazon Virtual Private Cloud (Amazon VPC), AWS Identity and Access Management (IAM), AWS
+  Key Management Service (AWS KMS), Amazon Simple Email Service (Amazon SES), AWS CloudFormation. On AWS
+  Marketplace pages, don't name other cloud providers; say "other LLM providers" and link to LLM
+  Configuration.
 - The chip doesn't sit well among other pill-style buttons (e.g. the home page's link pills); use a plain
   link there.
 

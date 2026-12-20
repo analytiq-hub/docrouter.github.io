@@ -7,7 +7,7 @@ editions:
   - title: "Community Edition:"
     text: "open source ([Apache 2.0](https://github.com/analytiq-hub/doc-router)). The app and its data in one deployment, with MongoDB. It is the edition behind DocRouter SaaS, and the one the [API and SDK docs](/docs/rest-api/) describe."
   - title: "Delta:"
-    text: "proprietary. PostgreSQL, documents in Amazon S3, cases, row-level security between teams, and single sign-on through your identity provider (OpenID Connect). Its API is similar to Community Edition's, with some differences."
+    text: "proprietary. PostgreSQL, documents in Amazon Simple Storage Service (Amazon S3), cases, row-level security between teams, and single sign-on through your identity provider (OpenID Connect). Its API is similar to Community Edition's, with some differences."
 products:
   - name: "DocRouter SaaS"
     url: "/products/saas/"
@@ -22,11 +22,11 @@ products:
       - label: "Best for"
         text: "The fastest start, with no infrastructure to run"
     cta: "SaaS plans"
-  - name: "DocRouter on AWS Marketplace"
+  - name: "DocRouter in AWS Marketplace"
     url: "/products/aws-marketplace/"
     editions: ["Community Edition", "Delta"]
     icon: cube
-    summary: "Community Edition or Delta, launched in your AWS account with CloudFormation."
+    summary: "Community Edition or Delta, launched in your AWS account with AWS CloudFormation."
     rows:
       - label: "Runs"
         text: "In your AWS account and Region"

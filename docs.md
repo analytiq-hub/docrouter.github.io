@@ -64,7 +64,7 @@ permalink: /docs/
         <section class="bg-white rounded-lg shadow-lg p-6 md:p-8 mb-8">
             <h2 class="text-2xl font-semibold text-gray-900 mb-4">AWS Marketplace</h2>
             <ul class="space-y-3 text-gray-600">
-                <li><a href="{{ '/docs/aws-marketplace/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Overview</a> — The two DocRouter products on AWS Marketplace, compared</li>
+                <li><a href="{{ '/docs/aws-marketplace/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Overview</a> — The two DocRouter products in AWS Marketplace, compared</li>
                 <li><a href="{{ '/docs/aws-marketplace-community-edition/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Community Edition</a> — CloudFormation, one instance holds the data</li>
                 <li><a href="{{ '/docs/aws-marketplace-delta/' | relative_url }}" class="text-blue-600 hover:text-blue-800">DocRouter Delta</a> — CloudFormation with Aurora, RDS or your PostgreSQL</li>
                 <li><a href="{{ '/docs/aws-marketplace-private-offers/' | relative_url }}" class="text-blue-600 hover:text-blue-800">Private Offers</a> — Custom terms for your AWS account</li>

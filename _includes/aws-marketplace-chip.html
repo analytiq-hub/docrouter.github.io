@@ -5,11 +5,11 @@
 
   Usage:
     Install from {% include aws-marketplace-chip.html product="ce" %} or
-    {% include aws-marketplace-chip.html product="delta" %} on AWS Marketplace.
+    {% include aws-marketplace-chip.html product="delta" %} in AWS Marketplace.
 
   Params: product ("ce" or "delta"); name ("full" for the full product name; default short_name);
           badge=false to drop the mini badge.
 {%- endcomment -%}
 {%- assign mp = site.data.aws_marketplace[include.product] -%}
 {%- if include.name == "full" -%}{%- assign chip_name = mp.name -%}{%- else -%}{%- assign chip_name = mp.short_name -%}{%- endif -%}
-<a href="{{ mp.url }}" target="_blank" rel="noopener noreferrer" title="{{ mp.name }} on AWS Marketplace" class="not-prose inline-flex items-center gap-1.5 align-middle rounded-full border border-slate-200 bg-white pl-1 pr-2 py-0.5 no-underline whitespace-nowrap transition-colors hover:border-slate-300"><img src="{{ mp.mark | relative_url }}" alt="" class="w-5 h-5 m-0 shrink-0"><span class="text-xs font-medium text-[#1a2b4c]">{{ chip_name }}</span>{%- unless include.badge == false -%}{% include aws-marketplace-badges.html badges=mp.badges size="sm" limit=1 %}{%- endunless -%}{% include icons/external.svg class="w-3 h-3 shrink-0 text-slate-400" %}</a>
+<a href="{{ mp.url }}" target="_blank" rel="noopener noreferrer" title="{{ mp.name }} in AWS Marketplace" class="not-prose inline-flex items-center gap-1.5 align-middle rounded-full border border-slate-200 bg-white pl-1 pr-2 py-0.5 no-underline whitespace-nowrap transition-colors hover:border-slate-300"><img src="{{ mp.mark | relative_url }}" alt="" class="w-5 h-5 m-0 shrink-0"><span class="text-xs font-medium text-[#1a2b4c]">{{ chip_name }}</span>{%- unless include.badge == false -%}{% include aws-marketplace-badges.html badges=mp.badges size="sm" limit=1 %}{%- endunless -%}{% include icons/external.svg class="w-3 h-3 shrink-0 text-slate-400" %}</a>

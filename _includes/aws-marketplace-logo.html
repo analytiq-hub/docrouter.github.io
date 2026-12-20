@@ -1,0 +1,20 @@
+{%- comment -%}
+  The official "Available in AWS Marketplace" logo, unaltered (AWS Marketing Toolkit files in
+  assets/images/aws-marketplace/badge/). AWS rules: at most one AWS logo per page, smaller and less
+  prominent than the DocRouter logo, never recolored, cropped or redrawn. CLAUDE.md, "AWS Marketplace card and chip".
+
+  Usage:
+    {% include aws-marketplace-logo.html %}                       dark logo, 28px tall
+    {% include aws-marketplace-logo.html variant="white" %}       white logo, for dark backgrounds
+    {% include aws-marketplace-logo.html class="h-6 w-auto" %}    another height (keep it at 32px or less)
+    {% include aws-marketplace-logo.html url=site.data.aws_marketplace.seller_url %}
+                                                                  a link (new tab), e.g. to the seller profile.
+                                                                  Not inside another link (the cards are links).
+{%- endcomment -%}
+{%- if include.variant == "white" -%}{%- assign mp_logo = "AvailableInMarketplace_White_RGB.svg" -%}{%- else -%}{%- assign mp_logo = "AvailableInMarketplace_Gray850_RGB.svg" -%}{%- endif -%}
+{%- capture mp_img -%}<img src="{{ '/assets/images/aws-marketplace/badge/' | append: mp_logo | relative_url }}" alt="Available in AWS Marketplace" class="{{ include.class | default: 'h-7 w-auto' }} m-0" width="1200" height="340">{%- endcapture -%}
+{%- if include.url -%}
+<a href="{{ include.url }}" target="_blank" rel="noopener noreferrer" title="DocRouter.AI in AWS Marketplace (opens in a new tab)" class="inline-block no-underline transition-opacity hover:opacity-75">{{ mp_img }}</a>
+{%- else -%}
+{{ mp_img }}
+{%- endif -%}

@@ -5,7 +5,7 @@
   url: "/products/saas/"
   description: "Hosted by us. Start in minutes"
 - key: aws-marketplace
-  name: "DocRouter on AWS Marketplace"
+  name: "DocRouter in AWS Marketplace"
   url: "/products/aws-marketplace/"
   description: "Runs in your AWS account, billed by AWS"
 - key: on-prem

@@ -1,18 +1,18 @@
 ---
 layout: docs
-title: "DocRouter Community Edition on AWS Marketplace"
+title: "DocRouter Community Edition in AWS Marketplace"
 permalink: /docs/aws-marketplace-community-edition/
 description: "Install DocRouter Community Edition from AWS Marketplace with a CloudFormation stack that creates its VPC, S3 bucket and IAM role. First sign-in, backups, upgrades and uninstall."
 creates:
   - icon: globe
     title: "Network:"
-    text: "a VPC with a public subnet, or the VPC and subnet you give."
+    text: "an Amazon Virtual Private Cloud (Amazon VPC) with a public subnet, or the VPC and subnet you give."
   - icon: archive
-    title: "Amazon S3 bucket"
+    title: "Amazon Simple Storage Service (Amazon S3) bucket"
     text: "for Textract's input: encrypted, public access blocked, staged files deleted after a day."
   - icon: shield
-    title: "IAM role"
-    text: "with only the permissions DocRouter uses: Amazon Textract, the bucket, Amazon Bedrock, and Amazon SES and your KMS key when you choose them. No access keys are stored."
+    title: "AWS Identity and Access Management (IAM) role"
+    text: "with only the permissions DocRouter uses: Amazon Textract, the bucket, Amazon Bedrock, and Amazon Simple Email Service (Amazon SES) and your AWS Key Management Service (AWS KMS) key when you choose them. No access keys are stored."
   - icon: lock
     title: "Security group:"
     text: "HTTPS (443, with 80 redirecting to it) for your users and SSH (22) for your administrators, each from the network you give."
@@ -31,12 +31,12 @@ ranges:
 <div class="docs-compact" markdown="1">
 
 <div class="not-prose max-w-md mb-6">
-  {% include aws-marketplace-card.html product="ce" %}
+  {% include aws-marketplace-card.html product="ce" logo=true %}
 </div>
 
-DocRouter Community Edition is the open-source DocRouter ([Apache 2.0](https://github.com/analytiq-hub/doc-router)) packaged as an AMI on [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-atvmg2emhy25w). One EC2 instance in your AWS account runs everything: the web app, the API, the background workers and the database. The database and documents are kept on the instance's encrypted disk.
+DocRouter Community Edition is the open-source DocRouter ([Apache 2.0](https://github.com/analytiq-hub/doc-router)) packaged as an Amazon Machine Image (AMI) in [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-atvmg2emhy25w). One Amazon Elastic Compute Cloud (Amazon EC2) instance in your AWS account runs everything: the web app, the API, the background workers and the database. The database and documents are kept on the instance's encrypted disk.
 
-Upload documents through the web app or the API. DocRouter reads them with OCR (Amazon Textract) and large language models, routes them by [tag]({{ '/docs/tags/' | relative_url }}), and extracts the data you define with your own [prompts]({{ '/docs/prompts/' | relative_url }}) and [schemas]({{ '/docs/schemas/' | relative_url }}). Reviewers check and correct the results in the browser before they go to your systems. Use LLMs on Amazon Bedrock, or other providers (for example OpenAI, Anthropic, Google Gemini, Mistral) with your own API keys.
+Upload documents through the web app or the API. DocRouter reads them with OCR (Amazon Textract) and large language models, routes them by [tag]({{ '/docs/tags/' | relative_url }}), and extracts the data you define with your own [prompts]({{ '/docs/prompts/' | relative_url }}) and [schemas]({{ '/docs/schemas/' | relative_url }}). Reviewers check and correct the results in the browser before they go to your systems. Use LLMs on Amazon Bedrock, or other LLM providers with your own API keys ([LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }})).
 
 <p class="not-prose text-sm text-slate-600">Both products, Regions and pricing: <a href="{{ '/docs/aws-marketplace/' | relative_url }}" class="font-medium text-blue-600 hover:text-blue-800 no-underline">AWS Marketplace overview →</a></p>
 
@@ -50,7 +50,7 @@ Upload documents through the web app or the API. DocRouter reads them with OCR (
 
 <img src="{{ '/assets/images/aws-marketplace/community-edition/architecture.png' | relative_url }}" alt="DocRouter Community Edition on AWS: the CloudFormation stack creates the VPC, security group, IAM role, S3 bucket and the EC2 instance, which calls Amazon S3, Textract, Bedrock and optionally SES and KMS" class="w-full rounded-lg shadow-md ring-1 ring-gray-200 my-6" />
 
-DocRouter Community Edition is installed with a CloudFormation stack. It creates, in the Region you choose:
+DocRouter Community Edition is installed with an AWS CloudFormation stack. It creates, in the Region you choose:
 
 {% include icon-list-panel.html items=page.creates %}
 

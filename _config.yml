@@ -89,7 +89,7 @@ header_pages:
       - title: "DocRouter SaaS"
         url: "/products/saas"
         description: "Hosted by us. Start in minutes"
-      - title: "DocRouter on AWS Marketplace"
+      - title: "DocRouter in AWS Marketplace"
         url: "/products/aws-marketplace"
         description: "Runs in your AWS account, billed by AWS"
       - title: "DocRouter On-Premises"

@@ -22,7 +22,7 @@ pricing:
 
 <div class="docs-compact" markdown="1">
 
-DocRouter is on AWS Marketplace as two products. Both run in your own AWS account and Region: your documents and extracted data stay in your environment, and the software fee appears on your AWS bill.
+DocRouter is available in AWS Marketplace as two products. Both run on Amazon Elastic Compute Cloud (Amazon EC2) in your own AWS account and Region: your documents and extracted data stay in your environment, and the software fee appears on your AWS bill.
 
 <div class="not-prose grid sm:grid-cols-2 gap-4 my-6">
   {% include aws-marketplace-card.html product="ce" %}
@@ -46,8 +46,8 @@ DocRouter is on AWS Marketplace as two products. Both run in your own AWS accoun
   </div>
   <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
     <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">Delivery</span>
-    <span class="text-slate-600">CloudFormation: a VPC (or yours), an S3 bucket, an IAM role and the instance</span>
-    <span class="text-slate-600">CloudFormation: the same, plus a new database or a connection to yours</span>
+    <span class="text-slate-600">AWS CloudFormation: an Amazon Virtual Private Cloud (Amazon VPC) or yours, an Amazon Simple Storage Service (Amazon S3) bucket, an AWS Identity and Access Management (IAM) role and the instance</span>
+    <span class="text-slate-600">AWS CloudFormation: the same, plus a new database or a connection to yours</span>
   </div>
   <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
     <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">Where data lives</span>
@@ -57,12 +57,12 @@ DocRouter is on AWS Marketplace as two products. Both run in your own AWS accoun
   <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
     <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">Database</span>
     <span class="text-slate-600">MongoDB on the instance</span>
-    <span class="text-slate-600">PostgreSQL 18 in Aurora Serverless v2 or RDS, or your existing Aurora or RDS PostgreSQL</span>
+    <span class="text-slate-600">PostgreSQL 18 in Amazon Aurora Serverless v2 or Amazon Relational Database Service (Amazon RDS), or your existing Aurora or Amazon RDS for PostgreSQL</span>
   </div>
   <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
     <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">OCR and LLMs</span>
     <span class="text-slate-600">Amazon Textract and Amazon Bedrock through the instance's IAM role; other LLM providers with your own API keys</span>
-    <span class="text-slate-600">Amazon Textract and Amazon Bedrock through the instance's IAM role; OpenAI, Anthropic, Google Gemini, Mistral, Azure and others with your own API keys</span>
+    <span class="text-slate-600">Amazon Textract and Amazon Bedrock through the instance's IAM role; other LLM providers with your own API keys</span>
   </div>
   <div class="grid grid-cols-2 sm:grid-cols-[9rem_1fr_1fr] gap-x-6 gap-y-1 py-3">
     <span class="col-span-2 sm:col-span-1 font-medium text-[#1a2b4c]">Upgrades</span>

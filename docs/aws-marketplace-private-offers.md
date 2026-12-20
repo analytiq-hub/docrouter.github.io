@@ -1,6 +1,6 @@
 ---
 layout: docs
-title: "Private Offers on AWS Marketplace"
+title: "Private Offers in AWS Marketplace"
 permalink: /docs/aws-marketplace-private-offers/
 description: "Buy DocRouter Community Edition or DocRouter Delta through an AWS Marketplace private offer: custom price, contract length, payment schedule or EULA for your AWS account, billed on your AWS invoice."
 why_buy:
@@ -118,7 +118,7 @@ things_to_know:
       <div class="relative flex-shrink-0 w-6 h-6 rounded-full border border-blue-500 bg-white text-blue-600 flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div>
       <div>
         <h3 class="text-base font-semibold text-[#1a2b4c] leading-6 m-0 mb-1">You install DocRouter</h3>
-        <p class="text-sm text-slate-600 m-0">Follow the install guide for <a href="{{ '/docs/aws-marketplace-community-edition/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">Community Edition</a> or <a href="{{ '/docs/aws-marketplace-delta/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">Delta</a>, both with CloudFormation. If DocRouter is already running in that account, accepting the offer changes its price; you don't need to launch a new instance.</p>
+        <p class="text-sm text-slate-600 m-0">Follow the install guide for <a href="{{ '/docs/aws-marketplace-community-edition/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">Community Edition</a> or <a href="{{ '/docs/aws-marketplace-delta/' | relative_url }}" class="text-blue-600 hover:text-blue-800 no-underline font-medium">Delta</a>, both with AWS CloudFormation. If DocRouter is already running in that account, accepting the offer changes its price; you don't need to launch a new instance.</p>
       </div>
     </li>
   </ol>
@@ -144,7 +144,7 @@ things_to_know:
 
 {% include icon-list-panel.html items=page.pricing_models icon="none" panel_class="rounded-xl border border-blue-100 bg-[#f0f7ff]" %}
 
-<p class="not-prose -mt-3 mb-6 text-xs text-slate-500">AWS resources (EC2, and for Delta the database) are billed by AWS as usual.</p>
+<p class="not-prose -mt-3 mb-6 text-xs text-slate-500">AWS resources (Amazon Elastic Compute Cloud (Amazon EC2) instances, and for Delta the database) are billed by AWS as usual.</p>
 
 ## Things to know
 

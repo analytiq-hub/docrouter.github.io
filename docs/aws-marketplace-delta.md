@@ -1,12 +1,12 @@
 ---
 layout: docs
-title: "DocRouter Delta on AWS Marketplace"
+title: "DocRouter Delta in AWS Marketplace"
 permalink: /docs/aws-marketplace-delta/
 description: "Install DocRouter Delta from AWS Marketplace with CloudFormation: Aurora Serverless v2, RDS for PostgreSQL or your own database, S3, Secrets Manager and a least-privilege IAM role. Upgrades, database operations and uninstall."
 creates:
   - icon: globe
     title: "Network:"
-    text: "a VPC with a public subnet for the instance and two private subnets for the database, or the VPC and subnets you give."
+    text: "an Amazon Virtual Private Cloud (Amazon VPC) with a public subnet for the instance and two private subnets for the database, or the VPC and subnets you give."
   - icon: database
     title: "PostgreSQL 18 database"
     text: "with pgvector: Aurora Serverless v2 or RDS for PostgreSQL, encrypted, with automated backups, deletion protection and a final snapshot on delete. Or your existing Aurora or RDS PostgreSQL (16 or later, pgvector 0.8 or later): the stack creates DocRouter Delta's own database and two roles in it, and adds one rule to its security group."
@@ -18,7 +18,7 @@ creates:
     text: "for the application and the database roles. No passwords are stored on the instance."
   - icon: shield
     title: "IAM role"
-    text: "with only the permissions DocRouter Delta uses: the bucket, its secrets, Amazon Textract, Amazon Bedrock, and your KMS key when you choose one. No AWS access keys."
+    text: "with only the permissions DocRouter Delta uses: the bucket, its secrets, Amazon Textract, Amazon Bedrock, and your AWS Key Management Service (AWS KMS) key when you choose one. No AWS access keys."
   - icon: lock
     title: "Security group:"
     text: "HTTPS (443, with 80 redirecting to it) for your users and SSH (22) for your administrators, each from the network you give."
@@ -37,14 +37,14 @@ ranges:
 <div class="docs-compact" markdown="1">
 
 <div class="not-prose max-w-md mb-6">
-  {% include aws-marketplace-card.html product="delta" %}
+  {% include aws-marketplace-card.html product="delta" logo=true %}
 </div>
 
-DocRouter Delta is the enterprise DocRouter on [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-ztcfsggkl64mc). A CloudFormation stack deploys it in your AWS account with a PostgreSQL database in Amazon Aurora or Amazon RDS (or your existing one), an Amazon S3 bucket for documents, secrets in AWS Secrets Manager and a least-privilege IAM role.
+DocRouter Delta is the enterprise DocRouter in [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-ztcfsggkl64mc). An AWS CloudFormation stack deploys it in your AWS account with a PostgreSQL database in Amazon Aurora or Amazon Relational Database Service (Amazon RDS) (or your existing one), an Amazon Simple Storage Service (Amazon S3) bucket for documents, secrets in AWS Secrets Manager and a least-privilege AWS Identity and Access Management (IAM) role.
 
 Documents arrive through the web app, the REST API or connectors such as an Amazon S3 bucket. DocRouter Delta reads them with Amazon Textract, tags and routes them with rules, and extracts the data you define with versioned prompts and JSON schemas. Reviewers check and correct the extracted fields next to the document. Cases group a matter's documents; knowledge bases (pgvector) let users search and chat across collections; flows chain processing steps; webhooks send results to your systems. Teams are isolated by PostgreSQL row-level security, and users sign in with passwords or your identity provider (OpenID Connect).
 
-**LLMs:** models on Amazon Bedrock (Anthropic Claude, OpenAI and others) through the instance's IAM role, with no AWS access keys; or OpenAI, Anthropic, Google Gemini, Mistral, Azure and other providers with your own API keys. With Amazon Bedrock, documents stay within AWS. An LLM provider outside AWS receives the text it is asked to process and bills you directly.
+**LLMs:** models on Amazon Bedrock (Anthropic Claude, OpenAI and others) through the instance's IAM role, with no AWS access keys; or other LLM providers with your own API keys ([LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }})). With Amazon Bedrock, documents stay within AWS. An LLM provider outside AWS receives the text it is asked to process and bills you directly.
 
 <p class="not-prose text-sm text-slate-600">Both products, Regions and pricing: <a href="{{ '/docs/aws-marketplace/' | relative_url }}" class="font-medium text-blue-600 hover:text-blue-800 no-underline">AWS Marketplace overview →</a></p>
 
