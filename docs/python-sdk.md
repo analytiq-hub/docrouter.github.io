@@ -34,7 +34,7 @@ modules:
 
 {% include edition-note.html %}
 
-The DocRouter Python SDK gives your Python code access to documents, OCR, LLM extraction, schemas, prompts, tags and cases, so you can automate document workflows and pull structured data into your applications. This page describes version 0.2.0, which renamed organizations to teams: every call takes a `team_id` (see [Migrating from organizations](/docs/rest-api/#migrating-from-organizations)).
+The DocRouter Python SDK gives your Python code access to documents, OCR, LLM extraction, schemas, prompts, tags and cases, so you can automate document workflows and pull structured data into your applications. This page describes version 0.2.0, which renamed organizations to teams: every call takes a `team_id`.
 
 {% include link-rows.html items=page.links %}
 

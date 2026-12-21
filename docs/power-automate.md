@@ -14,7 +14,7 @@ related:
 
 **Microsoft Power Automate** (cloud flows) connects to DocRouter through the **DocRouter Organization** custom connector—an independent-publisher connector that wraps the team-scoped [REST API]({{ '/docs/rest-api/' | relative_url }}) (`/v0/teams/{team_id}/...`), like the [n8n nodes]({{ '/docs/n8n/' | relative_url }}).
 
-**Compatibility:** the published connector still calls the organization API (`/v0/orgs/...`), which DocRouter Community Edition replaced with the team API (see [Migrating from organizations](/docs/rest-api/#migrating-from-organizations)); the knowledge base API changed as well. The connector is being updated for both. Until then it keeps its current name (**DocRouter Organization**) and doesn't work with a DocRouter release that uses teams.
+**Compatibility:** the published connector still calls the organization API (`/v0/orgs/...`), which DocRouter Community Edition replaced with the team API; the knowledge base API changed as well. The connector is being updated for both. Until then it keeps its current name (**DocRouter Organization**) and doesn't work with a DocRouter release that uses teams.
 
 ## Open-source connector
 

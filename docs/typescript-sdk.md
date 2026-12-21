@@ -36,7 +36,7 @@ modules:
 
 {% include edition-note.html %}
 
-The DocRouter TypeScript SDK gives type-safe access to the DocRouter API, from Node.js or the browser: documents, OCR, LLM extraction, schemas, prompts, tags, forms, cases, knowledge bases and team management. This page describes version 3.0.0, which renamed organizations to teams (see [Migrating from organizations](/docs/rest-api/#migrating-from-organizations)).
+The DocRouter TypeScript SDK gives type-safe access to the DocRouter API, from Node.js or the browser: documents, OCR, LLM extraction, schemas, prompts, tags, forms, cases, knowledge bases and team management. This page describes version 3.0.0, which renamed organizations to teams.
 
 {% include link-rows.html items=page.links %}
 

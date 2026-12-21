@@ -25,7 +25,7 @@ If you use **Microsoft Power Automate** instead, see the [Power Automate integra
 - **Install:** In n8n: **Settings → Community Nodes → Install**, enter `n8n-nodes-docrouter`. Or: `npm install n8n-nodes-docrouter` and restart n8n.
 - **Credentials:** Create a team token in DocRouter (**Settings → Team → API tokens**; see [REST API](/docs/rest-api/#authentication)), then add a **DocRouter Organization API** credential in n8n.
 
-**Compatibility:** the nodes still call the organization API (`/v0/orgs/...`), which DocRouter Community Edition replaced with the team API (`/v0/teams/...`, see [Migrating from organizations](/docs/rest-api/#migrating-from-organizations)); the knowledge base API changed as well. The nodes are being updated for both. Until then, their names ("DocRouter Organization") stay as they are, and they don't work with a DocRouter release that uses teams.
+**Compatibility:** the nodes still call the organization API (`/v0/orgs/...`), which DocRouter Community Edition replaced with the team API (`/v0/teams/...`); the knowledge base API changed as well. The nodes are being updated for both. Until then, their names ("DocRouter Organization") stay as they are, and they don't work with a DocRouter release that uses teams.
 
 For install steps, examples (e.g. Gmail → DocRouter, webhook triggers), and usage, see [How We Built the DocRouter n8n Nodes With Cursor]({{ site.baseurl }}{% post_url 2026-01-31-how-we-built-docrouter-n8n-nodes-with-cursor %}).
 

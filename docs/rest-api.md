@@ -4,8 +4,9 @@ title: "DocRouter REST API Reference"
 permalink: /docs/rest-api/
 description: "Access all DocRouter features via REST API. Upload documents, manage schemas and prompts, retrieve extracted data, and build custom integrations programmatically."
 reference:
-  - { title: "Interactive API docs", url: "https://app.docrouter.ai/fastapi/docs#/", text: "Swagger UI: try every endpoint" }
-  - { title: "OpenAPI schema", url: "https://app.docrouter.ai/fastapi/openapi.json", text: "The OpenAPI 3.0 specification, for code generation" }
+  - { title: "Swagger UI", url: "https://app.docrouter.ai/fastapi/docs#/", text: "Interactive: try every endpoint and copy working commands" }
+  - { title: "ReDoc", url: "https://app.docrouter.ai/fastapi/redoc", text: "Read-only reference, easier to browse" }
+  - { title: "OpenAPI schema", url: "https://app.docrouter.ai/fastapi/openapi.json", text: "The OpenAPI specification, for code generation and tools such as Postman" }
 resources:
   - { title: "Python SDK", url: "/docs/python-sdk/", text: "Official Python client library" }
   - { title: "TypeScript SDK", url: "/docs/typescript-sdk/", text: "Official TypeScript client library" }
@@ -14,23 +15,33 @@ resources:
 
 <div class="docs-compact" markdown="1">
 
-{% include edition-note.html %}
-
 Everything in the DocRouter app is available through the REST API: build custom integrations, automate workflows, and use every feature from code.
+
+## API reference
+
+### Community Edition
+
+The reference for DocRouter Community Edition at app.docrouter.ai:
 
 {% include link-rows.html items=page.reference %}
 
+On your own Community Edition installation, the same pages are under its API URL: `https://<your-host>/fastapi/docs`, `/fastapi/redoc` and `/fastapi/openapi.json`.
+
+### DocRouter Delta
+
+DocRouter Delta serves its reference on your deployment: `https://<your-host>/api/docs` (Swagger UI), `/api/redoc` (ReDoc) and `/api/openapi.json` (OpenAPI schema). The links are also on **Settings → Team → API tokens** in the app.
+
 ## Authentication
 
-The API uses bearer tokens. Most integrations use a **team token**:
+Authentication works the same way in Community Edition and DocRouter Delta: the API uses bearer tokens, and most integrations use a **team token**.
 
 | Token | Scope | Who creates it, and where |
 |---|---|---|
 | Team token | APIs under `/v0/teams/{team_id}`, for one team | Any member: **Settings → Team → API tokens** |
-| Account token | APIs under `/v0/account` (users, teams, system settings) | System administrators only: **Settings → User → Account tokens** |
+| Account token (Community Edition) | APIs under `/v0/account` (users, teams, system settings) | System administrators only: **Settings → User → Account tokens** |
 {: .minimal-table}
 
-Send the token in the `Authorization: Bearer …` header. New team tokens start with `doc_team_`.
+Send the token in the `Authorization: Bearer …` header. In Community Edition, team tokens start with `doc_team_`.
 
 ### Create a team token
 {: .step data-step="1"}
@@ -44,16 +55,9 @@ Send the token in the `Authorization: Bearer …` header. New team tokens start 
 
 ![The Generate team token dialog on the API tokens page](/assets/images/rest-api-token.webp){: .docs-shot}
 
-## Migrating from organizations
-
-DocRouter Community Edition used to call teams **organizations**. If you wrote code against the older API:
-
-- Paths under `/v0/orgs/{organization_id}` are now under `/v0/teams/{team_id}`, and `/v0/account/organizations` is now `/v0/account/teams`. The old paths have no aliases.
-- Fields named `organization_id` are now `team_id`, in responses and in webhook payloads.
-- The TypeScript SDK 3.0.0, the Python SDK 0.2.0 and the MCP server 2.0.0 use the new names, and are breaking releases. See the [TypeScript SDK](/docs/typescript-sdk/), the [Python SDK](/docs/python-sdk/) and the [MCP server](/docs/mcp/).
-- Existing tokens keep working. New team tokens start with `doc_team_`.
-
 ## Examples
+
+These examples use Community Edition at app.docrouter.ai. For your own installation, replace the base URL with yours.
 
 ### List the teams (account token, system administrators)
 
@@ -130,7 +134,7 @@ More end-to-end calls (upload with tags, check status, get results) are in the [
 
 ## Interactive documentation
 
-The [Swagger UI](https://app.docrouter.ai/fastapi/docs#/){: target="_blank" rel="noopener noreferrer"} lets you test every endpoint and copy working commands.
+The Swagger UI ([Community Edition](https://app.docrouter.ai/fastapi/docs#/){: target="_blank" rel="noopener noreferrer"}, or `/api/docs` on a DocRouter Delta deployment) lets you test every endpoint and copy working commands.
 
 ### Authenticate
 {: .step data-step="1"}
