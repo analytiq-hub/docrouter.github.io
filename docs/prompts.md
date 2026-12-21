@@ -16,6 +16,9 @@ features:
   - icon: sparkles
     title: "Model selection:"
     text: "choose from OpenAI, Anthropic, Gemini and the other configured providers."
+  - icon: database
+    title: "Knowledge base search:"
+    text: "optionally let the model search a [knowledge base](/docs/knowledge-bases/) while it reads the document, for example policies or earlier claims."
 best_practices:
   - title: "Be specific:"
     text: "describe each field to extract, include format requirements, and mention edge cases."
@@ -30,6 +33,7 @@ best_practices:
 learn_more:
   - { title: "Schemas", url: "/docs/schemas/", text: "Structured output formats" }
   - { title: "Tags", url: "/docs/tags/", text: "Organize documents and trigger prompts automatically" }
+  - { title: "Knowledge Bases", url: "/docs/knowledge-bases/", text: "Reference documents a prompt can search" }
   - { title: "REST API", url: "/docs/rest-api/", text: "Create and manage prompts programmatically" }
 ---
 
@@ -66,7 +70,12 @@ When documents with matching tags are uploaded, the prompt runs and extracts the
 | Choose a model | Pick a model per prompt, or keep the deployment's default model; weigh speed, cost and complexity |
 | Re-run on one document | On the document's **Extraction** tab, **Run again** in the result's **⋯** menu |
 | Re-run on many documents | See [Bulk runs](#bulk-runs) |
+| Search a knowledge base | In the prompt editor, **Search a knowledge base**; see [below](#search-a-knowledge-base) |
 {: .minimal-table}
+
+### Search a knowledge base
+
+A prompt can let the model look for passages in one [knowledge base](/docs/knowledge-bases/) while it reads a document: policies, earlier claims, rules. In the prompt editor, under **Search a knowledge base**, choose the **Knowledge base** (or **None**), and optionally **Only documents in the same case as the one being read**. The result lists the passages the model used.
 
 ## Best practices
 

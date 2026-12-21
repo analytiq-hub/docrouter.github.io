@@ -2,111 +2,85 @@
 layout: docs
 title: "Knowledge Bases"
 permalink: /docs/knowledge-bases/
-description: "Upload reference documents to DocRouter Knowledge Bases to improve AI extraction accuracy. Use price lists, catalogs, and glossaries to guide your prompts."
+description: "A DocRouter knowledge base is a saved set of your team's documents, chosen by case, tags or document fields, that you can search, chat with and use in extraction prompts."
 features:
-  - icon: check
-    title: "Better accuracy:"
-    text: "the model uses your reference material when it extracts data."
+  - icon: tag
+    title: "By tag:"
+    text: "all the documents with a tag, such as every policy or every contract. It grows as new tagged documents arrive."
+  - icon: archive
+    title: "By case:"
+    text: "the documents of one case, such as a claim and everything filed with it."
   - icon: document
-    title: "Your terminology:"
-    text: "teach it the terms your business uses."
-  - icon: database
-    title: "Reference data:"
-    text: "price lists, SKU catalogs, vendor IDs or guidelines."
-  - icon: user
-    title: "Knowledge Base Chat:"
-    text: "the same knowledge base can power a [chat](/docs/chat-agents/) where users ask questions over your documents."
+    title: "By document fields or dates:"
+    text: "documents with given metadata or uploaded in a date range, alone or together with tags and a case."
 best_practices:
-  - title: "Keep it focused:"
-    text: "create separate knowledge bases for different topics, such as \"Legal Terms\" and \"Product Specs\"."
-  - title: "Clean data:"
-    text: "make sure reference documents are clear, well formatted and current."
-  - title: "Update regularly:"
-    text: "keep price lists, catalogs and reference material up to date."
-  - title: "Markdown for chat:"
-    text: "for knowledge bases behind Knowledge Base Chat, Markdown documents give better structure."
+  - title: "Start from a tag or a case:"
+    text: "they are the simplest ways to choose documents, and the knowledge base stays up to date by itself."
+  - title: "Index before you chat:"
+    text: "chat answers only from documents that are indexed."
+  - title: "Troubleshoot with Search:"
+    text: "if an answer looks wrong, search for the words you expect and see which passages come back."
+  - title: "Keep reference documents indexed:"
+    text: "a kept tag keeps the documents you use every day ready, without waiting for indexing."
 learn_more:
-  - { title: "Prompts", url: "/docs/prompts/", text: "Link knowledge bases to extraction prompts" }
-  - { title: "Knowledge Base Chat", url: "/docs/chat-agents/", text: "Chat interfaces on top of your knowledge bases" }
-  - { title: "REST API", url: "/docs/rest-api/", text: "Create and manage knowledge bases programmatically" }
+  - { title: "Search", url: "/docs/search/", text: "Find passages, and check what a knowledge base holds" }
+  - { title: "Knowledge Base Chat", url: "/docs/chat-agents/", text: "Ask questions over a knowledge base, with sources" }
+  - { title: "Tags", url: "/docs/tags/", text: "Organize documents, and keep them indexed" }
+  - { title: "Prompts", url: "/docs/prompts/", text: "Let an extraction prompt search a knowledge base" }
+  - { title: "REST API", url: "/docs/rest-api/", text: "The API reference, including knowledge bases, search and chat" }
 ---
 
 <div class="docs-compact" markdown="1">
 
-Knowledge bases are collections of reference documents that give the model context: your terminology, rules and reference data. They use retrieval-augmented generation (RAG): the relevant passages are found and added to the model's context.
+A knowledge base is a **saved set of your team's documents** that you can search and chat with. You choose the documents by case, by tag, or by document fields; nothing is copied, so new documents that match become part of it.
 
 ## Get started
 
-### Create a knowledge base
+### Choose the documents
 {: .step data-step="1"}
 
-**Knowledge Bases** in the sidebar → **New Knowledge Base**; give it a name.
+**Knowledge Bases** in the sidebar → **New knowledge base**, and choose its documents. Or choose them on the [Search](/docs/search/) page, try a few searches, and **Save as a knowledge base**.
 
-### Add reference documents
+### Index them
 {: .step data-step="2"}
 
-PDF, TXT or Markdown files: price lists, catalogs, terminology guides.
+Documents are searched once they are indexed. On the knowledge base's **Search** tab, search once or click **Make the scope searchable**; the line under the search box says how many documents are searchable.
 
-### Test it in the chat
+### Chat
 {: .step data-step="3"}
 
-Open the knowledge base and ask questions in its chat to check the answers.
+On the **Chat** tab, ask a question. Answers cite their sources, each linked to its page. See [Knowledge Base Chat](/docs/chat-agents/).
 
-To use the knowledge base for extraction, select it in the prompt editor; the model then uses it when processing documents.
-
-## What a knowledge base gives you
+## How to organize knowledge bases
 
 {% include icon-list-panel.html items=page.features %}
 
+A knowledge base can also be used by an extraction [prompt](/docs/prompts/), which looks things up in it while it reads a document.
+
+## Troubleshooting
+
+When an answer is missing or wrong, check what the knowledge base actually holds:
+
+- **Documents tab:** is the document there, and is it searchable? A document that failed or has no text can't be found.
+- **Search tab:** search for the words or the number you expect. If the passage doesn't come back, chat can't use it either. See [Search](/docs/search/).
+
+## Kept tags and eviction
+
+Documents are indexed when a search needs them, and removed from the index again after they go unused for a while (30 days by default); the next search indexes them again. A **kept tag** keeps a tag's documents indexed all the time, up to a page limit, so they are always ready. Team admins choose kept tags under **Settings → Team → Knowledge base**.
+
+Kept tags and eviction work the same way in Community Edition and DocRouter Delta.
+
 ## Settings
 
-Some settings are fixed once the knowledge base exists (create a new one to change them); the others can change at any time.
-
-### Basic settings
-
-| Setting | Required | Description |
-|---|---|---|
-| Name | Yes | A descriptive name |
-| Description | No | What the knowledge base is for |
-| Tags | No | Documents with these tags are indexed into the knowledge base automatically |
-{: .minimal-table}
-
-### Indexing (fixed after creation)
-
-How documents are split into chunks and embedded.
-
-| Setting | Default | Description |
-|---|---|---|
-| Chunker type | `recursive` | How documents are split: `recursive` (respects the document structure), `token`, `word` or `sentence` |
-| Chunk size | 512 tokens | 50 to 2,000 tokens. Larger chunks keep more context but retrieve less precisely. |
-| Chunk overlap | 128 tokens | 0 to chunk size − 1. Overlap keeps context across chunk boundaries. |
-| Embedding model | `text-embedding-3-small` | The model that creates the vector embeddings; the choices depend on your LLM providers |
-{: .minimal-table .param-table}
-
-### Search and reconciliation (can change)
-
-| Setting | Default | Description |
-|---|---|---|
-| Coalesce neighbors | 1 | 0 to 5 neighboring chunks returned with each match, for more context; 0 returns only the matched chunks |
-| Reconcile enabled | Off | Periodic reconciliation (below) |
-| Reconcile interval | None | How often reconciliation runs, at least 60 seconds |
-{: .minimal-table .param-table}
-
-Reconciliation fixes drift between document tags and the index: documents with matching tags that aren't indexed, indexed documents that lost their tags, and vectors without a document. You can also run it by hand from the knowledge base's page.
-
-## Managing knowledge bases
-
-| Task | How |
-|---|---|
-| Create | **Knowledge Bases** → **New Knowledge Base**; set the indexing settings and tags |
-| Add documents | Tag them: documents with matching tags are indexed automatically |
-| Use with prompts | Select the knowledge base in the prompt editor |
-| Fix drift | Turn on reconciliation, or run it by hand |
-{: .minimal-table}
+Team admins can choose the **embedding model** that indexes the team's documents, under **Settings → Team → Knowledge base**. Amazon Titan Text Embeddings V2 is the default. Community Edition can also use OpenAI's embedding models.
 
 ## Best practices
 
 {% include checklist-panel.html items=page.best_practices %}
+
+## API
+
+Knowledge bases, search and chat are available through the API too. See the [REST API](/docs/rest-api/) page for authentication and the interactive API reference.
 
 ## Learn more
 

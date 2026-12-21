@@ -72,7 +72,7 @@ description: "Accelerate loan processing with AI. DocRouter automatically extrac
         {% include solution-related-docs.html
             quick_start="Set up loan document extraction in minutes"
             schemas="Define fields to extract from loan applications, tax returns, and financial statements"
-            knowledge="Store and query credit guidelines and underwriting policies"
+            knowledge="Search and chat across credit guidelines and underwriting policies"
             workflows="Automate multi-step loan processing and compliance checks" %}
 
         {% include enterprise-cta.html

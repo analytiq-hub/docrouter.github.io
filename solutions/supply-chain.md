@@ -91,7 +91,7 @@ case_studies:
         {% include solution-related-docs.html
             quick_start="Set up shipping document extraction in minutes"
             schemas="Define fields for bills of lading, manifests, and customs forms"
-            knowledge="Store and query commodity classifications and trade compliance data"
+            knowledge="Search and chat across commodity classifications and trade compliance data"
             workflows="Automate ERP updates and shipment tracking" %}
 
         {% include enterprise-cta.html

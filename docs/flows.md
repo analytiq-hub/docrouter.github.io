@@ -26,7 +26,7 @@ concepts:
     text: "status, timing, inputs, outputs and print output for each node; click a node after a run to see what went through it."
   - icon: key
     title: "Credentials:"
-    text: "OAuth tokens and API keys are stored once per organization on the **Credentials** tab of **Flows** and injected at run time, never kept in the graph."
+    text: "OAuth tokens and API keys are stored once per team on the **Credentials** tab of **Flows** and injected at run time, never kept in the graph."
 learn_more:
   - { title: "Flows blog post", url: "/ai/engineering/docrouter-flows-visual-workflow-automation-for-intelligent-document-processing/", text: "Visual workflow automation for intelligent document processing" }
   - { title: "Architecture", url: "/docs/architecture/", text: "System overview, the document pipeline and the Flows runtime" }
@@ -47,7 +47,7 @@ Flows connects ingestion, extraction, post-processing, and delivery in one produ
 
 {% include icon-list-panel.html items=page.before_now icon="none" panel_class="rounded-xl border border-blue-100 bg-[#f0f7ff]" %}
 
-Open **Flows** from the left sidebar in the DocRouter app to create or edit pipelines for your organisation.
+Open **Flows** from the left sidebar in the DocRouter app to create or edit pipelines for your team.
 
 
 ## When to use Flows
@@ -168,7 +168,7 @@ After completing the <a href="{{ '/docs/quick-start/' | relative_url }}">Quick S
 
 #### Configuring a node
 
-Click any node to open its panel. The **Run LLM** node lets you pick one of your organisation's DocRouter prompts and runs it against binary items from upstream nodes:
+Click any node to open its panel. The **Run LLM** node lets you pick one of your team's DocRouter prompts and runs it against binary items from upstream nodes:
 
 ![Run LLM node — prompt selection, input schema, and output panel]({{ '/assets/images/docrouter_flow_llm_node.png' | relative_url }}){: .docs-shot}
 

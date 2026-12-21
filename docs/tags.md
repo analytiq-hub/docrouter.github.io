@@ -14,6 +14,7 @@ learn_more:
   - { title: "Prompts", url: "/docs/prompts/", text: "Extraction instructions that run on tagged documents" }
   - { title: "Schemas", url: "/docs/schemas/", text: "Structured output for your prompts" }
   - { title: "Quick Start", url: "/docs/quick-start/", text: "The full tag, prompt, upload workflow" }
+  - { title: "Knowledge Bases", url: "/docs/knowledge-bases/", text: "Search documents by tag, and keep them indexed" }
 ---
 
 <div class="docs-compact" markdown="1">
@@ -44,7 +45,10 @@ Apply the tag at upload, and the linked prompt runs automatically.
 | Create a tag | **Tags** in the sidebar → **Create Tag**; give it a name and a color |
 | Tag new documents | Select the tags in the upload dialog |
 | Tag existing documents | **Actions → Edit Tags** in the document list |
+| Keep a tag's documents searchable | **Settings → Team → Knowledge base → Kept indexed** (team admins) |
 {: .minimal-table}
+
+Tags also choose documents for [search and knowledge bases](/docs/knowledge-bases/). A **kept tag** keeps its documents indexed all the time, up to a page limit, so they are always ready to search. A tag can't be deleted while it is a kept tag, or while a knowledge base uses it.
 
 ## Best practices
 

@@ -24,7 +24,7 @@ learn_more:
   - { title: "Schemas", url: "/docs/schemas/", text: "Structured JSON output for extractions" }
   - { title: "Prompts", url: "/docs/prompts/", text: "Extraction instructions, and bulk runs" }
   - { title: "Configuration Agent", url: "/docs/configuration-agent/", text: "An agent that writes schemas, prompts and tags, and tests them" }
-  - { title: "Knowledge Bases", url: "/docs/knowledge-bases/", text: "Reference context, and Knowledge Base Chat" }
+  - { title: "Knowledge Bases", url: "/docs/knowledge-bases/", text: "Search and chat over a saved scope of documents" }
   - { title: "DocRouter Flows", url: "/docs/flows/", text: "Visual pipelines: split, OCR, LLM, connectors, delivery" }
 ---
 
@@ -152,7 +152,7 @@ Connect DocRouter to your systems with the REST API. The key operations:
 #### Upload documents with tags
 
 ```bash
-curl -X POST https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/documents \
+curl -X POST https://app.docrouter.ai/fastapi/v0/teams/YOUR_TEAM_ID/documents \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -169,11 +169,11 @@ curl -X POST https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/documents \
 
 ```bash
 # List documents
-curl -X GET "https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/documents?skip=0&limit=10" \
+curl -X GET "https://app.docrouter.ai/fastapi/v0/teams/YOUR_TEAM_ID/documents?skip=0&limit=10" \
   -H "Authorization: Bearer YOUR_API_KEY"
 
 # Get one document
-curl -X GET https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/documents/DOCUMENT_ID \
+curl -X GET https://app.docrouter.ai/fastapi/v0/teams/YOUR_TEAM_ID/documents/DOCUMENT_ID \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
@@ -181,11 +181,11 @@ curl -X GET https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/documents/DOCUM
 
 ```bash
 # The LLM extraction result (when the state is "llm_completed")
-curl -X GET https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/llm/result/DOCUMENT_ID \
+curl -X GET https://app.docrouter.ai/fastapi/v0/teams/YOUR_TEAM_ID/llm/result/DOCUMENT_ID \
   -H "Authorization: Bearer YOUR_API_KEY"
 
 # All the results for a document
-curl -X GET https://app.docrouter.ai/fastapi/v0/orgs/YOUR_ORG_ID/llm/results/DOCUMENT_ID/download \
+curl -X GET https://app.docrouter.ai/fastapi/v0/teams/YOUR_TEAM_ID/llm/results/DOCUMENT_ID/download \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 

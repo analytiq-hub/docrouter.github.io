@@ -22,63 +22,74 @@ Everything in the DocRouter app is available through the REST API: build custom 
 
 ## Authentication
 
-The API uses bearer tokens. Most integrations use an **organization token**:
+The API uses bearer tokens. Most integrations use a **team token**:
 
 | Token | Scope | Who creates it, and where |
 |---|---|---|
-| Organization token | APIs under `/v0/orgs/{organization_id}`, for one organization | Any member: **Settings → Organization → API tokens** |
-| Account token | APIs under `/v0/account` (users, organizations, system settings) | System administrators only: **Settings → User → Account tokens** |
+| Team token | APIs under `/v0/teams/{team_id}`, for one team | Any member: **Settings → Team → API tokens** |
+| Account token | APIs under `/v0/account` (users, teams, system settings) | System administrators only: **Settings → User → Account tokens** |
 {: .minimal-table}
 
-Send the token in the `Authorization: Bearer …` header. In DocRouter Delta, organizations are called **teams**; team tokens are created the same way.
+Send the token in the `Authorization: Bearer …` header. New team tokens start with `doc_team_`.
 
-### Create an organization token
+### Create a team token
 {: .step data-step="1"}
 
 1. Click **Settings** at the bottom of the app's left sidebar.
-2. Under **Organization**, click **API tokens**. The token is for the organization selected in the header.
-3. Click **Generate organization token**.
+2. Under **Team**, click **API tokens**. The token is for the team selected in the header.
+3. Click **Generate team token**.
 4. Enter a comment that says what the token is for, and a lifetime in days (leave it empty for no expiration).
 5. Click **Generate**, then copy the token: it is shown only once.
 {: .substeps data-step="1"}
 
-![The Generate organization token dialog on the API tokens page](/assets/images/rest-api-token.webp){: .docs-shot}
+![The Generate team token dialog on the API tokens page](/assets/images/rest-api-token.webp){: .docs-shot}
+
+## Migrating from organizations
+
+DocRouter Community Edition used to call teams **organizations**. If you wrote code against the older API:
+
+- Paths under `/v0/orgs/{organization_id}` are now under `/v0/teams/{team_id}`, and `/v0/account/organizations` is now `/v0/account/teams`. The old paths have no aliases.
+- Fields named `organization_id` are now `team_id`, in responses and in webhook payloads.
+- The TypeScript SDK 3.0.0, the Python SDK 0.2.0 and the MCP server 2.0.0 use the new names, and are breaking releases. See the [TypeScript SDK](/docs/typescript-sdk/), the [Python SDK](/docs/python-sdk/) and the [MCP server](/docs/mcp/).
+- Existing tokens keep working. New team tokens start with `doc_team_`.
 
 ## Examples
 
-### List the organizations (account token, system administrators)
+### List the teams (account token, system administrators)
 
 ```bash
-curl -X GET "https://app.docrouter.ai/fastapi/v0/account/organizations" \
+curl -X GET "https://app.docrouter.ai/fastapi/v0/account/teams" \
      -H "Authorization: Bearer YOUR_ACCOUNT_TOKEN" \
      -H "Content-Type: application/json"
 ```
 
-Response (200 OK):
+Response (200 OK, shortened):
 
 ```json
 {
-  "organizations": [
+  "teams": [
     {
       "id": "12345678abcdef123456789a",
-      "name": "my-organization",
+      "name": "my-team",
       "members": [
-        { "user_id": "12345678abcdef123456789b", "role": "admin" },
-        { "user_id": "12345678abcdef123456789c", "role": "user" }
+        { "user_id": "12345678abcdef123456789b", "permission_group_ids": ["admin"] },
+        { "user_id": "12345678abcdef123456789c", "permission_group_ids": ["operator"] }
       ],
-      "type": "team",
+      "type": "business",
       "created_at": "2025-01-15T10:30:00.000000",
       "updated_at": "2025-01-15T14:20:00.000000"
     }
-  ]
+  ],
+  "total_count": 1,
+  "skip": 0
 }
 ```
 
-### List an organization's documents (organization token)
+### List a team's documents (team token)
 
 ```bash
-curl -X GET "https://app.docrouter.ai/fastapi/v0/orgs/12345678abcdef123456789a/documents" \
-     -H "Authorization: Bearer YOUR_ORGANIZATION_TOKEN" \
+curl -X GET "https://app.docrouter.ai/fastapi/v0/teams/12345678abcdef123456789a/documents" \
+     -H "Authorization: Bearer YOUR_TEAM_TOKEN" \
      -H "Content-Type: application/json"
 ```
 

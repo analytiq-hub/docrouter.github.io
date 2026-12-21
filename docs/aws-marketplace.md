@@ -7,7 +7,7 @@ choose:
   - title: "Community Edition:"
     text: "a self-contained deployment on one instance, for an evaluation, a team or a department."
   - title: "Delta:"
-    text: "a managed database with RDS backups and scaling, documents in S3, cases, row-level security between teams, sign-in through your identity provider (OpenID Connect), and upgrades by stack update."
+    text: "a managed database with RDS backups and scaling, documents in S3, row-level security between teams, sign-in through your identity provider (OpenID Connect), and upgrades by stack update."
 pricing:
   - icon: card
     title: "Billed through your AWS account:"

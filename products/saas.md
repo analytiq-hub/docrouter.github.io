@@ -2,7 +2,7 @@
 layout: default
 title: "DocRouter SaaS — Hosted AI Document Processing"
 permalink: /products/saas/
-description: "DocRouter SaaS: hosted AI document processing at app.docrouter.ai. Individual ($250/mo), Team ($1,000/mo) and Enterprise plans; start with 100 free SPU credits."
+description: "DocRouter SaaS: hosted AI document processing at app.docrouter.ai. Individual ($250/mo), Business ($1,000/mo) and Enterprise plans; start with 100 free SPU credits."
 ---
 
 <section class="enterprise-hero border-b border-slate-200/80 py-10 md:py-14">
@@ -39,7 +39,7 @@ description: "DocRouter SaaS: hosted AI document processing at app.docrouter.ai.
                     features=individual_features
                     button_label="Select Plan" %}
 
-                {% capture team_features %}
+                {% capture business_features %}
                 {% include pricing-feature.html text="$0.04 per SPU" %}
                 {% include pricing-feature.html text="25,000 SPUs per month" %}
                 {% include pricing-feature.html text="Additional SPUs at $0.05 each" %}
@@ -47,12 +47,12 @@ description: "DocRouter SaaS: hosted AI document processing at app.docrouter.ai.
                 {% include pricing-feature.html text="Self-service with support available" %}
                 {% endcapture %}
                 {% include pricing-plan-card.html
-                    name="Team"
+                    name="Business"
                     price="$1,000"
                     period="/month"
                     badge="Popular"
                     featured=true
-                    features=team_features
+                    features=business_features
                     button_label="Select Plan" %}
 
                 {% capture enterprise_features %}
@@ -97,7 +97,7 @@ description: "DocRouter SaaS: hosted AI document processing at app.docrouter.ai.
                 <ul class="text-slate-600 text-sm space-y-2 list-disc list-inside">
                     <li>Best for predictable monthly costs</li>
                     <li>Includes SPUs with better per-unit pricing</li>
-                    <li>Collaboration features in the Team plan</li>
+                    <li>Collaboration features in the Business plan</li>
                 </ul>
             </div>
             <div class="enterprise-card p-6 md:p-8">

@@ -42,20 +42,20 @@ On-prem, the same services run under Docker Compose or Kubernetes and call manag
 
 ### Request path
 
-1. UI or SDK/REST client calls the FastAPI backend (org-scoped routes under `/v0/orgs/{org_id}/…`).
+1. UI or SDK/REST client calls the FastAPI backend (team-scoped routes under `/v0/teams/{team_id}/…`).
 2. Synchronous work (auth, CRUD, reads) completes in the API process.
 3. Heavy work (OCR, LLM, flow execution, outbound webhooks) is enqueued; workers process messages and update MongoDB (and document state).
 4. Optionally, multi-step workflows are triggered.
 5. Clients poll the status, subscribe through webhooks, or rely on workflow nodes to send results to the target system.
 
-Worker pool sizes are configurable per queue (`ocr`, `llm`, `case_llm`, `kb_index`, `webhook`, `flow_run`).
+Worker pool sizes are configurable per queue: `ocr`, `llm` (whose workers also take the `case_llm` queue), `kb_index`, `webhook` and `flow_run`. Each worker process also runs two hourly tasks: `kb_maintenance` (removes the passages of documents not used for a while, and keeps the documents of kept tags indexed) and `flow_cleanup` (deletes expired flow executions).
 
 ## Document pipeline
 
 The default extraction path is tag- and prompt-driven:
 
 1. **Upload** — Document stored; tags select which prompts apply ([Tags]({{ '/docs/tags/' | relative_url }}), [Quick Start]({{ '/docs/quick-start/' | relative_url }})).
-2. **OCR** — Org OCR mode runs (e.g. Textract); normalized OCR payload stored for extraction and search ([Platform]({{ '/docs/platform/' | relative_url }})).
+2. **OCR** — Team OCR mode runs (e.g. Textract); normalized OCR payload stored for extraction and search ([Platform]({{ '/docs/platform/' | relative_url }})).
 3. **LLM extraction** — Matching [prompts]({{ '/docs/prompts/' | relative_url }}) and optional [schemas]({{ '/docs/schemas/' | relative_url }}) produce structured results via LiteLLM.
 4. **Workflow steps** (optional), including human-in-the-loop triggers.
 5. **Export / notify** — REST/SDK download, webhooks, or push to ERP.
@@ -102,7 +102,7 @@ Self-host via [Docker Compose]({{ '/docs/docker-compose-install/' | relative_url
 
 - Documents and secrets use encryption in transit and at rest where configured for the deployment.
 - Deployment-wide cloud credentials live in MongoDB `cloud_config` (AWS, GCP, Azure); per-provider LLM keys in encrypted `llm_providers`.
-- Org and role-based access control scopes documents, prompts, and flows.
+- Team and role-based access control scopes documents, prompts, and flows.
 - Audit-oriented logging supports compliance review; enable CloudTrail (and equivalents) in your cloud accounts for infrastructure audit.
 
 Admin UIs: **Settings → System** for the LLM providers and the AWS, GCP and Azure setup. See [LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }}).

@@ -73,7 +73,7 @@ description: "Extract financial data from PE fund reports automatically. DocRout
         {% include solution-related-docs.html
             quick_start="Set up financial document extraction in minutes"
             schemas="Define fields for fund statements, investment memos, and valuations"
-            knowledge="Build searchable repositories of fund data and investment reports"
+            knowledge="Search and chat across fund data and investment reports"
             workflows="Automate quarterly reporting and portfolio data extraction" %}
 
         {% include enterprise-cta.html

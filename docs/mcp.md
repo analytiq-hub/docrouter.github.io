@@ -9,7 +9,7 @@ links:
 abilities:
   - icon: document
     title: "Documents:"
-    text: "upload, list, update and delete."
+    text: "upload, list, update and delete documents, and group them into cases."
   - icon: table
     title: "OCR:"
     text: "the OCR text and structured OCR blocks."
@@ -21,7 +21,7 @@ abilities:
     text: "manage tags, prompts, schemas and forms."
   - icon: user
     title: "Chat:"
-    text: "LLM chat and knowledge-base workflows."
+    text: "LLM chat, and the list of available models."
   - icon: check
     title: "Built-in help:"
     text: "`help()`, `help_prompts()`, `help_schemas()` and `help_forms()` give your assistant detailed usage and the current list of tools."
@@ -76,14 +76,14 @@ docrouter-mcp --help
       "command": "docrouter-mcp",
       "env": {
         "DOCROUTER_API_URL": "https://app.docrouter.ai/fastapi",
-        "DOCROUTER_ORG_API_TOKEN": "your-org-api-token"
+        "DOCROUTER_TEAM_API_TOKEN": "your-team-api-token"
       }
     }
   }
 }
 ```
 
-Replace `your-org-api-token` with your **organization API token**. The organization ID is resolved from the token automatically. For your own deployment, set `DOCROUTER_API_URL` to its `/fastapi` URL.
+Replace `your-team-api-token` with your **team API token** (**Settings → Team → API tokens**). The team ID is resolved from the token automatically. These variable names are those of MCP server 2.0.0; earlier versions read `DOCROUTER_ORG_API_TOKEN`. For your own deployment, set `DOCROUTER_API_URL` to its `/fastapi` URL.
 
 ### Ask your assistant
 {: .step data-step="3"}

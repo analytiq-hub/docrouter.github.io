@@ -7,7 +7,7 @@ choose:
   - title: "Community Edition:"
     text: "open source, the same software as DocRouter SaaS. One Amazon Elastic Compute Cloud (Amazon EC2) instance holds the app and the data. For an evaluation, a team or a department."
   - title: "Delta:"
-    text: "proprietary. A managed PostgreSQL database in Amazon Aurora or Amazon Relational Database Service (Amazon RDS), documents in Amazon Simple Storage Service (Amazon S3), cases, row-level security between teams and single sign-on (OpenID Connect)."
+    text: "proprietary. A managed PostgreSQL database in Amazon Aurora or Amazon Relational Database Service (Amazon RDS), documents in Amazon Simple Storage Service (Amazon S3), row-level security between teams and single sign-on (OpenID Connect)."
 buying:
   - icon: card
     title: "On your AWS bill:"

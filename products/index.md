@@ -7,7 +7,7 @@ editions:
   - title: "Community Edition:"
     text: "open source ([Apache 2.0](https://github.com/analytiq-hub/doc-router)). The app and its data in one deployment, with MongoDB. It is the edition behind DocRouter SaaS, and the one the [API and SDK docs](/docs/rest-api/) describe."
   - title: "Delta:"
-    text: "proprietary. PostgreSQL, documents in Amazon Simple Storage Service (Amazon S3), cases, row-level security between teams, and single sign-on through your identity provider (OpenID Connect). Its API is similar to Community Edition's, with some differences."
+    text: "proprietary. PostgreSQL, documents in Amazon Simple Storage Service (Amazon S3), row-level security between teams, and single sign-on through your identity provider (OpenID Connect). Its API is similar to Community Edition's, with some differences."
 products:
   - name: "DocRouter SaaS"
     url: "/products/saas/"

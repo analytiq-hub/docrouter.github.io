@@ -52,7 +52,7 @@ npm install -g @docrouter/mcp
 ### Add your credentials
 {: .step data-step="3"}
 
-Set the environment variable `DOCROUTER_ORG_API_TOKEN` to your organization API token. The organization ID is resolved from the token automatically.
+Set the environment variable `DOCROUTER_TEAM_API_TOKEN` to your team API token (**Settings → Team → API tokens**). The team ID is resolved from the token automatically. This is the variable MCP server 2.0.0 reads.
 
 ### Use DocRouter from Cursor
 {: .step data-step="4"}

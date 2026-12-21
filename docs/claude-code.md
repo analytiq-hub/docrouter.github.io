@@ -29,7 +29,7 @@ learn_more:
 
 <div class="docs-compact" markdown="1">
 
-Claude Code works with your DocRouter organization through the DocRouter [MCP server](/docs/mcp/): manage documents, schemas and prompts from your terminal-based AI assistant.
+Claude Code works with your DocRouter team through the DocRouter [MCP server](/docs/mcp/): manage documents, schemas and prompts from your terminal-based AI assistant.
 
 ## Get started
 
@@ -43,7 +43,7 @@ npm install -g @docrouter/mcp
 ### Configure Claude Code
 {: .step data-step="2"}
 
-Add the server to your Claude Code configuration, with your DocRouter **organization API token**. The organization ID is resolved from the token automatically.
+Add the server to your Claude Code configuration, with your DocRouter **team API token** (MCP server 2.0.0 or later). The team ID is resolved from the token automatically.
 
 ```json
 {
@@ -52,7 +52,7 @@ Add the server to your Claude Code configuration, with your DocRouter **organiza
       "command": "docrouter-mcp",
       "env": {
         "DOCROUTER_API_URL": "https://app.docrouter.ai/fastapi",
-        "DOCROUTER_ORG_API_TOKEN": "your-org-api-token"
+        "DOCROUTER_TEAM_API_TOKEN": "your-team-api-token"
       }
     }
   }

@@ -5,7 +5,7 @@ permalink: /docs/workflow-platforms/
 description: "Connect DocRouter to external workflow platforms (n8n, Microsoft Power Automate, Temporal, webhooks and custom backends) or use the built-in DocRouter Flows."
 platforms:
   - { title: "n8n", url: "/docs/n8n/", text: "Visual workflows with community nodes; the package, install, credentials and webhooks" }
-  - { title: "Microsoft Power Automate", url: "/docs/power-automate/", text: "The open-source DocRouter Organization custom connector, deployed with paconn" }
+  - { title: "Microsoft Power Automate", url: "/docs/power-automate/", text: "The open-source DocRouter custom connector, deployed with paconn (being updated for the team API)" }
   - { title: "Temporal", url: "/docs/temporal/", text: "Durable, coded orchestration: classify pages, group them, process each group" }
   - { title: "REST API and webhooks", url: "/docs/rest-api/", text: "Zapier, Make, custom scripts or your own backend" }
 learn_more:

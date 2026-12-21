@@ -73,7 +73,7 @@ description: "Automate clinical trial invoice processing for pharma and research
         {% include solution-related-docs.html
             quick_start="Set up clinical invoice extraction in minutes"
             schemas="Define fields to extract from invoices, contracts, and expense reports"
-            knowledge="Store and query contract terms, rate schedules, and trial protocols"
+            knowledge="Search and chat across contract terms, rate schedules, and trial protocols"
             workflows="Automate invoice validation against contract terms" %}
 
         {% include enterprise-cta.html

@@ -89,7 +89,7 @@ solves:
                     </svg>
                 </div>
                 <span class="text-sm font-semibold text-[#1a2b4c]">Structure</span>
-                <span class="text-xs text-slate-500 mt-1">Classify, build knowledge base</span>
+                <span class="text-xs text-slate-500 mt-1">Classify, index for search</span>
             </div>
             <svg class="hidden md:block enterprise-pipeline-wave" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M0 12 C20 12, 20 4, 40 10 S60 18, 80 12" vector-effect="non-scaling-stroke"/>

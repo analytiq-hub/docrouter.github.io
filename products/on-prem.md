@@ -42,7 +42,7 @@ description: "DocRouter On-Premises: run DocRouter Community Edition or DocRoute
 
                 {% capture delta_features %}
                 {% include pricing-feature.html text="PostgreSQL, documents in Amazon Simple Storage Service (Amazon S3)" %}
-                {% include pricing-feature.html text="Cases and row-level security between teams" %}
+                {% include pricing-feature.html text="Row-level security between teams" %}
                 {% include pricing-feature.html text="Single sign-on (OpenID Connect)" %}
                 {% include pricing-feature.html text="Docker Compose or Kubernetes (Helm)" %}
                 {% include pricing-feature.html text="Upgrades and technical support" %}

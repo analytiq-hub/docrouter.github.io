@@ -56,9 +56,9 @@ Both open in a chat panel, but they do different jobs:
 |---|---|---|
 | Purpose | Set up and tune extraction | Answer questions about your documents |
 | Acts on | Schemas, prompts, tags, cases, extraction results, the document | Nothing; it only reads |
-| Scope | One document at a time | A knowledge base |
+| Scope | One document at a time | A knowledge base, a search scope or a case |
 | Result | Configuration changes and extraction runs | Answers |
-| Where | The **Chat** tab on a document | The **Chat** tab on a knowledge base |
+| Where | The **Chat** tab on a document | The **Chat** tab on a knowledge base, the **Search** page or a case |
 {: .minimal-table}
 
 ## Its tools
@@ -104,7 +104,7 @@ It keeps going until the extraction is right; iterate in the same thread, or sta
 
 ## REST API
 
-The same agent is available for custom UIs and automation, under `.../v0/orgs/{organization_id}/documents/{document_id}/chat`:
+The same agent is available for custom UIs and automation, under `.../v0/teams/{team_id}/documents/{document_id}/chat`:
 
 | Endpoint | What it does |
 |---|---|
@@ -115,7 +115,7 @@ The same agent is available for custom UIs and automation, under `.../v0/orgs/{o
 | `GET` / `DELETE .../chat/threads/{thread_id}` | Read or delete a thread |
 {: .minimal-table}
 
-Use an **organization API token**. Full requests, responses and SSE events: the [interactive API docs](https://app.docrouter.ai/fastapi/docs){: target="_blank" rel="noopener noreferrer"} (tag **agent**).
+Use a **team API token**. Full requests, responses and SSE events: the [interactive API docs](https://app.docrouter.ai/fastapi/docs){: target="_blank" rel="noopener noreferrer"} (tag **agent**).
 
 ## Related
 

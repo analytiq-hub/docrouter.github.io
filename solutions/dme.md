@@ -92,7 +92,7 @@ case_studies:
         {% include solution-related-docs.html
             quick_start="Set up extraction for an anesthesia record or a DME order"
             schemas="Define fields for records, prescriptions, CMNs, and authorization forms"
-            knowledge="Store and query coverage policies and eligibility requirements"
+            knowledge="Search and chat across coverage policies and eligibility requirements"
             workflows="Move a record from the chart to eligibility, authorization, and the claim" %}
 
         {% include enterprise-cta.html

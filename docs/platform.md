@@ -22,8 +22,8 @@ Each cloud is configured under **Settings → System** (**AWS**, **GCP**, **Azur
 
 | Cloud | Services | Configuration |
 |---|---|---|
-| AWS | Amazon S3 (document storage), Amazon Textract (OCR), Amazon Bedrock (LLMs and embeddings) | An IAM user's access key ID and secret access key, and the S3 bucket name |
-| GCP | Vertex AI (Gemini and embeddings) | A Google Cloud service account JSON key |
+| AWS | Amazon S3 (document storage), Amazon Textract (OCR), Amazon Bedrock (LLMs, and embeddings: Amazon Titan Text Embeddings V2, the knowledge base default, and Cohere Embed v4) | An IAM user's access key ID and secret access key, and the S3 bucket name |
+| GCP | Vertex AI (Gemini) | A Google Cloud service account JSON key |
 | Azure | Azure OpenAI and Microsoft Foundry (Azure AI) LLMs | A Microsoft Entra service principal (tenant ID, client ID, client secret) and the Foundry service API base URL |
 {: .minimal-table}
 
@@ -54,7 +54,7 @@ The default model lists change between releases. The authoritative catalog is `g
 
 ## Supported OCR modes
 
-Organization admins choose **one OCR mode** per organization. The pipeline runs that engine on the document's PDF and stores a normalized OCR result for extraction and search downstream. DocRouter SaaS enables every mode; when you host DocRouter yourself, each mode needs:
+Team admins choose **one OCR mode** per team, under **Settings → Team → OCR**. The pipeline runs that engine on the document's PDF and stores a normalized OCR result for extraction and search downstream. DocRouter SaaS enables every mode; when you host DocRouter yourself, each mode needs:
 
 | Mode | What it does |
 |---|---|

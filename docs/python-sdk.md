@@ -25,13 +25,16 @@ modules:
   - icon: tag
     title: "Tags:"
     text: "create, list, update and delete tags."
+  - icon: archive
+    title: "Cases:"
+    text: "create, list, get, update and delete cases, assign and remove documents, and run a prompt across a case."
 ---
 
 <div class="docs-compact" markdown="1">
 
 {% include edition-note.html %}
 
-The DocRouter Python SDK gives your Python code access to documents, OCR, LLM extraction, schemas, prompts and tags, so you can automate document workflows and pull structured data into your applications.
+The DocRouter Python SDK gives your Python code access to documents, OCR, LLM extraction, schemas, prompts, tags and cases, so you can automate document workflows and pull structured data into your applications. This page describes version 0.2.0, which renamed organizations to teams: every call takes a `team_id` (see [Migrating from organizations](/docs/rest-api/#migrating-from-organizations)).
 
 {% include link-rows.html items=page.links %}
 
@@ -41,18 +44,18 @@ The DocRouter Python SDK gives your Python code access to documents, OCR, LLM ex
 {: .step data-step="1"}
 
 ```bash
-pip install docrouter-sdk
+pip install 'docrouter-sdk>=0.2.0'
 ```
 
-### Find your organization ID
+### Find your team ID
 {: .step data-step="2"}
 
-It's in the app's URL: `https://app.docrouter.ai/orgs/<docrouter_org_id>`.
+It's in the app's URL: `https://app.docrouter.ai/teams/<team_id>`.
 
-### Create an organization token
+### Create a team token
 {: .step data-step="3"}
 
-In your organization settings; see [REST API authentication](/docs/rest-api/#authentication).
+Under **Settings → Team → API tokens**; see [REST API authentication](/docs/rest-api/#authentication).
 
 ### Make your first calls
 {: .step data-step="4"}

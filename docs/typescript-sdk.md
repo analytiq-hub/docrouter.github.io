@@ -27,14 +27,16 @@ modules:
   - { area: "Prompts", ops: "Create, list, get, update, delete" }
   - { area: "Tags", ops: "Create, list, update, delete" }
   - { area: "Forms", ops: "Create, list, get, submit data, update, delete" }
-  - { area: "Organizations (account client)", ops: "Organizations, tokens, users, subscription and billing" }
+  - { area: "Cases", ops: "Create, list, get, update, delete, assign and remove documents, run a prompt across a case" }
+  - { area: "Knowledge bases", ops: "Create, list, get, update, delete; search and chat (with streaming) over a knowledge base or a scope; prepare a scope; list its documents; a document's passages" }
+  - { area: "Teams (account client)", ops: "Teams, tokens, users, subscription and billing" }
 ---
 
 <div class="docs-compact" markdown="1">
 
 {% include edition-note.html %}
 
-The DocRouter TypeScript SDK gives type-safe access to the DocRouter API, from Node.js or the browser: documents, OCR, LLM extraction, schemas, prompts, tags, forms and organization management.
+The DocRouter TypeScript SDK gives type-safe access to the DocRouter API, from Node.js or the browser: documents, OCR, LLM extraction, schemas, prompts, tags, forms, cases, knowledge bases and team management. This page describes version 3.0.0, which renamed organizations to teams (see [Migrating from organizations](/docs/rest-api/#migrating-from-organizations)).
 
 {% include link-rows.html items=page.links %}
 
@@ -73,22 +75,22 @@ The `baseURL` is `https://app.docrouter.ai/fastapi` for DocRouter SaaS, or your 
 | Client | Token | Use for |
 |---|---|---|
 | `DocRouterAccount` | Account token | Account-level operations, server to server |
-| `DocRouterOrg` | Organization token | Operations within one organization |
-| `DocRouterOrg` | JWT | Browser applications |
+| `DocRouterTeam` | Team token | Operations within one team |
+| `DocRouterTeam` | JWT | Browser applications |
 {: .minimal-table}
 
 ```typescript
-import { DocRouterAccount, DocRouterOrg } from '@docrouter/sdk';
+import { DocRouterAccount, DocRouterTeam } from '@docrouter/sdk';
 
 const account = new DocRouterAccount({
   baseURL: 'https://app.docrouter.ai/fastapi',
   accountToken: 'your-account-token'
 });
 
-const org = new DocRouterOrg({
+const team = new DocRouterTeam({
   baseURL: 'https://app.docrouter.ai/fastapi',
-  orgToken: 'your-org-token',   // or a JWT in the browser
-  organizationId: 'your-org-id'
+  teamToken: 'your-team-token',   // or a JWT in the browser
+  teamId: 'your-team-id'
 });
 ```
 
@@ -106,15 +108,15 @@ const org = new DocRouterOrg({
 Document content is base64 (a plain string or a `data:` URL).
 
 ```typescript
-const upload = await org.uploadDocuments({
+const upload = await team.uploadDocuments({
   documents: [{ name: 'invoice.pdf', content: pdfBase64, tag_ids: ['invoice-tag-id'] }]
 });
 
 const documentId = upload.documents[0].id;
 
-const text = await org.getOCRText({ documentId });
+const text = await team.getOCRText({ documentId });
 
-const result = await org.runLLM({ documentId, promptRevId: 'prompt-rev-id' });
+const result = await team.runLLM({ documentId, promptRevId: 'prompt-rev-id' });
 ```
 
 ### Streaming LLM chat
@@ -141,7 +143,7 @@ const dataUrl = await new Promise<string>((resolve) => {
   reader.readAsDataURL(file);
 });
 
-await org.uploadDocuments({ documents: [{ name: file.name, content: dataUrl }] });
+await team.uploadDocuments({ documents: [{ name: file.name, content: dataUrl }] });
 ```
 
 </div>

@@ -135,7 +135,7 @@ On the **user**, add `sts:AssumeRole` for the role ARN and `bedrock:InvokeModel`
 | Service             | Required?                            | Used for                                                                    |
 | ------------------- | ------------------------------------ | --------------------------------------------------------------------------- |
 | **Amazon S3**       | Yes (for default OCR pipeline)       | Document binaries, Textract temp uploads, exports                           |
-| **Amazon Textract** | Yes (unless org OCR mode is changed) | Default OCR engine (`textract` mode)                                        |
+| **Amazon Textract** | Yes (unless team OCR mode is changed) | Default OCR engine (`textract` mode)                                        |
 | **Amazon SES**      | Optional                             | Outbound email when `SES_FROM_EMAIL` is set; sender must be verified in SES |
 | **Amazon Bedrock**  | Optional                             | Claude and embedding models via `bedrock` LLM provider                      |
 | **AWS STS**         | Yes (with role pattern)              | `AssumeRole` from user to role                                              |
@@ -151,6 +151,8 @@ After IAM is in place, open the **Amazon Bedrock** console → **Model access** 
 - `us.anthropic.claude-opus-4-6-v1`
 - `cohere.embed-v4:0`
 - `amazon.titan-embed-text-v2:0`
+
+Enable `amazon.titan-embed-text-v2:0` even if you use no other Bedrock model: it is the default embedding model for knowledge bases, so search and chat need it unless a team chooses another embedding model.
 
 Then enable the **Bedrock** provider in DocRouter (see [LLM Configuration]({{ '/docs/llm-configuration/' | relative_url }})).
 

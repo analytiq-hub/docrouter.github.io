@@ -66,10 +66,14 @@ For speed and cost on production document workflows:
 | ------------------------ | ------------------------------- | ------------------------ |
 | Document processing      | `gemini/gemini-3-flash-preview` | Vertex AI or Gemini API  |
 | Configuration Agent      | `claude-opus-4-6`               | AWS Bedrock or Anthropic |
-| Chat With Knowledge Base | openai-5.2                      | OpenAI                   |
+| Knowledge Base Chat      | Any enabled chat model that supports function calling | Any |
 {: .minimal-table}
 
-See [knowledge_base/prompts.md](https://github.com/analytiq-hub/doc-router/blob/main/knowledge_base/prompts.md) in the doc-router repository for model-selection guidance used by built-in agents.
+**Knowledge Base Chat** uses the knowledge base's preferred model, else the team's chat model (in Community Edition, **Settings → Team → Knowledge base**), else the first enabled chat model. The model must support function calling: chat refuses one that doesn't. See [Knowledge Base Chat]({{ '/docs/chat-agents/' | relative_url }}).
+
+**Knowledge base embeddings** default to Amazon Titan Text Embeddings V2 (`amazon.titan-embed-text-v2:0`) on Bedrock; Cohere Embed v4 on Bedrock and, in Community Edition, OpenAI `text-embedding-3-small` and `text-embedding-3-large` can be chosen per team in **Settings → Team → Knowledge base**. Enable the chosen model here, under its provider. See [Knowledge Bases]({{ '/docs/knowledge-bases/' | relative_url }}#team-settings).
+
+See [docs/knowledge_base/prompts.md](https://github.com/analytiq-hub/doc-router/blob/main/docs/knowledge_base/prompts.md) in the doc-router repository for model-selection guidance used by built-in agents.
 
 ## Credential storage
 

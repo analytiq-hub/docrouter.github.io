@@ -13,7 +13,7 @@ core:
   - { title: "Schemas", url: "/docs/schemas/", text: "Structured output and validation" }
   - { title: "Configuration Agent", url: "/docs/configuration-agent/", text: "An agent that sets up and tests extraction for you" }
   - { title: "DocRouter Flows", url: "/docs/flows/", text: "Visual pipelines built into DocRouter" }
-  - { title: "Knowledge Bases", url: "/docs/knowledge-bases/", text: "Context for better accuracy" }
+  - { title: "Knowledge Bases", url: "/docs/knowledge-bases/", text: "Search and chat over a saved scope of documents" }
   - { title: "Knowledge Base Chat", url: "/docs/chat-agents/", text: "Chat with your documents" }
 apis:
   - { title: "REST API", url: "/docs/rest-api/", text: "Every feature over HTTP" }

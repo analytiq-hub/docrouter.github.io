@@ -54,14 +54,14 @@ Open **Settings** and search for **MCP**, or add a `.mcp.json` file to your proj
       "command": "docrouter-mcp",
       "env": {
         "DOCROUTER_API_URL": "https://app.docrouter.ai/fastapi",
-        "DOCROUTER_ORG_API_TOKEN": "your-org-api-token"
+        "DOCROUTER_TEAM_API_TOKEN": "your-team-api-token"
       }
     }
   }
 }
 ```
 
-Replace `your-org-api-token` with your **organization API token**. The organization ID is resolved from it automatically.
+Replace `your-team-api-token` with your **team API token** (MCP server 2.0.0 or later). The team ID is resolved from it automatically.
 
 ### Use DocRouter from Copilot
 {: .step data-step="3"}

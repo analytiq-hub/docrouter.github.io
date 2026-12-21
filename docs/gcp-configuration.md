@@ -67,7 +67,6 @@ Default is `global`. LiteLLM uses this as `vertex_location` with `vertex_project
 3. Enable models, for example:
    - `vertex_ai/gemini-2.5-flash` — strong quality/latency balance for extraction
    - `vertex_ai/gemini-3.1-flash-lite-preview` — newer flash tier
-   - `vertex_ai/gemini-embedding-001` — embeddings for knowledge bases
 4. Run **Test** on `vertex_ai/gemini-2.5-flash`.
 
 ## Gemini API vs Vertex AI
